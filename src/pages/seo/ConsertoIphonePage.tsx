@@ -27,12 +27,12 @@ const BENEFITS = [
   { title: 'Preço antes do agendamento', text: 'Você decide com o valor na tela, sem surpresa.' },
   { title: 'Atendimento delivery', text: 'Técnico onde você estiver, sem deslocamento seu.' },
   { title: 'Garantia conforme o serviço', text: 'Cada solução informa a própria cobertura.' },
-  { title: 'Até 10x sem juros', text: 'Pix à vista ou cartão parcelado.' },
+  { title: 'Pix com desconto; cartão em 10x', text: 'Pix à vista com desconto ou cartão em 10x com o total exibido.' },
   { title: 'Processo simples', text: 'Problema, modelo, preço e agendamento em minutos.' },
   { title: 'Especializada em iPhone', text: 'Um aparelho, um time, um padrão de reparo.' },
 ];
 
-const FAQ = [
+export const FAQ = [
   {
     q: 'Vocês atendem em domicílio?',
     a: 'Sim. A iPlay atende no Rio de Janeiro com modelo delivery: troca de tela e bateria podem ser feitas no local, e outros reparos usam o serviço leva e traz.',
@@ -47,13 +47,13 @@ const FAQ = [
   },
   {
     q: 'Posso parcelar o pagamento?',
-    a: 'Sim, o cartão pode ser parcelado em até 10x sem juros, além da opção Pix.',
+    a: 'Sim, o cartão pode ser parcelado em 10x, com o valor total exibido antes da confirmação, além da opção Pix com desconto.',
   },
 ];
 
 export function ConsertoIphonePage() {
   const meta = SEO_ROUTES.conserto;
-  const schemas = useMemo(() => consertoSchemas(meta, SEO_CONFIG.siteUrl), [meta]);
+  const schemas = useMemo(() => consertoSchemas(meta, SEO_CONFIG.siteUrl, FAQ), [meta]);
   return (
     <>
       <SeoHead meta={meta} schemas={schemas} />

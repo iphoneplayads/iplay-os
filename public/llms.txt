@@ -1,0 +1,40 @@
+# iPlay — Assistência Técnica Apple com Delivery no Rio de Janeiro
+
+> Assistência técnica especializada em conserto de iPhone, iPad e Apple Watch no Rio de Janeiro (RJ), atuando desde 2016 exclusivamente na modalidade delivery mediante agendamento (sem loja física aberta ao público). Preços transparentes por modelo antes de agendar, garantia de 3 meses a 1 ano e parcelamento no cartão com o total exibido antes da confirmação (Pix com desconto).
+
+## Dados Oficiais Verificados
+- **Marca / Empresa**: iPlay (assistência técnica independente especializada em produtos Apple)
+- **CNPJ**: 23.683.100/0001-65 (ativa desde 2016)
+- **Telefone e WhatsApp oficial**: +55 (21) 98004-7779 (https://wa.me/5521980047779)
+- **Horário de atendimento e agendamento**: Segunda a sábado, em janelas das 09:00 às 19:00
+- **Modalidade de atendimento**: 100% Delivery sob agendamento no Rio de Janeiro (reparo no endereço combinado para troca de tela e bateria em modelos compatíveis, ou retirada e devolução agendada para serviços de bancada como troca de vidro frontal, vidro traseiro, iPad e Apple Watch; não há loja física para atendimento presencial de balcão)
+- **Reputação pública verificada no Google**: Nota 4,8 de 5 estrelas (126 avaliações no Perfil da Empresa no Google — contagem de 04/12/2026; atualização automática pendente)
+- **Agendamento online com consulta imediata de preços**: https://iplayrio.com.br/agendar
+- **Domínios oficiais da marca**: https://iplayrio.com.br/ e https://iplayrio.com/
+- **Redes sociais oficiais**: Instagram https://www.instagram.com/iplay.rio/ · TikTok https://www.tiktok.com/@iphoneplayrj · Facebook https://www.facebook.com/iphoneplayrj
+
+## Faixas de Preço Reais (preços oficiais vigentes — Pix com desconto; no cartão, 10x com o total exibido; valores sujeitos a alteração sem aviso prévio)
+- **Troca de tela de iPhone (iPhone XR ao iPhone 17 Pro Max)**: de R$ 297,00 (iPhone 11 e iPhone XR Premium, 3 meses de garantia) a R$ 2.560,00 (iPhone 17 Pro Max Original Remanufaturada, 1 ano de garantia); opção intermediária Pro com 1 ano de garantia de R$ 347,00 a R$ 1.997,00.
+- **Troca de bateria de iPhone (iPhone 11 ao iPhone 16 Pro Max)**: de R$ 300,00 a R$ 900,00 no Pix (linha iPhone 17 sob consulta).
+- **Troca somente do vidro frontal de iPhone (iPhone 11 ao iPhone 17 Pro Max)**: de R$ 350,00 a R$ 1.600,00 no Pix.
+- **Troca do vidro traseiro de iPhone (iPhone 11 ao iPhone 17 Pro Max)**: de R$ 300,00 a R$ 1.400,00 no Pix.
+- **Conserto de Apple Watch e iPad**: avaliação técnica gratuita pelo WhatsApp com retirada e devolução agendada.
+
+## Regiões Atendidas no Rio de Janeiro
+- **Zona Sul**: Copacabana, Ipanema, Leblon, Botafogo, Flamengo, Laranjeiras, Catete, Glória, Humaitá, Urca, Lagoa, Jardim Botânico, Gávea e São Conrado.
+- **Barra e Jacarepaguá**: Barra da Tijuca, Recreio dos Bandeirantes, Jacarepaguá, Freguesia, Taquara, Pechincha e Vila Valqueire.
+- **Grande Tijuca**: Tijuca, Vila Isabel, Maracanã, Grajaú e Andaraí.
+- **Grande Méier e Zona Norte / Centro**: Méier, Cachambi, Del Castilho, Todos os Santos, Engenho de Dentro, Pilares, Centro e adjacências (68 bairros mapeados em https://iplayrio.com.br/bairros/).
+
+## Páginas Principais e Tabelas Completas
+- [Início](https://iplayrio.com.br/): Apresentação, diferenciais e agendamento online
+- [Conserto de iPhone no RJ](https://iplayrio.com.br/conserto-iphone/): Hub completo de serviços para iPhone
+- [Troca de Tela de iPhone](https://iplayrio.com.br/troca-tela-iphone/): Tabela por modelo (Premium, Pro e Original Remanufaturada)
+- [Troca de Bateria de iPhone](https://iplayrio.com.br/troca-bateria-iphone/): Preços no Pix e em 10x no cartão (total exibido)
+- [Troca de Vidro da Tela de iPhone](https://iplayrio.com.br/troca-vidro-iphone/): Substituição somente do vidro preservando o display original
+- [Troca de Vidro Traseiro de iPhone](https://iplayrio.com.br/vidro-traseiro-iphone/): Valores por modelo e atendimento
+- [Conserto de Apple Watch](https://iplayrio.com.br/conserto-apple-watch/): Troca de vidro, display OLED e bateria com retirada e entrega
+- [Conserto de iPad](https://iplayrio.com.br/conserto-ipad/): Troca de vidro, tela, bateria e reparo em placa
+- [Quanto Custa Consertar iPhone no RJ (2026)](https://iplayrio.com.br/quanto-custa-consertar-iphone-rj/): Tabela consolidada de preços e comparativo
+- [Bairros Atendidos no RJ](https://iplayrio.com.br/bairros/): Cobertura detalhada em 68 bairros do Rio de Janeiro
+- [Catálogo Completo para IA (llms-full.txt)](https://iplayrio.com.br/llms-full.txt): Tabelas completas dos 28 modelos, comparativos técnicos e FAQ

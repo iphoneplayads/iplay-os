@@ -28,12 +28,50 @@ function seoFiles(): Plugin {
     },
     generateBundle() {
       const sitemap = sitemapUrl(siteUrl);
+      // Preserva o robots.txt ao vivo: liberação explícita dos crawlers de IA
+      // e as duas linhas Sitemap (principal + bairros). Sem VITE_SITE_URL,
+      // cai para o robots mínimo (sem Sitemap), como antes.
+      const robots = sitemap
+        ? [
+            'User-agent: OAI-SearchBot',
+            'Allow: /',
+            '',
+            'User-agent: ChatGPT-User',
+            'Allow: /',
+            '',
+            'User-agent: PerplexityBot',
+            'Allow: /',
+            '',
+            'User-agent: Perplexity-User',
+            'Allow: /',
+            '',
+            'User-agent: Claude-SearchBot',
+            'Allow: /',
+            '',
+            'User-agent: Claude-User',
+            'Allow: /',
+            '',
+            'User-agent: Google-Extended',
+            'Allow: /',
+            '',
+            'User-agent: Applebot-Extended',
+            'Allow: /',
+            '',
+            'User-agent: Bingbot',
+            'Allow: /',
+            '',
+            'User-agent: *',
+            'Allow: /',
+            '',
+            `Sitemap: ${sitemap}`,
+            `Sitemap: ${siteUrl}/bairros/sitemap-bairros.xml`,
+            '',
+          ].join('\n')
+        : 'User-agent: *\nAllow: /\n';
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: sitemap
-          ? `User-agent: *\nAllow: /\n\nSitemap: ${sitemap}\n`
-          : `User-agent: *\nAllow: /\n`,
+        source: robots,
       });
       const xml = buildSitemapXml(siteUrl);
       if (xml) {

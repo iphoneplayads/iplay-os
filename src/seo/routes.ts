@@ -1,7 +1,7 @@
 /**
- * Metadados por rota (SEO MASTER — FASE 1).
- * Rotas futuras (/conserto-iphone/ etc.) entram aqui centralmente.
+ * Metadados por rota (SEO MASTER — P0, 2026-12-06).
  * "iPlay OS" NÃO aparece na comunicação pública — a marca é "iPlay".
+ * Domínio principal: https://iplayrio.com.br.
  */
 
 export interface SeoRouteMeta {
@@ -17,7 +17,7 @@ export interface SeoRouteMeta {
 export const SEO_ROUTES = {
   home: {
     id: 'home',
-    title: 'iPlay — Conserto de iPhone no Rio de Janeiro com atendimento delivery',
+    title: 'Conserto de iPhone RJ com Delivery | Assistência Técnica | iPlay',
     description:
       'Conserto de iPhone no Rio de Janeiro com atendimento delivery: escolha o modelo, veja o preço antes de agendar e receba o técnico onde você estiver.',
     canonicalPath: '/',
@@ -96,9 +96,49 @@ export const SEO_ROUTES = {
     robots: 'index,follow',
     ogType: 'website',
   },
+  quantoCusta: {
+    id: 'quantoCusta',
+    title: 'Quanto Custa Consertar iPhone no RJ (2026): Tabela de Tela, Bateria e Vidro | iPlay',
+    description:
+      'Tabela atualizada de preços de conserto de iPhone no Rio de Janeiro em 2026: valores reais de troca de tela, bateria, vidro frontal e traseiro do iPhone 11 ao 17 Pro Max.',
+    canonicalPath: '/quanto-custa-consertar-iphone-rj/',
+    robots: 'index,follow',
+    ogType: 'website',
+  },
+  appleWatch: {
+    id: 'appleWatch',
+    title: 'Conserto de Apple Watch no Rio de Janeiro | Assistência Delivery | iPlay',
+    description:
+      'Conserto de Apple Watch no Rio de Janeiro com logística delivery sob agendamento. Avaliação gratuita para troca de vidro, tela, bateria e falhas de touch.',
+    canonicalPath: '/conserto-apple-watch/',
+    robots: 'index,follow',
+    ogType: 'website',
+  },
+  ipad: {
+    id: 'ipad',
+    title: 'Conserto de iPad no Rio de Janeiro | Tela, Vidro e Bateria | iPlay',
+    description:
+      'Assistência técnica de iPad no Rio de Janeiro com retirada e entrega sob agendamento. Orçamento gratuito para troca de vidro, display e bateria de iPad.',
+    canonicalPath: '/conserto-ipad/',
+    robots: 'index,follow',
+    ogType: 'website',
+  },
+  bairros: {
+    id: 'bairros',
+    title: 'Conserto de iPhone nos Bairros do Rio de Janeiro | iPlay',
+    description:
+      'Encontre a página de conserto de iPhone da iPlay para bairros da Zona Sul, Barra, Jacarepaguá, Grande Méier e Grande Tijuca. Atendimento delivery sob agendamento.',
+    canonicalPath: '/bairros/',
+    robots: 'index,follow',
+    ogType: 'website',
+  },
 } satisfies Record<string, SeoRouteMeta>;
 
-/** URLs públicas, canônicas e indexáveis que EXISTEM (sitemap desta fase). */
+/**
+ * URLs públicas, canônicas e indexáveis que EXISTEM (sitemap desta fase).
+ * /bairros/ NÃO entra aqui — já vive no sitemap próprio de bairros
+ * (/bairros/sitemap-bairros.xml), para não duplicar.
+ */
 export const SEO_SITEMAP_PATHS: string[] = [
   '/',
   '/conserto-iphone/',
@@ -106,4 +146,7 @@ export const SEO_SITEMAP_PATHS: string[] = [
   '/troca-bateria-iphone/',
   '/troca-vidro-iphone/',
   '/vidro-traseiro-iphone/',
+  '/quanto-custa-consertar-iphone-rj/',
+  '/conserto-apple-watch/',
+  '/conserto-ipad/',
 ];

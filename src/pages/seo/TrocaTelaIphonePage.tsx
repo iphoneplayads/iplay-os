@@ -6,6 +6,7 @@ import { SeoHead } from '@/seo/SeoHead';
 import { trocaTelaSchemas } from '@/seo/schemas';
 import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps } from './components/SeoBlocks';
 import { ScreenPriceExplorer } from './ScreenPriceExplorer';
+import { StaticScreenPriceTable } from './components/StaticScreenPriceTable';
 
 const STEPS = [
   { n: '01', title: 'Escolha o modelo', text: 'Selecione a família e o modelo do seu iPhone.' },
@@ -15,7 +16,7 @@ const STEPS = [
   { n: '05', title: 'Pronto', text: 'Técnico no local e tela nova com garantia.' },
 ];
 
-const FAQ = [
+export const FAQ = [
   {
     q: 'Quanto tempo demora a troca de tela?',
     a: 'O atendimento é realizado dentro da janela que você escolher no agendamento, com janelas de duas horas entre 9h e 19h, de segunda a sábado.',
@@ -34,13 +35,13 @@ const FAQ = [
   },
   {
     q: 'Posso pagar parcelado?',
-    a: 'Sim. Além do Pix, o cartão pode ser parcelado em até 10x sem juros, com o valor total exibido antes da confirmação.',
+    a: 'Sim. Pix com desconto; no cartão, 10x, com o valor total exibido antes da confirmação.',
   },
 ];
 
 export function TrocaTelaIphonePage() {
   const meta = SEO_ROUTES.trocaTela;
-  const schemas = useMemo(() => trocaTelaSchemas(meta, SEO_CONFIG.siteUrl), [meta]);
+  const schemas = useMemo(() => trocaTelaSchemas(meta, SEO_CONFIG.siteUrl, FAQ), [meta]);
   return (
     <>
       <SeoHead meta={meta} schemas={schemas} />
@@ -75,7 +76,10 @@ export function TrocaTelaIphonePage() {
         <section id="modelos" className="mt-14 scroll-mt-24">
           <SeoEyebrow>Preço por modelo</SeoEyebrow>
           <SeoH2>Quanto custa trocar a tela do seu iPhone?</SeoH2>
-          <SeoLead>Valores reais, direto do nosso catálogo — iguais aos do agendamento.</SeoLead>
+          <SeoLead>Valores oficiais vigentes — Pix com desconto; no cartão, 10x com o total exibido.</SeoLead>
+          <div className="mt-6">
+            <StaticScreenPriceTable />
+          </div>
           <div className="mt-6">
             <ScreenPriceExplorer />
           </div>
