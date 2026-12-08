@@ -69,6 +69,26 @@ export function DiagnosticIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function WatchIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Base {...props}>
+      <path d="M9 2.5h6l-1 4.5H10z" />
+      <path d="M9 21.5h6l-1-4.5H10z" />
+      <rect x="6" y="7" width="12" height="10" rx="3" />
+      <path d="M12 9.5v2l1.4 1" />
+    </Base>
+  );
+}
+
+export function TabletIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Base {...props}>
+      <rect x="4" y="2.5" width="16" height="19" rx="2.5" />
+      <line x1="10.5" y1="18.6" x2="13.5" y2="18.6" />
+    </Base>
+  );
+}
+
 export function PinIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <Base {...props}>
