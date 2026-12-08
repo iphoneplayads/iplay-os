@@ -92,6 +92,14 @@ export const HOME_FAQ_ITEMS = [
     a: 'Pix com desconto; no cartão, em 10x, com o valor total exibido antes da confirmação.',
   },
   {
+    q: 'O delivery realmente não tem custo?',
+    a: 'Para novos reparos, o deslocamento é uma cortesia da iPlay, sujeito à área de cobertura e à disponibilidade. Em atendimentos de garantia, pode haver taxa de deslocamento de até R$ 100, conforme o bairro.',
+  },
+  {
+    q: 'Qual é a garantia de cada reparo?',
+    a: 'Conforme o reparo: tela Premium, 3 meses; tela Pro ou Original Remanufaturada, 1 ano; bateria Premium, 6 meses; vidro de Apple Watch, 90 dias contra defeitos de fabricação. Vidro traseiro: garantia vitalícia exclusivamente contra descolamento da peça. Não cobre trincas, quebras, quedas ou danos provocados por impactos. Danos físicos, umidade e violação do aparelho podem invalidar a cobertura.',
+  },
+  {
     q: 'Qual o telefone e o CNPJ da iPlay?',
     a: 'Telefone e WhatsApp (21) 98004-7779. CNPJ 23.683.100/0001-65.',
   },
@@ -200,7 +208,7 @@ export function HomePage() {
         <h2 className="mt-3 font-display text-3xl font-extrabold text-gelo sm:text-4xl">
           Você chama. Nós cuidamos do resto.
         </h2>
-        <p className="mt-2 text-base text-cinza">Do primeiro clique até o reparo concluído.</p>
+        <p className="mt-2 text-base text-cinza">Pra que gastar com gasolina e enfrentar esse trânsito caótico do Rio de Janeiro, se podemos ir até você? Do primeiro clique até o reparo concluído.</p>
         <div className="relative mt-10">
           <div aria-hidden="true" className="absolute bottom-4 left-[31px] top-4 w-px bg-linha lg:bottom-auto lg:left-10 lg:right-10 lg:top-[31px] lg:h-px lg:w-auto" />
           <ol className="relative grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-4">
@@ -324,6 +332,7 @@ export function HomePage() {
         <h2 className="mt-3 font-display text-3xl font-extrabold text-gelo sm:text-4xl">
           Por que a iPlay?
         </h2>
+        <p className="mt-3 text-base text-nevoa">Há 10 anos, desde 2016 — mais de 6.800 iPhones salvos.</p>
         <div className="mt-7 grid gap-3 lg:grid-cols-2">
           <div className="rounded-3xl border border-lima/40 bg-musgo p-8 sm:p-10">
             <IconChip size={72}><PinIcon /></IconChip>
@@ -398,6 +407,11 @@ export function HomePage() {
               <p className="mt-2 text-sm leading-relaxed text-nevoa">{item.a}</p>
             </details>
           ))}
+        </div>
+        <div className="mt-5">
+          <Link to="/orientacoes/" className="text-sm font-bold text-lima hover:underline">
+            Ver orientações sobre reparos de iPhone →
+          </Link>
         </div>
       </section>
 

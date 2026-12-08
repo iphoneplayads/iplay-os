@@ -52,6 +52,15 @@ describe('SEO fundação', () => {
       '/troca-bateria-iphone/',
       '/troca-vidro-iphone/',
       '/vidro-traseiro-iphone/',
+      '/quanto-custa-consertar-iphone-rj/',
+      '/conserto-apple-watch/',
+      '/conserto-ipad/',
+      '/outros-defeitos-iphone/',
+      '/orientacoes/',
+      '/orientacoes/tela-premium-pro-remanufaturada/',
+      '/orientacoes/bateria-descarregando-rapido/',
+      '/orientacoes/assistencia-delivery-rj/',
+      '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
     ]);
     const xml = buildSitemapXml('https://www.iplay.example') ?? '';
     assert.ok(!xml.includes('/admin') && !xml.includes('/agendar'));
@@ -95,7 +104,7 @@ describe('SEO landings 2A/2B', () => {
     assert.equal(SEO_ROUTES.vidroTraseiro.robots, 'index,follow');
   });
 
-  it('sitemap contém as 6 URLs e nada futuro', () => {
+  it('sitemap contém as 15 URLs e nada futuro', () => {
     assert.deepEqual(SEO_SITEMAP_PATHS, [
       '/',
       '/conserto-iphone/',
@@ -103,6 +112,15 @@ describe('SEO landings 2A/2B', () => {
       '/troca-bateria-iphone/',
       '/troca-vidro-iphone/',
       '/vidro-traseiro-iphone/',
+      '/quanto-custa-consertar-iphone-rj/',
+      '/conserto-apple-watch/',
+      '/conserto-ipad/',
+      '/outros-defeitos-iphone/',
+      '/orientacoes/',
+      '/orientacoes/tela-premium-pro-remanufaturada/',
+      '/orientacoes/bateria-descarregando-rapido/',
+      '/orientacoes/assistencia-delivery-rj/',
+      '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
     ]);
     const xml = buildSitemapXml('https://www.iplay.example') ?? '';
     assert.ok(!xml.includes('/admin') && !xml.includes('/agendar') && !xml.includes('blog'));
@@ -191,8 +209,8 @@ describe('SEO hidratação 2C', () => {
     assert.ok(!/userAgent|Googlebot|bot\b/i.test(main + entry), 'sem sniffing de bot');
   });
 
-  it('rotas prerenderizadas são as seis (sem modelo/bairro/blog)', () => {
-    for (const id of ['home', 'conserto', 'trocaTela', 'trocaBateria', 'trocaVidro', 'vidroTraseiro']) {
+  it('rotas prerenderizadas incluem as doze (sem modelo/bairro/blog)', () => {
+    for (const id of ['home', 'conserto', 'trocaTela', 'trocaBateria', 'trocaVidro', 'vidroTraseiro', 'outrosDefeitos', 'orientacoes', 'orientacaoTela', 'orientacaoBateria', 'orientacaoDelivery', 'orientacaoGuia']) {
       assert.ok(entry.includes(`'${id}'`), id);
     }
     assert.ok(!/bateria-nova|por-modelo|blog/.test(entry));

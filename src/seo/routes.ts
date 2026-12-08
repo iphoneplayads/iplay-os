@@ -96,6 +96,60 @@ export const SEO_ROUTES = {
     robots: 'index,follow',
     ogType: 'website',
   },
+  outrosDefeitos: {
+    id: 'outrosDefeitos',
+    title: 'Outros defeitos de iPhone no RJ | iPlay',
+    description:
+      'iPhone não carrega, não liga ou com falha de áudio e câmera? Veja como funciona o diagnóstico e solicite o orçamento grátis com a iPlay no Rio de Janeiro.',
+    canonicalPath: '/outros-defeitos-iphone/',
+    robots: 'index,follow',
+    ogType: 'website',
+  },
+  orientacoes: {
+    id: 'orientacoes',
+    title: 'Orientações sobre reparos de iPhone | iPlay',
+    description:
+      'Dúvidas sobre reparos, peças e atendimento no Rio de Janeiro: bateria, telas, vidro traseiro e delivery.',
+    canonicalPath: '/orientacoes/',
+    robots: 'index,follow',
+    ogType: 'website',
+  },
+  orientacaoTela: {
+    id: 'orientacaoTela',
+    title: 'Tela Premium, Pro e Original Remanufaturada: como escolher? | iPlay',
+    description:
+      'Entenda a diferença entre tela Premium, Pro e Original Remanufaturada: tecnologia, remanufatura e garantia antes de escolher o reparo.',
+    canonicalPath: '/orientacoes/tela-premium-pro-remanufaturada/',
+    robots: 'index,follow',
+    ogType: 'article',
+  },
+  orientacaoBateria: {
+    id: 'orientacaoBateria',
+    title: 'Por que a bateria do iPhone descarrega rápido? | iPlay',
+    description:
+      'Brilho alto, apps em segundo plano e sinal fraco podem aumentar o consumo. Saiba quando pedir uma avaliação da bateria do iPhone no RJ.',
+    canonicalPath: '/orientacoes/bateria-descarregando-rapido/',
+    robots: 'index,follow',
+    ogType: 'article',
+  },
+  orientacaoDelivery: {
+    id: 'orientacaoDelivery',
+    title: 'Como funciona a assistência de iPhone delivery no RJ? | iPlay',
+    description:
+      'Confirme a cobertura, aprove o orçamento grátis antes do reparo e entenda o delivery inicial e o retorno de garantia da iPlay no Rio de Janeiro.',
+    canonicalPath: '/orientacoes/assistencia-delivery-rj/',
+    robots: 'index,follow',
+    ogType: 'article',
+  },
+  orientacaoGuia: {
+    id: 'orientacaoGuia',
+    title: 'Assistência Técnica de iPhone no RJ: Como Escolher com Segurança | iPlay',
+    description:
+      'Guia prático para escolher assistência técnica de iPhone no Rio de Janeiro: critérios de garantia, CNPJ, tipos de tela, avaliação no Google e funcionamento do delivery.',
+    canonicalPath: '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
+    robots: 'index,follow',
+    ogType: 'article',
+  },
   quantoCusta: {
     id: 'quantoCusta',
     title: 'Quanto Custa Consertar iPhone no RJ (2026): Tabela de Tela, Bateria e Vidro | iPlay',
@@ -146,6 +200,12 @@ export const SEO_SITEMAP_PATHS: string[] = [
   '/troca-bateria-iphone/',
   '/troca-vidro-iphone/',
   '/vidro-traseiro-iphone/',
+  '/outros-defeitos-iphone/',
+  '/orientacoes/',
+  '/orientacoes/tela-premium-pro-remanufaturada/',
+  '/orientacoes/bateria-descarregando-rapido/',
+  '/orientacoes/assistencia-delivery-rj/',
+  '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
   '/quanto-custa-consertar-iphone-rj/',
   '/conserto-apple-watch/',
   '/conserto-ipad/',

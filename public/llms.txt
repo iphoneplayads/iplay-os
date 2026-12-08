@@ -37,4 +37,10 @@
 - [Conserto de iPad](https://iplayrio.com.br/conserto-ipad/): Troca de vidro, tela, bateria e reparo em placa
 - [Quanto Custa Consertar iPhone no RJ (2026)](https://iplayrio.com.br/quanto-custa-consertar-iphone-rj/): Tabela consolidada de preços e comparativo
 - [Bairros Atendidos no RJ](https://iplayrio.com.br/bairros/): Cobertura detalhada em 68 bairros do Rio de Janeiro
+- [Outros defeitos de iPhone no RJ](https://iplayrio.com.br/outros-defeitos-iphone/): iPhone não carrega, não liga, áudio e câmeras — diagnóstico e orçamento grátis
+- [Orientações sobre reparos de iPhone](https://iplayrio.com.br/orientacoes/): Guias sobre bateria, telas e delivery
+- [Tela Premium, Pro e Original Remanufaturada](https://iplayrio.com.br/orientacoes/tela-premium-pro-remanufaturada/): Como escolher a tela do iPhone
+- [Por que a bateria do iPhone descarrega rápido?](https://iplayrio.com.br/orientacoes/bateria-descarregando-rapido/): Consumo, avaliação e contratação do serviço
+- [Assistência de iPhone delivery no RJ](https://iplayrio.com.br/orientacoes/assistencia-delivery-rj/): Cobertura, orçamento grátis e retorno de garantia
+- [Como escolher assistência técnica de iPhone no RJ](https://iplayrio.com.br/orientacoes/assistencia-tecnica-iphone-rj-guia/): Checklist de 6 critérios e FAQ
 - [Catálogo Completo para IA (llms-full.txt)](https://iplayrio.com.br/llms-full.txt): Tabelas completas dos 28 modelos, comparativos técnicos e FAQ
