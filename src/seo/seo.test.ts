@@ -61,6 +61,8 @@ describe('SEO fundação', () => {
       '/orientacoes/bateria-descarregando-rapido/',
       '/orientacoes/assistencia-delivery-rj/',
       '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
+      '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
+      '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
     ]);
     const xml = buildSitemapXml('https://www.iplay.example') ?? '';
     assert.ok(!xml.includes('/admin') && !xml.includes('/agendar'));
@@ -121,6 +123,8 @@ describe('SEO landings 2A/2B', () => {
       '/orientacoes/bateria-descarregando-rapido/',
       '/orientacoes/assistencia-delivery-rj/',
       '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
+      '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
+      '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
     ]);
     const xml = buildSitemapXml('https://www.iplay.example') ?? '';
     assert.ok(!xml.includes('/admin') && !xml.includes('/agendar') && !xml.includes('blog'));
@@ -210,7 +214,7 @@ describe('SEO hidratação 2C', () => {
   });
 
   it('rotas prerenderizadas incluem as doze (sem modelo/bairro/blog)', () => {
-    for (const id of ['home', 'conserto', 'trocaTela', 'trocaBateria', 'trocaVidro', 'vidroTraseiro', 'outrosDefeitos', 'orientacoes', 'orientacaoTela', 'orientacaoBateria', 'orientacaoDelivery', 'orientacaoGuia']) {
+    for (const id of ['home', 'conserto', 'trocaTela', 'trocaBateria', 'trocaVidro', 'vidroTraseiro', 'outrosDefeitos', 'orientacoes', 'orientacaoTela', 'orientacaoBateria', 'orientacaoDelivery', 'orientacaoGuia', 'orientacaoMesmoDia', 'orientacaoVidroTraseiro']) {
       assert.ok(entry.includes(`'${id}'`), id);
     }
     assert.ok(!/bateria-nova|por-modelo|blog/.test(entry));

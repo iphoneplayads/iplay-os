@@ -150,6 +150,24 @@ export const SEO_ROUTES = {
     robots: 'index,follow',
     ogType: 'article',
   },
+  orientacaoMesmoDia: {
+    id: 'orientacaoMesmoDia',
+    title: 'Conserto de iPhone delivery no mesmo dia no RJ | iPlay',
+    description:
+      'Precisa de conserto de iPhone delivery no mesmo dia no Rio de Janeiro? Veja como funciona a visita, prazos, garantia por peça e como agendar com a iPlay.',
+    canonicalPath: '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
+    robots: 'index,follow',
+    ogType: 'article',
+  },
+  orientacaoVidroTraseiro: {
+    id: 'orientacaoVidroTraseiro',
+    title: 'Vidro traseiro ou carcaça do iPhone: qual trocar? | iPlay',
+    description:
+      'Vale mais a pena trocar o vidro traseiro do iPhone ou a carcaça inteira? Entenda quando cada reparo faz sentido e agende atendimento delivery no RJ.',
+    canonicalPath: '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
+    robots: 'index,follow',
+    ogType: 'article',
+  },
   quantoCusta: {
     id: 'quantoCusta',
     title: 'Quanto Custa Consertar iPhone no RJ (2026): Tabela de Tela, Bateria e Vidro | iPlay',
@@ -206,6 +224,8 @@ export const SEO_SITEMAP_PATHS: string[] = [
   '/orientacoes/bateria-descarregando-rapido/',
   '/orientacoes/assistencia-delivery-rj/',
   '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
+  '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
+  '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
   '/quanto-custa-consertar-iphone-rj/',
   '/conserto-apple-watch/',
   '/conserto-ipad/',
