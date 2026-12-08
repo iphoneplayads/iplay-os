@@ -46,12 +46,13 @@ export function SeoHead({ meta, schemas = [] }: { meta: SeoRouteMeta; schemas?: 
     upsertMeta('property', 'og:locale', SEO_CONFIG.locale);
     upsertMeta('property', 'og:site_name', SEO_CONFIG.brand);
     if (canonical) upsertMeta('property', 'og:url', canonical);
-    if (SEO_CONFIG.defaultImage) upsertMeta('property', 'og:image', SEO_CONFIG.defaultImage);
+    const image = base ? `${base}${SEO_CONFIG.defaultImagePath}` : null;
+    if (image) upsertMeta('property', 'og:image', image);
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', meta.title);
     upsertMeta('name', 'twitter:description', meta.description);
-    if (SEO_CONFIG.defaultImage) upsertMeta('name', 'twitter:image', SEO_CONFIG.defaultImage);
+    if (image) upsertMeta('name', 'twitter:image', image);
 
     const scripts: HTMLScriptElement[] = schemas.map((schema) => {
       const el = document.createElement('script');

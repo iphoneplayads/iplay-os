@@ -17,7 +17,7 @@ export interface SeoRouteMeta {
 export const SEO_ROUTES = {
   home: {
     id: 'home',
-    title: 'Conserto de iPhone RJ com Delivery | Assistência Técnica | iPlay',
+    title: 'Conserto de iPhone RJ com Delivery | Assistência | iPlay',
     description:
       'Conserto de iPhone no Rio de Janeiro com atendimento delivery: escolha o modelo, veja o preço antes de agendar e receba o técnico onde você estiver.',
     canonicalPath: '/',

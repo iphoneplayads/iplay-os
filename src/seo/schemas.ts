@@ -61,23 +61,57 @@ export function localBusinessSchema(): Record<string, unknown> {
   };
 }
 
+export const ORGANIZATION_ID = 'https://iplayrio.com.br/#organization';
+
 /**
- * Organization — entidade genérica sem endereço, geo ou avaliação.
- * As páginas usam LocalBusiness (localBusinessSchema) como entidade
- * principal; este export existe para os testes estáticos da fundação
- * SEO (src/seo/seo.test.ts), que verificam que a Organization não
- * carrega endereço, geo nem aggregateRating.
+ * Organization — a marca, sem geo ou avaliação (a nota fica no
+ * LocalBusiness). Emitida na home junto de LocalBusiness/WebPage/
+ * FAQPage/WebSite para o Google e as IAs entenderem quem é a marca.
  */
 export function organizationSchema(): Record<string, unknown> {
   const sameAs = [SEO_CONFIG.instagram, SEO_CONFIG.tiktok, SEO_CONFIG.facebook, SEO_CONFIG.googleMaps].filter(
     (u: string) => u !== '',
   );
+  const base = SEO_CONFIG.siteUrl ?? 'https://iplayrio.com.br';
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name: 'iPlay - Conserto de iPhone RJ',
-    url: SEO_CONFIG.siteUrl ?? 'https://iplayrio.com.br',
+    url: base,
+    logo: `${base}${SEO_CONFIG.defaultImagePath}`,
+    taxID: '23.683.100/0001-65',
+    telephone: '+55-21-98004-7779',
+    foundingDate: '2016',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+55-21-98004-7779',
+      contactType: 'customer service',
+      areaServed: 'Rio de Janeiro',
+      availableLanguage: ['Portuguese'],
+    },
     sameAs,
+  };
+}
+
+/**
+ * WebSite — o site como entidade, publicado pela Organization.
+ * Sem SearchAction: não existe busca interna no site, então não
+ * inventamos uma.
+ */
+export function webSiteSchema(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://iplayrio.com.br/#website',
+    name: 'iPlay',
+    url: SEO_CONFIG.siteUrl ?? 'https://iplayrio.com.br',
+    inLanguage: 'pt-BR',
+    publisher: {
+      '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
+      name: 'iPlay - Conserto de iPhone RJ',
+    },
   };
 }
 
@@ -191,7 +225,12 @@ export function homeSchemas(
 ): Array<Record<string, unknown>> {
   const url = siteUrl ? `${siteUrl}/` : undefined;
   return withFaq(
-    [localBusinessSchema(), webPageSchema({ name: meta.title, url, description: meta.description })],
+    [
+      localBusinessSchema(),
+      organizationSchema(),
+      webSiteSchema(),
+      webPageSchema({ name: meta.title, url, description: meta.description }),
+    ],
     faq,
   );
 }

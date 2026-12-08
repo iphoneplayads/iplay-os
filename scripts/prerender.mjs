@@ -53,9 +53,25 @@ for (const target of PRERENDER_TARGETS) {
     /<meta name="description" content=".*?" \/>/,
     `<meta name="description" content="${escapeHtml(target.meta.description)}" />`,
   );
+  const canonical = url && target.meta.canonicalPath ? `${url}${target.meta.canonicalPath}` : null;
+  const image = url ? `${url}/brand/logo-iplay.png` : null;
   const extra = [
     `<meta name="robots" content="${target.meta.robots}" />`,
-    url && target.meta.canonicalPath ? `<link rel="canonical" href="${url}${target.meta.canonicalPath}" />` : null,
+    canonical ? `<link rel="canonical" href="${canonical}" />` : null,
+    // Open Graph + Twitter Card estáticos (sem depender de JS): título e
+    // descrição próprios de cada rota; url/imagem absolutos só com
+    // VITE_SITE_URL válido, como o canonical.
+    `<meta property="og:title" content="${escapeHtml(target.meta.title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(target.meta.description)}" />`,
+    `<meta property="og:type" content="${target.meta.ogType}" />`,
+    `<meta property="og:locale" content="pt_BR" />`,
+    `<meta property="og:site_name" content="iPlay" />`,
+    canonical ? `<meta property="og:url" content="${canonical}" />` : null,
+    image ? `<meta property="og:image" content="${image}" />` : null,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${escapeHtml(target.meta.title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(target.meta.description)}" />`,
+    image ? `<meta name="twitter:image" content="${image}" />` : null,
     ...targetSchemas(target.routeId, url).map(
       (schema) => `<script type="application/ld+json">${JSON.stringify(schema)}</script>`,
     ),
