@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { APP_CONFIG, SOCIAL_PROOF } from '@/config/app';
 import { trackEvent } from '@/lib/analytics/events';
 import { GoogleProof } from '@/components/brand/GoogleProof';
-import { BeforeAfter } from '@/components/brand/BeforeAfter';
 import {
   BackGlassIcon,
   BatteryIcon,
@@ -48,8 +47,11 @@ import {
  *       "Pix com desconto; cartão em 10x" com o total exibido.
  *   (b) a campanha mostra "113 avaliações no Google (nov/2026)" — aqui
  *       segue o SOCIAL_PROOF do P0 (4,8 / 126, screenshot de 04/12/2026).
- *   (c) a imagem do hero da campanha é a antiga do Black November
- *       (encerrado) — mantido o comparador atual com os assets /brand.
+ *   (c) CORREÇÃO 2026-12-08 (fix-hero-campanha): o hero da campanha USA
+ *       sim a imagem Black November (assets/iplay-02.webp — iPhones
+ *       trincados + "BLACK NOVEMBER / Descontos exclusivos") à direita
+ *       do H1, confirmada por print do dono. O comparador Sem/Com iPlay
+ *       do PR #8 estava errado e foi removido daqui.
  */
 
 const WA_LINK = `https://wa.me/${APP_CONFIG.company.whatsapp}?text=${encodeURIComponent('Olá! Tenho dúvidas sobre o conserto do meu iPhone.')}`;
@@ -232,8 +234,13 @@ export function HomePage() {
               do serviço.
             </p>
           </div>
-          {/* Comparador Sem iPlay / Com iPlay (assets /brand já existentes) */}
-          <BeforeAfter beforeSrc={`${import.meta.env.BASE_URL}brand/iphone-broken.png`} afterSrc={`${import.meta.env.BASE_URL}brand/iphone-repaired.png`} />
+          {/* Imagem do hero da campanha: Black November (assets/iplay-02.webp) */}
+          <img
+            src={`${import.meta.env.BASE_URL}assets/iplay-02.webp`}
+            alt="Black November iPlay: descontos exclusivos, com iPhones, iPad e Apple Watch"
+            className="w-full rounded-3xl"
+            loading="eager"
+          />
         </div>
       </section>
 
