@@ -1,0 +1,78 @@
+import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { SEO_CONFIG } from '@/seo/config';
+import { SEO_ROUTES } from '@/seo/routes';
+import { SeoHead } from '@/seo/SeoHead';
+import { orientacoesHubSchemas } from '@/seo/schemas';
+import { Breadcrumbs, SeoEyebrow, SeoH2 } from './components/SeoBlocks';
+
+/**
+ * Hub de orientações — portado do iplayrio.com (2026-12-08).
+ * Lista os guias publicados no .com.br. O artigo sobre vidro traseiro
+ * trincado ainda não foi portado (conteúdo não verificado no .com) e
+ * por isso não aparece aqui.
+ */
+
+const ARTICLES = [
+  {
+    href: '/orientacoes/bateria-descarregando-rapido/',
+    title: 'Por que a bateria do iPhone descarrega rápido?',
+    text: 'Consumo nem sempre é defeito: veja o que revisar e quando pedir uma avaliação.',
+  },
+  {
+    href: '/orientacoes/tela-premium-pro-remanufaturada/',
+    title: 'Tela Premium, Pro e Original Remanufaturada: como escolher?',
+    text: 'Compare tecnologia, remanufatura e garantia antes de decidir.',
+  },
+  {
+    href: '/orientacoes/assistencia-delivery-rj/',
+    title: 'Como funciona a assistência de iPhone delivery no RJ?',
+    text: 'Cobertura, orçamento grátis antes do reparo e retorno de garantia.',
+  },
+  {
+    href: '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
+    title: 'Assistência Técnica de iPhone no RJ: Como Escolher com Segurança',
+    text: 'Checklist de 6 critérios verificáveis e perguntas frequentes.',
+  },
+];
+
+export function OrientacoesHubPage() {
+  const meta = SEO_ROUTES.orientacoes;
+  const schemas = useMemo(() => orientacoesHubSchemas(meta, SEO_CONFIG.siteUrl), [meta]);
+  return (
+    <>
+      <SeoHead meta={meta} schemas={schemas} />
+      <div className="mx-auto w-full max-w-5xl">
+        <Breadcrumbs items={[{ label: 'Início', href: '/' }, { label: 'Orientações' }]} />
+
+        <section className="mt-6 rounded-3xl border border-linha bg-musgo p-8 sm:p-12">
+          <SeoEyebrow>Orientações</SeoEyebrow>
+          <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-gelo sm:text-5xl">
+            Orientações sobre reparos de iPhone
+          </h1>
+          <p className="mt-4 max-w-xl text-lg text-nevoa">
+            Dúvidas sobre reparos, peças e atendimento no Rio de Janeiro.
+          </p>
+        </section>
+
+        <section className="mt-14">
+          <SeoEyebrow>Guias</SeoEyebrow>
+          <SeoH2>Orientações para cuidar do seu iPhone</SeoH2>
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {ARTICLES.map((article) => (
+              <Link
+                key={article.href}
+                to={article.href}
+                className="group rounded-3xl border border-linha bg-musgo p-6 transition hover:border-lima active:scale-[0.99]"
+              >
+                <p className="font-display text-lg font-extrabold leading-snug text-gelo">{article.title}</p>
+                <p className="mt-2 text-sm text-cinza">{article.text}</p>
+                <span className="mt-3 block text-sm font-bold text-lima">Ler orientação →</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}

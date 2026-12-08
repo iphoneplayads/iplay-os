@@ -241,7 +241,7 @@ export function trocaTelaSchemas(
   );
 }
 
-function servicePageSchemas(
+export function servicePageSchemas(
   serviceName: string,
   path: string,
   crumb: string,
@@ -287,4 +287,52 @@ export function vidroTraseiroSchemas(meta: PageMetaInput, siteUrl?: string): Arr
     meta,
     siteUrl,
   );
+}
+
+/**
+ * Páginas informativas (orientações e guias) — mesma composição das
+ * páginas de serviço, com o hub "Orientações" no breadcrumb.
+ */
+export function orientacaoSchemas(
+  serviceName: string,
+  path: string,
+  crumb: string,
+  meta: PageMetaInput,
+  siteUrl?: string,
+  faq?: FaqInput[],
+): Array<Record<string, unknown>> {
+  const url = siteUrl ? `${siteUrl}${path}` : undefined;
+  const home = siteUrl ? `${siteUrl}/` : undefined;
+  const hub = siteUrl ? `${siteUrl}/orientacoes/` : undefined;
+  return withFaq(
+    [
+      localBusinessSchema(),
+      webPageSchema({ name: meta.title, url, description: meta.description }),
+      serviceSchema({ name: serviceName, url, description: meta.description }),
+      breadcrumbSchema([
+        { name: 'Início', url: home },
+        { name: 'Orientações', url: hub },
+        { name: crumb, url },
+      ]),
+    ],
+    faq,
+  );
+}
+
+/** Hub /orientacoes/ — breadcrumb sem nível intermediário. */
+export function orientacoesHubSchemas(
+  meta: PageMetaInput,
+  siteUrl?: string,
+): Array<Record<string, unknown>> {
+  const url = siteUrl ? `${siteUrl}/orientacoes/` : undefined;
+  const home = siteUrl ? `${siteUrl}/` : undefined;
+  return [
+    localBusinessSchema(),
+    webPageSchema({ name: meta.title, url, description: meta.description }),
+    serviceSchema({ name: 'Orientações sobre reparos de iPhone', url, description: meta.description }),
+    breadcrumbSchema([
+      { name: 'Início', url: home },
+      { name: 'Orientações', url },
+    ]),
+  ];
 }
