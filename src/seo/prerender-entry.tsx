@@ -9,8 +9,14 @@ import { TrocaBateriaIphonePage, FAQ as bateriaFaq } from '@/pages/seo/TrocaBate
 import { TrocaTelaIphonePage, FAQ as trocaTelaFaq } from '@/pages/seo/TrocaTelaIphonePage';
 import { TrocaVidroIphonePage } from '@/pages/seo/TrocaVidroIphonePage';
 import { VidroTraseiroIphonePage } from '@/pages/seo/VidroTraseiroIphonePage';
+import { OutrosDefeitosIphonePage } from '@/pages/seo/OutrosDefeitosIphonePage';
+import { OrientacoesHubPage } from '@/pages/seo/OrientacoesHubPage';
+import { OrientacaoTelaPage } from '@/pages/seo/OrientacaoTelaPage';
+import { OrientacaoBateriaPage } from '@/pages/seo/OrientacaoBateriaPage';
+import { OrientacaoDeliveryPage } from '@/pages/seo/OrientacaoDeliveryPage';
+import { OrientacaoGuiaPage, FAQ as guiaFaq } from '@/pages/seo/OrientacaoGuiaPage';
 import { SEO_ROUTES, type SeoRouteMeta } from '@/seo/routes';
-import { bateriaSchemas, consertoSchemas, homeSchemas, trocaTelaSchemas, vidroSchemas, vidroTraseiroSchemas } from '@/seo/schemas';
+import { bateriaSchemas, consertoSchemas, homeSchemas, orientacaoSchemas, orientacoesHubSchemas, servicePageSchemas, trocaTelaSchemas, vidroSchemas, vidroTraseiroSchemas } from '@/seo/schemas';
 
 /**
  * Entry do prerender (Node, sem DOM, sem rede, sem Supabase).
@@ -23,7 +29,7 @@ import { bateriaSchemas, consertoSchemas, homeSchemas, trocaTelaSchemas, vidroSc
  */
 
 export interface PrerenderTarget {
-  routeId: 'home' | 'conserto' | 'trocaTela' | 'trocaBateria' | 'trocaVidro' | 'vidroTraseiro';
+  routeId: 'home' | 'conserto' | 'trocaTela' | 'trocaBateria' | 'trocaVidro' | 'vidroTraseiro' | 'outrosDefeitos' | 'orientacoes' | 'orientacaoTela' | 'orientacaoBateria' | 'orientacaoDelivery' | 'orientacaoGuia';
   meta: SeoRouteMeta;
   outFile: string;
 }
@@ -35,6 +41,12 @@ export const PRERENDER_TARGETS: PrerenderTarget[] = [
   { routeId: 'trocaBateria', meta: SEO_ROUTES.trocaBateria, outFile: 'troca-bateria-iphone/index.html' },
   { routeId: 'trocaVidro', meta: SEO_ROUTES.trocaVidro, outFile: 'troca-vidro-iphone/index.html' },
   { routeId: 'vidroTraseiro', meta: SEO_ROUTES.vidroTraseiro, outFile: 'vidro-traseiro-iphone/index.html' },
+  { routeId: 'outrosDefeitos', meta: SEO_ROUTES.outrosDefeitos, outFile: 'outros-defeitos-iphone/index.html' },
+  { routeId: 'orientacoes', meta: SEO_ROUTES.orientacoes, outFile: 'orientacoes/index.html' },
+  { routeId: 'orientacaoTela', meta: SEO_ROUTES.orientacaoTela, outFile: 'orientacoes/tela-premium-pro-remanufaturada/index.html' },
+  { routeId: 'orientacaoBateria', meta: SEO_ROUTES.orientacaoBateria, outFile: 'orientacoes/bateria-descarregando-rapido/index.html' },
+  { routeId: 'orientacaoDelivery', meta: SEO_ROUTES.orientacaoDelivery, outFile: 'orientacoes/assistencia-delivery-rj/index.html' },
+  { routeId: 'orientacaoGuia', meta: SEO_ROUTES.orientacaoGuia, outFile: 'orientacoes/assistencia-tecnica-iphone-rj-guia/index.html' },
 ];
 
 const PAGE_BY_ROUTE = {
@@ -44,6 +56,12 @@ const PAGE_BY_ROUTE = {
   trocaBateria: TrocaBateriaIphonePage,
   trocaVidro: TrocaVidroIphonePage,
   vidroTraseiro: VidroTraseiroIphonePage,
+  outrosDefeitos: OutrosDefeitosIphonePage,
+  orientacoes: OrientacoesHubPage,
+  orientacaoTela: OrientacaoTelaPage,
+  orientacaoBateria: OrientacaoBateriaPage,
+  orientacaoDelivery: OrientacaoDeliveryPage,
+  orientacaoGuia: OrientacaoGuiaPage,
 } as const;
 
 export function renderTargetBody(routeId: PrerenderTarget['routeId']): string {
@@ -72,5 +90,16 @@ export function targetSchemas(routeId: PrerenderTarget['routeId'], siteUrl?: str
   if (routeId === 'trocaTela') return trocaTelaSchemas(meta, siteUrl, trocaTelaFaq);
   if (routeId === 'trocaBateria') return bateriaSchemas(meta, siteUrl, bateriaFaq);
   if (routeId === 'trocaVidro') return vidroSchemas(meta, siteUrl);
+  if (routeId === 'outrosDefeitos')
+    return servicePageSchemas('Outros defeitos de iPhone', '/outros-defeitos-iphone/', 'Outros defeitos', meta, siteUrl);
+  if (routeId === 'orientacoes') return orientacoesHubSchemas(meta, siteUrl);
+  if (routeId === 'orientacaoTela')
+    return orientacaoSchemas('Tela Premium, Pro e Original Remanufaturada', '/orientacoes/tela-premium-pro-remanufaturada/', 'Tela Premium, Pro e Original', meta, siteUrl);
+  if (routeId === 'orientacaoBateria')
+    return orientacaoSchemas('Bateria do iPhone descarregando rápido', '/orientacoes/bateria-descarregando-rapido/', 'Bateria descarregando rápido', meta, siteUrl);
+  if (routeId === 'orientacaoDelivery')
+    return orientacaoSchemas('Assistência de iPhone delivery no RJ', '/orientacoes/assistencia-delivery-rj/', 'Assistência delivery no RJ', meta, siteUrl);
+  if (routeId === 'orientacaoGuia')
+    return orientacaoSchemas('Assistência técnica de iPhone no RJ', '/orientacoes/assistencia-tecnica-iphone-rj-guia/', 'Como escolher assistência', meta, siteUrl, guiaFaq);
   return vidroTraseiroSchemas(meta, siteUrl);
 }

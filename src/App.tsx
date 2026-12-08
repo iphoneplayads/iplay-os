@@ -17,6 +17,12 @@ import { TrocaBateriaIphonePage } from '@/pages/seo/TrocaBateriaIphonePage';
 import { TrocaTelaIphonePage } from '@/pages/seo/TrocaTelaIphonePage';
 import { TrocaVidroIphonePage } from '@/pages/seo/TrocaVidroIphonePage';
 import { VidroTraseiroIphonePage } from '@/pages/seo/VidroTraseiroIphonePage';
+import { OutrosDefeitosIphonePage } from '@/pages/seo/OutrosDefeitosIphonePage';
+import { OrientacoesHubPage } from '@/pages/seo/OrientacoesHubPage';
+import { OrientacaoTelaPage } from '@/pages/seo/OrientacaoTelaPage';
+import { OrientacaoBateriaPage } from '@/pages/seo/OrientacaoBateriaPage';
+import { OrientacaoDeliveryPage } from '@/pages/seo/OrientacaoDeliveryPage';
+import { OrientacaoGuiaPage } from '@/pages/seo/OrientacaoGuiaPage';
 import { useMemo } from 'react';
 import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
@@ -109,6 +115,72 @@ export function App() {
                 element={
                   <PublicLayout wide>
                     <VidroTraseiroIphonePage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/outros-defeitos-iphone', '/outros-defeitos-iphone/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <OutrosDefeitosIphonePage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/orientacoes', '/orientacoes/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <OrientacoesHubPage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/orientacoes/tela-premium-pro-remanufaturada', '/orientacoes/tela-premium-pro-remanufaturada/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <OrientacaoTelaPage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/orientacoes/bateria-descarregando-rapido', '/orientacoes/bateria-descarregando-rapido/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <OrientacaoBateriaPage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/orientacoes/assistencia-delivery-rj', '/orientacoes/assistencia-delivery-rj/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <OrientacaoDeliveryPage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/orientacoes/assistencia-tecnica-iphone-rj-guia', '/orientacoes/assistencia-tecnica-iphone-rj-guia/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <OrientacaoGuiaPage />
                   </PublicLayout>
                 }
               />

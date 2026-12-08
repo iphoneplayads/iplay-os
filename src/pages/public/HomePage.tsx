@@ -148,6 +148,14 @@ export const HOME_FAQ_ITEMS = [
     a: 'A troca de tela é feita no mesmo dia, dentro da janela agendada, em cerca de 30 minutos para os modelos compatíveis.',
   },
   {
+    q: 'O delivery realmente não tem custo?',
+    a: 'Para novos reparos, o deslocamento é uma cortesia da iPlay, sujeito à área de cobertura e à disponibilidade. Em atendimentos de garantia, pode haver taxa de deslocamento de até R$ 100, conforme o bairro.',
+  },
+  {
+    q: 'Qual é a garantia de cada reparo?',
+    a: 'Conforme o reparo: tela Premium, 3 meses; tela Pro ou Original Remanufaturada, 1 ano; bateria Premium, 6 meses; vidro de Apple Watch, 90 dias contra defeitos de fabricação. Vidro traseiro: garantia vitalícia exclusivamente contra descolamento da peça. Não cobre trincas, quebras, quedas ou danos provocados por impactos. Danos físicos, umidade e violação do aparelho podem invalidar a cobertura.',
+  },
+  {
     q: 'Qual o telefone e o CNPJ da iPlay?',
     a: 'Telefone e WhatsApp (21) 98004-7779. CNPJ 23.683.100/0001-65.',
   },
@@ -407,6 +415,11 @@ export function HomePage() {
               <p className="mt-2 text-sm leading-relaxed text-nevoa">{item.a}</p>
             </details>
           ))}
+        </div>
+        <div className="mt-5">
+          <Link to="/orientacoes/" className="text-sm font-bold text-lima hover:underline">
+            Ver orientações sobre reparos de iPhone →
+          </Link>
         </div>
       </section>
 
