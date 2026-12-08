@@ -2,11 +2,12 @@ import { APP_CONFIG } from '@/config/app';
 import { isProductionUrl } from './sitemap';
 
 /**
- * Configuração central de SEO (SEO MASTER — FASE 1 fundação).
+ * Configuração central de SEO (SEO MASTER — P0, 2026-12-06).
  *
- * O domínio definitivo ainda NÃO foi informado: ele chega via
- * VITE_SITE_URL (ex.: https://www.iplay.example). Sem URL válida,
- * canonical/OG/sitemap são OMITIDOS (nunca localhost, nunca falso).
+ * Domínio principal: https://iplayrio.com.br (decisão do dono, 2026-12-05).
+ * Ele chega via VITE_SITE_URL no ambiente de build da Hostinger (confirmado
+ * no painel). Sem URL válida, canonical/OG/sitemap são OMITIDOS
+ * (nunca localhost, nunca falso).
  */
 
 function viteEnv(): Record<string, string | undefined> {
@@ -34,11 +35,16 @@ export const SEO_CONFIG = {
   country: 'BR',
   phone: APP_CONFIG.company.phone,
   whatsapp: APP_CONFIG.company.whatsapp,
-  /** Instagram oficial — pendente: quando informado, entra em sameAs/OG. */
-  instagram: '',
+  /** Redes oficiais — usadas em sameAs/OG. */
+  instagram: 'https://www.instagram.com/iplay.rio/',
+  tiktok: 'https://www.tiktok.com/@iphoneplayrj',
+  facebook: 'https://www.facebook.com/iphoneplayrj',
+  googleMaps:
+    'https://www.google.com/maps/search/?api=1&query=iPlay+-+Conserto+de+IPhone+RJ&query_place_id=ChIJhY-AeE59mQARitw09z5yJ1Y',
+  googleReviewsUrl: 'https://share.google/7UGKSTUHppFp5C0KO',
   siteUrl: readSiteUrl(),
   defaultImage: '',
-  defaultTitle: 'iPlay — Conserto de iPhone no Rio de Janeiro com atendimento delivery',
+  defaultTitle: 'Conserto de iPhone RJ com Delivery | Assistência Técnica | iPlay',
   defaultDescription:
     'Conserto de iPhone no Rio de Janeiro com atendimento delivery: escolha o modelo, veja o preço antes de agendar e receba o técnico onde você estiver.',
 } as const;

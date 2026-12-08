@@ -3,10 +3,10 @@ import { MemoryRouter } from 'react-router-dom';
 import { AuthProvider } from '@/auth/AuthContext';
 import { ToastProvider } from '@/components/ui/Toast';
 import { PublicLayout } from '@/components/layout/Layout';
-import { HomePage } from '@/pages/public/HomePage';
-import { ConsertoIphonePage } from '@/pages/seo/ConsertoIphonePage';
-import { TrocaBateriaIphonePage } from '@/pages/seo/TrocaBateriaIphonePage';
-import { TrocaTelaIphonePage } from '@/pages/seo/TrocaTelaIphonePage';
+import { HomePage, HOME_FAQ_ITEMS } from '@/pages/public/HomePage';
+import { ConsertoIphonePage, FAQ as consertoFaq } from '@/pages/seo/ConsertoIphonePage';
+import { TrocaBateriaIphonePage, FAQ as bateriaFaq } from '@/pages/seo/TrocaBateriaIphonePage';
+import { TrocaTelaIphonePage, FAQ as trocaTelaFaq } from '@/pages/seo/TrocaTelaIphonePage';
 import { TrocaVidroIphonePage } from '@/pages/seo/TrocaVidroIphonePage';
 import { VidroTraseiroIphonePage } from '@/pages/seo/VidroTraseiroIphonePage';
 import { SEO_ROUTES, type SeoRouteMeta } from '@/seo/routes';
@@ -17,6 +17,9 @@ import { bateriaSchemas, consertoSchemas, homeSchemas, trocaTelaSchemas, vidroSc
  * Renderiza SOMENTE conteúdo estático: efeitos (useEffect) não executam no
  * renderToStaticMarkup, então seletores/preços hidratam no cliente.
  * Páginas devem manter a fase de render livre de window/document/fetch.
+ *
+ * P0 (2026-12-06): o FAQPage do schema usa o MESMO FAQ visível da página
+ * (fonte única — os arrays FAQ exportados por cada página).
  */
 
 export interface PrerenderTarget {
@@ -64,10 +67,10 @@ export function renderTargetBody(routeId: PrerenderTarget['routeId']): string {
 
 export function targetSchemas(routeId: PrerenderTarget['routeId'], siteUrl?: string): Array<Record<string, unknown>> {
   const meta = SEO_ROUTES[routeId];
-  if (routeId === 'home') return homeSchemas(meta, siteUrl);
-  if (routeId === 'conserto') return consertoSchemas(meta, siteUrl);
-  if (routeId === 'trocaTela') return trocaTelaSchemas(meta, siteUrl);
-  if (routeId === 'trocaBateria') return bateriaSchemas(meta, siteUrl);
+  if (routeId === 'home') return homeSchemas(meta, siteUrl, HOME_FAQ_ITEMS);
+  if (routeId === 'conserto') return consertoSchemas(meta, siteUrl, consertoFaq);
+  if (routeId === 'trocaTela') return trocaTelaSchemas(meta, siteUrl, trocaTelaFaq);
+  if (routeId === 'trocaBateria') return bateriaSchemas(meta, siteUrl, bateriaFaq);
   if (routeId === 'trocaVidro') return vidroSchemas(meta, siteUrl);
   return vidroTraseiroSchemas(meta, siteUrl);
 }

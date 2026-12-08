@@ -1,37 +1,87 @@
 import { SEO_CONFIG } from './config';
+import { SOCIAL_PROOF } from '@/config/app';
+import { SCREEN_CAMPAIGN_PRICES, SCREEN_PIX_MAX, SCREEN_PIX_MIN } from '@/data/prices/screen-campaign';
 
 /**
- * Dados estruturados — FASE 1: SOMENTE Organization, só com o que é verdade.
- * Sem address/geo (delivery, sem loja física), sem aggregateRating
- * (não copiar avaliações do Google para o markup), sem LocalBusiness.
- * JSON-LD reflete conteúdo visível na página (nome, slogan, contato).
+ * Dados estruturados — P0 SEO/GEO (2026-12-06).
+ *
+ * Entidade local: LocalBusiness, SEM endereço público (decisão do dono,
+ * 2026-12-05 — delivery, sem loja física; só areaServed Rio de Janeiro).
+ * Horário oficial único: segunda a sábado, janelas das 09:00 às 19:00.
+ * aggregateRating: 4,8/126 — contagem de 04/12/2026 (screenshot do dono),
+ * PROVISÓRIA até a automação via Google Places/Business Profile API.
+ * Preços de tela no AggregateOffer: faixa Pix da campanha (fonte única
+ * em src/data/prices/screen-campaign.ts). JSON-LD reflete conteúdo visível
+ * na página (nome, telefone, CNPJ, horário, nota e preços).
  */
-export function organizationSchema(): Record<string, unknown> {
-  const sameAs = [SEO_CONFIG.instagram].filter((u) => u !== '');
-  const schema: Record<string, unknown> = {
+
+export const LOCAL_BUSINESS_ID = 'https://iplayrio.com.br/#localbusiness';
+
+export function localBusinessSchema(): Record<string, unknown> {
+  const sameAs = [SEO_CONFIG.instagram, SEO_CONFIG.tiktok, SEO_CONFIG.facebook, SEO_CONFIG.googleMaps].filter(
+    (u: string) => u !== '',
+  );
+  return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SEO_CONFIG.brand,
+    '@type': 'LocalBusiness',
+    '@id': LOCAL_BUSINESS_ID,
+    name: 'iPlay - Conserto de iPhone RJ',
     slogan: SEO_CONFIG.slogan,
+    url: SEO_CONFIG.siteUrl ?? 'https://iplayrio.com.br',
+    telephone: '+55-21-98004-7779',
+    taxID: '23.683.100/0001-65',
+    foundingDate: '2016',
+    priceRange: `R$ ${SCREEN_PIX_MIN} - R$ ${SCREEN_PIX_MAX.toLocaleString('pt-BR')}`,
     areaServed: {
       '@type': 'City',
-      name: `${SEO_CONFIG.city}/${SEO_CONFIG.region}`,
+      name: 'Rio de Janeiro',
     },
-    telephone: SEO_CONFIG.phone,
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '09:00',
+        closes: '19:00',
+      },
+    ],
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: SOCIAL_PROOF.googleRating,
+      reviewCount: SOCIAL_PROOF.googleReviewCount,
+      bestRating: 5,
+    },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: SEO_CONFIG.phone,
+      telephone: '+55-21-98004-7779',
       contactType: 'customer service',
-      areaServed: SEO_CONFIG.country,
+      areaServed: 'Rio de Janeiro',
       availableLanguage: ['Portuguese'],
     },
+    sameAs,
   };
-  if (SEO_CONFIG.siteUrl) schema.url = SEO_CONFIG.siteUrl;
-  if (sameAs.length > 0) schema.sameAs = sameAs;
-  return schema;
 }
 
-/** WebPage conservador: só espelha a página real (título, URL, breadcrumb). */
+/**
+ * Organization — entidade genérica sem endereço, geo ou avaliação.
+ * As páginas usam LocalBusiness (localBusinessSchema) como entidade
+ * principal; este export existe para os testes estáticos da fundação
+ * SEO (src/seo/seo.test.ts), que verificam que a Organization não
+ * carrega endereço, geo nem aggregateRating.
+ */
+export function organizationSchema(): Record<string, unknown> {
+  const sameAs = [SEO_CONFIG.instagram, SEO_CONFIG.tiktok, SEO_CONFIG.facebook, SEO_CONFIG.googleMaps].filter(
+    (u: string) => u !== '',
+  );
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'iPlay - Conserto de iPhone RJ',
+    url: SEO_CONFIG.siteUrl ?? 'https://iplayrio.com.br',
+    sameAs,
+  };
+}
+
+/** WebPage: espelha a página real (título, URL, descrição). */
 export function webPageSchema(input: { name: string; url?: string; description: string }): Record<string, unknown> {
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -45,8 +95,8 @@ export function webPageSchema(input: { name: string; url?: string; description: 
 }
 
 /**
- * Service conservador: descreve o serviço oferecido, sem preços no markup
- * (sem Offer), sem avaliações, sem endereço físico.
+ * Service: descreve o serviço oferecido. O provider referencia o
+ * LocalBusiness pelo @id (a entidade completa vai no mesmo documento).
  */
 export function serviceSchema(input: {
   name: string;
@@ -59,13 +109,43 @@ export function serviceSchema(input: {
     name: input.name,
     description: input.description,
     provider: {
-      '@type': 'Organization',
-      name: SEO_CONFIG.brand,
-      slogan: SEO_CONFIG.slogan,
+      '@type': 'LocalBusiness',
+      '@id': LOCAL_BUSINESS_ID,
+      name: 'iPlay - Conserto de iPhone RJ',
     },
     areaServed: { '@type': 'City', name: `${SEO_CONFIG.city}/${SEO_CONFIG.region}` },
   };
   if (input.url) schema.url = input.url;
+  return schema;
+}
+
+/** FAQPage — só usar com o MESMO FAQ visível na página. */
+export function faqPageSchema(items: Array<{ q: string; a: string }>): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+}
+
+/**
+ * AggregateOffer da troca de tela — faixa Pix e quantidade de ofertas
+ * derivadas da tabela oficial da campanha (src/data/prices/screen-campaign.ts).
+ */
+export function screenAggregateOfferSchema(url?: string): Record<string, unknown> {
+  const schema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'AggregateOffer',
+    priceCurrency: 'BRL',
+    lowPrice: SCREEN_PIX_MIN,
+    highPrice: SCREEN_PIX_MAX,
+    offerCount: SCREEN_CAMPAIGN_PRICES.length,
+  };
+  if (url) schema.url = url;
   return schema;
 }
 
@@ -91,41 +171,74 @@ export interface PageMetaInput {
   description: string;
 }
 
-/** Mesma composição usada pelas páginas e pelo prerender (fonte única). */
-export function homeSchemas(meta: PageMetaInput, siteUrl?: string): Array<Record<string, unknown>> {
-  const url = siteUrl ? `${siteUrl}/` : undefined;
-  return [
-    organizationSchema(),
-    webPageSchema({ name: meta.title, url, description: meta.description }),
-  ];
+export interface FaqInput {
+  q: string;
+  a: string;
 }
 
-export function consertoSchemas(meta: PageMetaInput, siteUrl?: string): Array<Record<string, unknown>> {
+function withFaq(
+  schemas: Array<Record<string, unknown>>,
+  faq?: FaqInput[],
+): Array<Record<string, unknown>> {
+  return faq && faq.length > 0 ? [...schemas, faqPageSchema(faq)] : schemas;
+}
+
+/** Mesma composição usada pelas páginas e pelo prerender (fonte única). */
+export function homeSchemas(
+  meta: PageMetaInput,
+  siteUrl?: string,
+  faq?: FaqInput[],
+): Array<Record<string, unknown>> {
+  const url = siteUrl ? `${siteUrl}/` : undefined;
+  return withFaq(
+    [localBusinessSchema(), webPageSchema({ name: meta.title, url, description: meta.description })],
+    faq,
+  );
+}
+
+export function consertoSchemas(
+  meta: PageMetaInput,
+  siteUrl?: string,
+  faq?: FaqInput[],
+): Array<Record<string, unknown>> {
   const url = siteUrl ? `${siteUrl}/conserto-iphone/` : undefined;
   const home = siteUrl ? `${siteUrl}/` : undefined;
-  return [
-    webPageSchema({ name: meta.title, url, description: meta.description }),
-    serviceSchema({ name: 'Conserto de iPhone', url, description: meta.description }),
-    breadcrumbSchema([
-      { name: 'Início', url: home },
-      { name: 'Conserto de iPhone', url },
-    ]),
-  ];
+  return withFaq(
+    [
+      localBusinessSchema(),
+      webPageSchema({ name: meta.title, url, description: meta.description }),
+      serviceSchema({ name: 'Conserto de iPhone', url, description: meta.description }),
+      breadcrumbSchema([
+        { name: 'Início', url: home },
+        { name: 'Conserto de iPhone', url },
+      ]),
+    ],
+    faq,
+  );
 }
 
-export function trocaTelaSchemas(meta: PageMetaInput, siteUrl?: string): Array<Record<string, unknown>> {
+export function trocaTelaSchemas(
+  meta: PageMetaInput,
+  siteUrl?: string,
+  faq?: FaqInput[],
+): Array<Record<string, unknown>> {
   const url = siteUrl ? `${siteUrl}/troca-tela-iphone/` : undefined;
   const home = siteUrl ? `${siteUrl}/` : undefined;
   const hub = siteUrl ? `${siteUrl}/conserto-iphone/` : undefined;
-  return [
-    webPageSchema({ name: meta.title, url, description: meta.description }),
-    serviceSchema({ name: 'Troca de tela de iPhone', url, description: meta.description }),
-    breadcrumbSchema([
-      { name: 'Início', url: home },
-      { name: 'Conserto de iPhone', url: hub },
-      { name: 'Troca de tela', url },
-    ]),
-  ];
+  return withFaq(
+    [
+      localBusinessSchema(),
+      webPageSchema({ name: meta.title, url, description: meta.description }),
+      serviceSchema({ name: 'Troca de tela de iPhone', url, description: meta.description }),
+      screenAggregateOfferSchema(url),
+      breadcrumbSchema([
+        { name: 'Início', url: home },
+        { name: 'Conserto de iPhone', url: hub },
+        { name: 'Troca de tela', url },
+      ]),
+    ],
+    faq,
+  );
 }
 
 function servicePageSchemas(
@@ -134,23 +247,32 @@ function servicePageSchemas(
   crumb: string,
   meta: PageMetaInput,
   siteUrl?: string,
+  faq?: FaqInput[],
 ): Array<Record<string, unknown>> {
   const url = siteUrl ? `${siteUrl}${path}` : undefined;
   const home = siteUrl ? `${siteUrl}/` : undefined;
   const hub = siteUrl ? `${siteUrl}/conserto-iphone/` : undefined;
-  return [
-    webPageSchema({ name: meta.title, url, description: meta.description }),
-    serviceSchema({ name: serviceName, url, description: meta.description }),
-    breadcrumbSchema([
-      { name: 'Início', url: home },
-      { name: 'Conserto de iPhone', url: hub },
-      { name: crumb, url },
-    ]),
-  ];
+  return withFaq(
+    [
+      localBusinessSchema(),
+      webPageSchema({ name: meta.title, url, description: meta.description }),
+      serviceSchema({ name: serviceName, url, description: meta.description }),
+      breadcrumbSchema([
+        { name: 'Início', url: home },
+        { name: 'Conserto de iPhone', url: hub },
+        { name: crumb, url },
+      ]),
+    ],
+    faq,
+  );
 }
 
-export function bateriaSchemas(meta: PageMetaInput, siteUrl?: string): Array<Record<string, unknown>> {
-  return servicePageSchemas('Troca de bateria de iPhone', '/troca-bateria-iphone/', 'Troca de bateria', meta, siteUrl);
+export function bateriaSchemas(
+  meta: PageMetaInput,
+  siteUrl?: string,
+  faq?: FaqInput[],
+): Array<Record<string, unknown>> {
+  return servicePageSchemas('Troca de bateria de iPhone', '/troca-bateria-iphone/', 'Troca de bateria', meta, siteUrl, faq);
 }
 
 export function vidroSchemas(meta: PageMetaInput, siteUrl?: string): Array<Record<string, unknown>> {

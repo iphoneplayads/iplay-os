@@ -39,10 +39,13 @@ export const INSTALLMENT_DEFAULT_COUNT = 10;
 
 /**
  * Prova social do Google (valores reais informados pelo proprietário).
- * Fonte única — sem repetir números no JSX. Sem API nesta etapa.
+ * Fonte única — sem repetir números no JSX.
+ * PROVISÓRIO: contagem de 04/12/2026 (screenshot do dono, 4,8/126).
+ * O dono quer atualização automática quando chegar avaliação nova — ainda
+ * não existe API/job no repo; ver relatório de aplicação P0.
  */
 export const SOCIAL_PROOF = {
   googleRating: 4.8,
-  googleReviewCount: 113,
+  googleReviewCount: 126,
   googleReviewsUrl: 'https://share.google/7UGKSTUHppFp5C0KO',
 } as const;

@@ -15,7 +15,7 @@ const STEPS = [
   { n: '05', title: 'Pronto', text: 'Autonomia renovada, com garantia conforme o serviço.' },
 ];
 
-const FAQ = [
+export const FAQ = [
   {
     q: 'Quando vale a pena trocar a bateria?',
     a: 'Quando a autonomia cai muito no uso normal, o aparelho desliga inesperadamente ou o próprio iPhone indica necessidade de manutenção da bateria.',
@@ -34,13 +34,13 @@ const FAQ = [
   },
   {
     q: 'Posso pagar parcelado?',
-    a: 'Sim. Além do Pix, o cartão pode ser parcelado em até 10x sem juros, com o valor total exibido antes da confirmação.',
+    a: 'Sim. Pix com desconto; no cartão, 10x, com o valor total exibido antes da confirmação.',
   },
 ];
 
 export function TrocaBateriaIphonePage() {
   const meta = SEO_ROUTES.trocaBateria;
-  const schemas = useMemo(() => bateriaSchemas(meta, SEO_CONFIG.siteUrl), [meta]);
+  const schemas = useMemo(() => bateriaSchemas(meta, SEO_CONFIG.siteUrl, FAQ), [meta]);
   return (
     <>
       <SeoHead meta={meta} schemas={schemas} />

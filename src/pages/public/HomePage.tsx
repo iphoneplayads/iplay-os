@@ -64,9 +64,36 @@ const BENEFIT_ROWS = [
     Icon: ShieldIcon,
   },
   {
-    text: 'Até 10x sem juros',
-    desc: 'Facilidade também na hora de pagar.',
+    text: 'Pix com desconto; cartão em 10x',
+    desc: 'No cartão, 10x com o valor total exibido antes da confirmação.',
     Icon: CardIcon,
+  },
+];
+
+export const HOME_FAQ_ITEMS = [
+  {
+    q: 'Como funciona o atendimento da iPlay?',
+    a: 'Atendimento 100% delivery no Rio de Janeiro, sob agendamento: você escolhe o modelo e o serviço, vê o preço antes de agendar e recebe o técnico no endereço combinado, de segunda a sábado, em janelas das 9h às 19h.',
+  },
+  {
+    q: 'Quais bairros do Rio de Janeiro a iPlay atende?',
+    a: 'A iPlay atende 68 bairros do Rio de Janeiro — Zona Sul, Barra e Jacarepaguá, Grande Tijuca e Grande Méier/Zona Norte — sempre com delivery sob agendamento. Veja a lista completa na página de bairros atendidos.',
+  },
+  {
+    q: 'Quanto tempo demora a troca de tela?',
+    a: 'A troca de tela é feita no mesmo dia, dentro da janela agendada, em cerca de 30 minutos para os modelos compatíveis.',
+  },
+  {
+    q: 'A troca de tela tem garantia?',
+    a: 'Sim. A tela Premium tem 3 meses de garantia e as telas Pro e Original Remanufaturada têm 1 ano.',
+  },
+  {
+    q: 'Como posso pagar?',
+    a: 'Pix com desconto; no cartão, em 10x, com o valor total exibido antes da confirmação.',
+  },
+  {
+    q: 'Qual o telefone e o CNPJ da iPlay?',
+    a: 'Telefone e WhatsApp (21) 98004-7779. CNPJ 23.683.100/0001-65.',
   },
 ];
 
@@ -330,6 +357,47 @@ export function HomePage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* ============ ATENDIMENTO + FAQ ============ */}
+      <section className="mt-20 sm:mt-24">
+        <Eyebrow>Atendimento</Eyebrow>
+        <h2 className="mt-3 font-display text-3xl font-extrabold text-gelo sm:text-4xl">
+          Conserto de iPhone no Rio de Janeiro, com delivery
+        </h2>
+        <p className="mt-3 max-w-3xl text-base text-nevoa">
+          Atendemos toda a cidade do Rio de Janeiro e 68 bairros — Zona Sul, Barra e Jacarepaguá, Grande Tijuca e
+          Grande Méier/Zona Norte — sem loja física: o técnico vai até você, em casa, no trabalho ou no escritório.
+        </p>
+        <p className="mt-3 max-w-3xl text-base text-nevoa">
+          Telefone e WhatsApp <a href="tel:+5521980047779" className="font-semibold text-gelo hover:text-lima">(21) 98004-7779</a>
+          {' '}· CNPJ 23.683.100/0001-65 · Atendimento de segunda a sábado, em janelas das 9h às 19h.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {['Copacabana', 'Ipanema', 'Leblon', 'Barra da Tijuca', 'Tijuca', 'Méier'].map((bairro) => (
+            <span key={bairro} className="inline-flex items-center gap-1.5 rounded-full border border-linha bg-noite px-3 py-1.5 text-xs font-bold text-gelo">
+              <PinIcon className="h-3.5 w-3.5 text-lima" />
+              {bairro}
+            </span>
+          ))}
+          <a href="/bairros/" className="inline-flex items-center gap-1.5 rounded-full border border-lima/40 bg-noite px-3 py-1.5 text-xs font-bold text-lima transition hover:brightness-110">
+            Ver os 68 bairros →
+          </a>
+        </div>
+        <h3 className="mt-10 font-display text-2xl font-extrabold text-gelo">Perguntas frequentes</h3>
+        <div className="mt-4 divide-y divide-linha rounded-3xl border border-linha bg-musgo px-6 sm:px-8">
+          {HOME_FAQ_ITEMS.map((item) => (
+            <details key={item.q} className="group py-5">
+              <summary className="cursor-pointer list-none font-display text-base font-extrabold text-gelo marker:hidden [&::-webkit-details-marker]:hidden">
+                <span className="flex items-center justify-between gap-4">
+                  {item.q}
+                  <span aria-hidden="true" className="font-bold text-lima transition group-open:rotate-45">+</span>
+                </span>
+              </summary>
+              <p className="mt-2 text-sm leading-relaxed text-nevoa">{item.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 
