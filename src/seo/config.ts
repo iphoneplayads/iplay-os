@@ -43,8 +43,9 @@ export const SEO_CONFIG = {
     'https://www.google.com/maps/search/?api=1&query=iPlay+-+Conserto+de+IPhone+RJ&query_place_id=ChIJhY-AeE59mQARitw09z5yJ1Y',
   googleReviewsUrl: 'https://share.google/7UGKSTUHppFp5C0KO',
   siteUrl: readSiteUrl(),
-  defaultImage: '',
-  defaultTitle: 'Conserto de iPhone RJ com Delivery | Assistência Técnica | iPlay',
+  /** Imagem padrão de compartilhamento (OG/Twitter), arquivo real do site. */
+  defaultImagePath: '/brand/logo-iplay.png',
+  defaultTitle: 'Conserto de iPhone RJ com Delivery | Assistência | iPlay',
   defaultDescription:
     'Conserto de iPhone no Rio de Janeiro com atendimento delivery: escolha o modelo, veja o preço antes de agendar e receba o técnico onde você estiver.',
 } as const;
