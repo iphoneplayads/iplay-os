@@ -23,6 +23,8 @@ import { OrientacaoTelaPage } from '@/pages/seo/OrientacaoTelaPage';
 import { OrientacaoBateriaPage } from '@/pages/seo/OrientacaoBateriaPage';
 import { OrientacaoDeliveryPage } from '@/pages/seo/OrientacaoDeliveryPage';
 import { OrientacaoGuiaPage } from '@/pages/seo/OrientacaoGuiaPage';
+import { OrientacaoMesmoDiaPage } from '@/pages/seo/OrientacaoMesmoDiaPage';
+import { OrientacaoVidroTraseiroPage } from '@/pages/seo/OrientacaoVidroTraseiroPage';
 import { useMemo } from 'react';
 import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
@@ -181,6 +183,28 @@ export function App() {
                 element={
                   <PublicLayout wide>
                     <OrientacaoGuiaPage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/orientacoes/conserto-iphone-delivery-mesmo-dia-rj', '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <OrientacaoMesmoDiaPage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/orientacoes/vidro-traseiro-ou-carcaca-iphone', '/orientacoes/vidro-traseiro-ou-carcaca-iphone/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <OrientacaoVidroTraseiroPage />
                   </PublicLayout>
                 }
               />

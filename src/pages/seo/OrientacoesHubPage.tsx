@@ -30,6 +30,16 @@ const ARTICLES = [
     text: 'Cobertura, orçamento grátis antes do reparo e retorno de garantia.',
   },
   {
+    href: '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
+    title: 'Qual é o melhor conserto de iPhone delivery no RJ para visita no mesmo dia?',
+    text: 'Visita no mesmo dia conforme agenda e cobertura, troca de tela em cerca de 30 minutos e preço antes de agendar.',
+  },
+  {
+    href: '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
+    title: 'Vale mais a pena trocar o vidro traseiro do iPhone ou a carcaça inteira?',
+    text: 'Na maioria dos casos, só o vidro. Veja quando a carcaça inteira faz sentido.',
+  },
+  {
     href: '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
     title: 'Assistência Técnica de iPhone no RJ: Como Escolher com Segurança',
     text: 'Checklist de 6 critérios verificáveis e perguntas frequentes.',

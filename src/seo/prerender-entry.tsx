@@ -15,6 +15,8 @@ import { OrientacaoTelaPage } from '@/pages/seo/OrientacaoTelaPage';
 import { OrientacaoBateriaPage } from '@/pages/seo/OrientacaoBateriaPage';
 import { OrientacaoDeliveryPage } from '@/pages/seo/OrientacaoDeliveryPage';
 import { OrientacaoGuiaPage, FAQ as guiaFaq } from '@/pages/seo/OrientacaoGuiaPage';
+import { OrientacaoMesmoDiaPage, FAQ as mesmoDiaFaq } from '@/pages/seo/OrientacaoMesmoDiaPage';
+import { OrientacaoVidroTraseiroPage, FAQ as vidroTraseiroFaq } from '@/pages/seo/OrientacaoVidroTraseiroPage';
 import { SEO_ROUTES, type SeoRouteMeta } from '@/seo/routes';
 import { bateriaSchemas, consertoSchemas, homeSchemas, orientacaoSchemas, orientacoesHubSchemas, servicePageSchemas, trocaTelaSchemas, vidroSchemas, vidroTraseiroSchemas } from '@/seo/schemas';
 
@@ -29,7 +31,7 @@ import { bateriaSchemas, consertoSchemas, homeSchemas, orientacaoSchemas, orient
  */
 
 export interface PrerenderTarget {
-  routeId: 'home' | 'conserto' | 'trocaTela' | 'trocaBateria' | 'trocaVidro' | 'vidroTraseiro' | 'outrosDefeitos' | 'orientacoes' | 'orientacaoTela' | 'orientacaoBateria' | 'orientacaoDelivery' | 'orientacaoGuia';
+  routeId: 'home' | 'conserto' | 'trocaTela' | 'trocaBateria' | 'trocaVidro' | 'vidroTraseiro' | 'outrosDefeitos' | 'orientacoes' | 'orientacaoTela' | 'orientacaoBateria' | 'orientacaoDelivery' | 'orientacaoGuia' | 'orientacaoMesmoDia' | 'orientacaoVidroTraseiro';
   meta: SeoRouteMeta;
   outFile: string;
 }
@@ -47,6 +49,8 @@ export const PRERENDER_TARGETS: PrerenderTarget[] = [
   { routeId: 'orientacaoBateria', meta: SEO_ROUTES.orientacaoBateria, outFile: 'orientacoes/bateria-descarregando-rapido/index.html' },
   { routeId: 'orientacaoDelivery', meta: SEO_ROUTES.orientacaoDelivery, outFile: 'orientacoes/assistencia-delivery-rj/index.html' },
   { routeId: 'orientacaoGuia', meta: SEO_ROUTES.orientacaoGuia, outFile: 'orientacoes/assistencia-tecnica-iphone-rj-guia/index.html' },
+  { routeId: 'orientacaoMesmoDia', meta: SEO_ROUTES.orientacaoMesmoDia, outFile: 'orientacoes/conserto-iphone-delivery-mesmo-dia-rj/index.html' },
+  { routeId: 'orientacaoVidroTraseiro', meta: SEO_ROUTES.orientacaoVidroTraseiro, outFile: 'orientacoes/vidro-traseiro-ou-carcaca-iphone/index.html' },
 ];
 
 const PAGE_BY_ROUTE = {
@@ -62,6 +66,8 @@ const PAGE_BY_ROUTE = {
   orientacaoBateria: OrientacaoBateriaPage,
   orientacaoDelivery: OrientacaoDeliveryPage,
   orientacaoGuia: OrientacaoGuiaPage,
+  orientacaoMesmoDia: OrientacaoMesmoDiaPage,
+  orientacaoVidroTraseiro: OrientacaoVidroTraseiroPage,
 } as const;
 
 export function renderTargetBody(routeId: PrerenderTarget['routeId']): string {
@@ -101,5 +107,9 @@ export function targetSchemas(routeId: PrerenderTarget['routeId'], siteUrl?: str
     return orientacaoSchemas('Assistência de iPhone delivery no RJ', '/orientacoes/assistencia-delivery-rj/', 'Assistência delivery no RJ', meta, siteUrl);
   if (routeId === 'orientacaoGuia')
     return orientacaoSchemas('Assistência técnica de iPhone no RJ', '/orientacoes/assistencia-tecnica-iphone-rj-guia/', 'Como escolher assistência', meta, siteUrl, guiaFaq);
+  if (routeId === 'orientacaoMesmoDia')
+    return orientacaoSchemas('Conserto de iPhone delivery no mesmo dia no RJ', '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/', 'Conserto delivery no mesmo dia', meta, siteUrl, mesmoDiaFaq);
+  if (routeId === 'orientacaoVidroTraseiro')
+    return orientacaoSchemas('Troca de vidro traseiro de iPhone no RJ', '/orientacoes/vidro-traseiro-ou-carcaca-iphone/', 'Vidro traseiro ou carcaça', meta, siteUrl, vidroTraseiroFaq);
   return vidroTraseiroSchemas(meta, siteUrl);
 }
