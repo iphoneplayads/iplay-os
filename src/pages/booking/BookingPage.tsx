@@ -20,7 +20,7 @@ import { useBookingFlow } from '@/hooks/useBookingFlow';
 import { useOptionPrices } from '@/hooks/useOptionPrices';
 import { trackEvent } from '@/lib/analytics/events';
 import { WindowTakenError } from '@/lib/booking/errors';
-import { effectivePix, effectiveCard, displayInstallment } from '@/lib/pricing';
+import { effectivePix, effectiveCard, displayInstallment, priceInstallmentCount } from '@/lib/pricing';
 import { MAX_CARD_INSTALLMENTS } from '@/config/pricing';
 import { newIdempotencyKey } from '@/lib/booking/idempotency';
 import { nextCalendarDays, saoPauloNow, windowLabel } from '@/lib/scheduling';
@@ -234,7 +234,7 @@ export function BookingPage() {
     const pixLabel = pixTotal != null ? formatBRL(pixTotal) : 'a confirmar';
     const cardLabel =
       cardTotal != null
-        ? `${formatBRL(cardTotal)} em até ${MAX_CARD_INSTALLMENTS}x de ${formatBRL(displayInstallment(cardTotal))} sem juros`
+        ? `${formatBRL(cardTotal)} em ${selection.price ? priceInstallmentCount(selection.price) : MAX_CARD_INSTALLMENTS}x de ${formatBRL(displayInstallment(cardTotal, selection.price ? priceInstallmentCount(selection.price) : MAX_CARD_INSTALLMENTS))}`
         : 'a confirmar';
     return (
       <div className="rounded-3xl bg-musgo p-6 text-center border border-linha">
@@ -441,7 +441,7 @@ export function BookingPage() {
               {selectedFilm && flow.price && (
                 <div className="mt-3 rounded-2xl border border-lima/30 bg-musgo p-4 text-sm">
                   <div className="flex justify-between gap-3"><span className="text-cinza">Reparo + película no PIX</span><strong className="text-lima">{formatBRL(effectivePix(flow.price) + selectedFilmPrice)}</strong></div>
-                  <div className="mt-1 flex justify-between gap-3"><span className="text-cinza">Reparo + película no cartão</span><strong className="text-gelo">{MAX_CARD_INSTALLMENTS}x de {formatBRL(displayInstallment(effectiveCard(flow.price) + selectedFilmPrice))}</strong></div>
+                  <div className="mt-1 flex justify-between gap-3"><span className="text-cinza">Reparo + película no cartão</span><strong className="text-gelo">{priceInstallmentCount(flow.price)}x de {formatBRL(displayInstallment(effectiveCard(flow.price) + selectedFilmPrice, priceInstallmentCount(flow.price)))}</strong></div>
                 </div>
               )}
               {selectedFilm && (

@@ -2,9 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { OptionPriceCard } from '@/components/booking/OptionPriceCard';
 import { getAvailableModels, getAvailableServices, getPrice, getServiceOptions } from '@/services/catalog.service';
-import { displayInstallment, effectiveCard, effectivePix } from '@/lib/pricing';
+import { effectiveCard, effectivePix, priceInstallmentCount, priceInstallmentValue } from '@/lib/pricing';
 import { formatBRL } from '@/lib/utils/format';
-import { MAX_CARD_INSTALLMENTS } from '@/config/pricing';
 import type { DeviceModel, Price, ServiceOption } from '@/types/domain';
 
 /**
@@ -192,8 +191,8 @@ export function ServicePriceExplorer({
                 {formatBRL(effectivePix(singlePrice))} <span className="text-sm font-bold text-cinza">no Pix</span>
               </p>
               <p className="mt-1 text-xs text-cinza">
-                {formatBRL(effectiveCard(singlePrice))} no cartão · até {MAX_CARD_INSTALLMENTS}x de{' '}
-                {formatBRL(displayInstallment(effectiveCard(singlePrice)))} sem juros
+                Pix com desconto; no cartão, {priceInstallmentCount(singlePrice)}x de{' '}
+                {formatBRL(priceInstallmentValue(singlePrice))} (total {formatBRL(effectiveCard(singlePrice))})
               </p>
               <button
                 type="button"

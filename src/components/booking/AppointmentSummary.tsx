@@ -1,8 +1,7 @@
 import { SERVICE_MODE_LABEL } from '@/config/app';
 import type { BookingSelection } from '@/types/booking';
 import { formatBRL, formatDateBR } from '@/lib/utils/format';
-import { displayInstallment, effectiveCard, effectivePix } from '@/lib/pricing';
-import { MAX_CARD_INSTALLMENTS } from '@/config/pricing';
+import { displayInstallment, effectiveCard, effectivePix, priceInstallmentCount } from '@/lib/pricing';
 import { windowLabel } from '@/lib/scheduling';
 
 function Row({ label, value }: { label: string; value: string }) {
@@ -54,7 +53,7 @@ export function AppointmentSummary({
         {selection.price && (
           <Row
             label="Cartão"
-            value={`${formatBRL(cardTotal!)} · até ${MAX_CARD_INSTALLMENTS}x de ${formatBRL(displayInstallment(cardTotal!))}`}
+            value={`${formatBRL(cardTotal!)} · ${priceInstallmentCount(selection.price)}x de ${formatBRL(displayInstallment(cardTotal!, priceInstallmentCount(selection.price)))}`}
           />
         )}
         {addonName && <Row label="Adicional" value={`${addonName} · ${formatBRL(addonPrice)}`} />}

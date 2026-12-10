@@ -96,3 +96,20 @@ export function resolvePriceSave(input: PriceSaveInput): ResolvedPriceSave {
   }
   return { card: cardFromPix(input.pix), custom: false };
 }
+
+/** Nº de parcelas da linha de preço (campanha pode usar menos de 10, ex.: vidro traseiro). */
+export function priceInstallmentCount(
+  p: Pick<Price, 'installment_count'>,
+): number {
+  return p.installment_count && p.installment_count > 0
+    ? p.installment_count
+    : MAX_CARD_INSTALLMENTS;
+}
+
+/** Valor da parcela exibido: o gravado na linha, ou total ÷ parcelas. */
+export function priceInstallmentValue(
+  p: Pick<Price, 'price' | 'card_price' | 'installment_count' | 'installment_price'>,
+): number {
+  if (p.installment_price != null && p.installment_price > 0) return p.installment_price;
+  return displayInstallment(effectiveCard(p), priceInstallmentCount(p));
+}

@@ -1,8 +1,7 @@
 import type { BookingStepId } from '@/types/booking';
 import type { DeviceModel, Price, Service, ServiceOption } from '@/types/domain';
 import { formatBRL } from '@/lib/utils/format';
-import { displayInstallment, effectiveCard, effectivePix } from '@/lib/pricing';
-import { MAX_CARD_INSTALLMENTS } from '@/config/pricing';
+import { displayInstallment, effectiveCard, effectivePix, priceInstallmentCount } from '@/lib/pricing';
 
 export interface QuoteSelection {
   model: DeviceModel | null;
@@ -61,14 +60,14 @@ export function QuoteAside({
           <dt className="text-cinza">Cartão</dt>
           <dd className="text-right font-display text-base font-extrabold text-gelo">
             {selection.price
-              ? `${MAX_CARD_INSTALLMENTS}x de ${formatBRL(displayInstallment(effectiveCard(selection.price) + addonPrice))}`
+              ? `${priceInstallmentCount(selection.price)}x de ${formatBRL(displayInstallment(effectiveCard(selection.price) + addonPrice, priceInstallmentCount(selection.price)))} (total ${formatBRL(effectiveCard(selection.price) + addonPrice)})`
               : '—'}
           </dd>
         </div>
         <div className="flex items-start justify-between gap-3">
-          <dt className="pt-0.5 text-cinza">PIX</dt>
+          <dt className="pt-0.5 text-cinza">Pix</dt>
           <dd className="max-w-[175px] text-right text-sm font-bold text-lima">
-            {selection.price ? <>{formatBRL(effectivePix(selection.price) + addonPrice)}<span className="block text-[11px] font-semibold text-cinza">com desconto no PIX</span></> : '—'}
+            {selection.price ? <>{formatBRL(effectivePix(selection.price) + addonPrice)}<span className="block text-[11px] font-semibold text-cinza">com desconto no Pix</span></> : '—'}
           </dd>
         </div>
         <div className="flex items-center justify-between gap-2">

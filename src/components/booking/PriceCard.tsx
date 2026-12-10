@@ -1,7 +1,6 @@
 import type { Price } from '@/types/domain';
 import { formatBRL } from '@/lib/utils/format';
-import { displayInstallment, effectiveCard, effectivePix } from '@/lib/pricing';
-import { MAX_CARD_INSTALLMENTS } from '@/config/pricing';
+import { effectiveCard, effectivePix, priceInstallmentCount, priceInstallmentValue } from '@/lib/pricing';
 
 /** Padrão "post" do guia: cartão Lima com texto Noite para o valor de conversão. */
 export function PriceCard({
@@ -31,11 +30,11 @@ export function PriceCard({
       <p className="font-bold">{subtitle}</p>
       <p className="mt-4 text-xs font-extrabold uppercase tracking-[0.16em] text-noite/60">No cartão</p>
       <p className="mt-1 font-display text-4xl font-extrabold tracking-tight">
-        {MAX_CARD_INSTALLMENTS}x de {formatBRL(displayInstallment(card))}
+        {priceInstallmentCount(price)}x de {formatBRL(priceInstallmentValue(price))}
       </p>
-      <p className="mt-1 text-sm font-bold text-noite/70">sem juros</p>
+      <p className="mt-1 text-sm font-bold text-noite/70">total {formatBRL(card)} no cartão</p>
       <div className="mt-4 border-t border-noite/15 pt-4">
-        <p className="text-base font-extrabold">{formatBRL(pix)} <span className="font-bold text-noite/65">com desconto no PIX</span></p>
+        <p className="text-base font-extrabold">{formatBRL(pix)} <span className="font-bold text-noite/65">com desconto no Pix</span></p>
       </div>
     </div>
   );
