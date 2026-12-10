@@ -34,7 +34,7 @@ const FAQ = [
   },
   {
     q: 'Posso pagar parcelado?',
-    a: 'Sim. Além do Pix, o cartão pode ser parcelado em até 10x sem juros, com o valor total exibido antes da confirmação.',
+    a: 'Sim. Além do Pix, no cartão, o parcelamento e o valor total são exibidos antes da confirmação (Pix com desconto).',
   },
 ];
 

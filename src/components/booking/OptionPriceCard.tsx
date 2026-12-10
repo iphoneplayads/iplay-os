@@ -1,8 +1,7 @@
 import type { Price, ServiceOption } from '@/types/domain';
 import { Button } from '@/components/ui/Button';
 import { formatBRL } from '@/lib/utils/format';
-import { displayInstallment, effectiveCard, effectivePix } from '@/lib/pricing';
-import { MAX_CARD_INSTALLMENTS } from '@/config/pricing';
+import { effectiveCard, effectivePix, priceInstallmentCount, priceInstallmentValue } from '@/lib/pricing';
 import { getOptionRating } from '@/config/service-options';
 import { cn } from '@/lib/utils/format';
 
@@ -81,10 +80,10 @@ export function OptionPriceCard({
             <p className="text-sm text-cinza">Consultando…</p>
           ) : price ? (
             <>
-              <p className="font-display text-2xl font-extrabold text-gelo">{MAX_CARD_INSTALLMENTS}x de {formatBRL(displayInstallment(effectiveCard(price)))}</p>
-              <p className="text-xs font-semibold text-gelo">sem juros</p>
+              <p className="font-display text-2xl font-extrabold text-gelo">{priceInstallmentCount(price)}x de {formatBRL(priceInstallmentValue(price))}</p>
+              <p className="text-xs font-semibold text-gelo">no cartão (total {formatBRL(effectiveCard(price))})</p>
               <p className="mt-1 text-xs text-cinza">
-                {formatBRL(effectivePix(price))} com desconto no PIX
+                {formatBRL(effectivePix(price))} com desconto no Pix
               </p>
             </>
           ) : (

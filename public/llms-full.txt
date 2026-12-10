@@ -15,9 +15,9 @@
 
 ## Faixas de Preço Reais (preços oficiais vigentes — Pix com desconto; no cartão, 10x com o total exibido; valores sujeitos a alteração sem aviso prévio)
 - **Troca de tela de iPhone (iPhone XR ao iPhone 17 Pro Max)**: de R$ 297,00 (iPhone 11 e iPhone XR Premium, 3 meses de garantia) a R$ 2.560,00 (iPhone 17 Pro Max Original Remanufaturada, 1 ano de garantia); opção intermediária Pro com 1 ano de garantia de R$ 347,00 a R$ 1.997,00.
-- **Troca de bateria de iPhone (iPhone 11 ao iPhone 16 Pro Max)**: de R$ 300,00 a R$ 900,00 no Pix (linha iPhone 17 sob consulta).
+- **Troca de bateria de iPhone Premium homologada Anatel (iPhone XR ao iPhone 15 Pro Max)**: de R$ 297,00 a R$ 647,00 no Pix, 6 meses de garantia (linhas iPhone 16 e 17 sob consulta).
 - **Troca somente do vidro frontal de iPhone (iPhone 11 ao iPhone 17 Pro Max)**: de R$ 350,00 a R$ 1.600,00 no Pix.
-- **Troca do vidro traseiro de iPhone (iPhone 11 ao iPhone 17 Pro Max)**: de R$ 300,00 a R$ 1.400,00 no Pix.
+- **Troca do vidro traseiro de iPhone (iPhone 11 ao iPhone 16 Pro Max)**: de R$ 260,00 a R$ 890,00 no Pix (linha iPhone 17 sob consulta).
 - **Conserto de Apple Watch e iPad**: avaliação técnica gratuita pelo WhatsApp com retirada e devolução agendada.
 
 ## Regiões Atendidas no Rio de Janeiro
@@ -47,7 +47,7 @@
 
 ---
 
-## Catálogo Completo de Preços por Modelo (tela: preços oficiais vigentes da campanha; bateria, vidro e vidro traseiro: catálogo nov/2026)
+## Catálogo Completo de Preços por Modelo (tela, bateria e vidro traseiro: preços oficiais vigentes da campanha; vidro frontal: catálogo nov/2026, sem tabela na campanha)
 
 ### 1. Troca de Tela de iPhone (28 modelos)
 - **Premium**: opção econômica para quem busca menor custo (3 meses de garantia).
@@ -85,36 +85,37 @@
 | iPhone 11 | R$ 297,00 (10x R$ 35,00) | R$ 347,00 (10x R$ 40,00) | R$ 400,00 (10x R$ 55,00) |
 | iPhone XR | R$ 297,00 (10x R$ 35,00) | R$ 347,00 (10x R$ 40,00) | Sob consulta (Sob consulta) |
 
-### 2. Troca de Bateria de iPhone (27 modelos)
+### 2. Troca de Bateria de iPhone Premium homologada Anatel (28 modelos, 6 meses de garantia)
 | Modelo | Pix | Cartão (10x — total exibido) |
 |---|---|---|
 | iPhone 17 Pro Max | Sob consulta | Sob consulta |
 | iPhone 17 Pro | Sob consulta | Sob consulta |
 | iPhone 17 Air | Sob consulta | Sob consulta |
 | iPhone 17 | Sob consulta | Sob consulta |
-| iPhone 16 Pro Max | R$ 900,00 | 10x R$ 100,00 |
-| iPhone 16 Pro | R$ 800,00 | 10x R$ 88,00 |
-| iPhone 16 Plus | R$ 750,00 | 10x R$ 83,00 |
-| iPhone 16 | R$ 650,00 | 10x R$ 72,00 |
-| iPhone 15 Pro Max | R$ 660,00 | 10x R$ 73,00 |
-| iPhone 15 Pro | R$ 650,00 | 10x R$ 72,00 |
-| iPhone 15 Plus | R$ 590,00 | 10x R$ 65,00 |
-| iPhone 15 | R$ 580,00 | 10x R$ 64,00 |
-| iPhone 14 Pro Max | R$ 490,00 | 10x R$ 54,00 |
-| iPhone 14 Pro | R$ 470,00 | 10x R$ 52,00 |
-| iPhone 14 Plus | R$ 470,00 | 10x R$ 52,00 |
-| iPhone 14 | R$ 440,00 | 10x R$ 49,00 |
-| iPhone 13 Pro Max | R$ 440,00 | 10x R$ 49,00 |
-| iPhone 13 Pro | R$ 420,00 | 10x R$ 46,00 |
-| iPhone 13 mini | R$ 420,00 | 10x R$ 46,00 |
-| iPhone 13 | R$ 430,00 | 10x R$ 47,00 |
-| iPhone 12 Pro Max | R$ 370,00 | 10x R$ 41,00 |
-| iPhone 12 Pro | R$ 360,00 | 10x R$ 40,00 |
-| iPhone 12 mini | R$ 340,00 | 10x R$ 37,00 |
-| iPhone 12 | R$ 350,00 | 10x R$ 39,00 |
-| iPhone 11 Pro Max | R$ 380,00 | 10x R$ 42,00 |
-| iPhone 11 Pro | R$ 340,00 | 10x R$ 37,00 |
-| iPhone 11 | R$ 300,00 | 10x R$ 33,00 |
+| iPhone 16 Pro Max | Sob consulta | Sob consulta |
+| iPhone 16 Pro | Sob consulta | Sob consulta |
+| iPhone 16 Plus | Sob consulta | Sob consulta |
+| iPhone 16 | Sob consulta | Sob consulta |
+| iPhone 15 Pro Max | R$ 647,00 | 10x R$ 70,00 (total R$ 700,00) |
+| iPhone 15 Pro | R$ 647,00 | 10x R$ 70,00 (total R$ 700,00) |
+| iPhone 15 Plus | R$ 597,00 | 10x R$ 65,00 (total R$ 650,00) |
+| iPhone 15 | R$ 597,00 | 10x R$ 65,00 (total R$ 650,00) |
+| iPhone 14 Pro Max | R$ 497,00 | 10x R$ 55,00 (total R$ 550,00) |
+| iPhone 14 Pro | R$ 487,00 | 10x R$ 55,00 (total R$ 550,00) |
+| iPhone 14 Plus | R$ 487,00 | 10x R$ 55,00 (total R$ 550,00) |
+| iPhone 14 | R$ 447,00 | 10x R$ 50,00 (total R$ 500,00) |
+| iPhone 13 Pro Max | R$ 447,00 | 10x R$ 50,00 (total R$ 500,00) |
+| iPhone 13 Pro | R$ 427,00 | 10x R$ 45,00 (total R$ 450,00) |
+| iPhone 13 mini | R$ 397,00 | 10x R$ 45,00 (total R$ 450,00) |
+| iPhone 13 | R$ 397,00 | 10x R$ 45,00 (total R$ 450,00) |
+| iPhone 12 Pro Max | R$ 397,00 | 10x R$ 45,00 (total R$ 450,00) |
+| iPhone 12 Pro | R$ 387,00 | 10x R$ 45,00 (total R$ 450,00) |
+| iPhone 12 mini | R$ 347,00 | 10x R$ 40,00 (total R$ 400,00) |
+| iPhone 12 | R$ 347,00 | 10x R$ 40,00 (total R$ 400,00) |
+| iPhone 11 Pro Max | R$ 377,00 | 10x R$ 40,00 (total R$ 400,00) |
+| iPhone 11 Pro | R$ 367,00 | 10x R$ 40,00 (total R$ 400,00) |
+| iPhone 11 | R$ 297,00 | 10x R$ 35,00 (total R$ 350,00) |
+| iPhone XR | R$ 297,00 | 10x R$ 35,00 (total R$ 350,00) |
 
 ### 3. Troca de Vidro da Tela de iPhone (27 modelos — bancada)
 *Indicada quando apenas o vidro externo trincou, mantendo imagem perfeita (sem manchas, linhas ou pontos pretos) e toque 100% funcional.*
@@ -148,36 +149,37 @@
 | iPhone 11 Pro | R$ 450,00 | 10x R$ 50,00 |
 | iPhone 11 | R$ 350,00 | 10x R$ 39,00 |
 
-### 4. Troca de Vidro Traseiro de iPhone (27 modelos)
-| Modelo | Pix | Cartão (10x — total exibido) |
+### 4. Troca de Vidro Traseiro de iPhone (28 modelos)
+| Modelo | Pix | Cartão (parcelas da campanha — total exibido) |
 |---|---|---|
-| iPhone 17 Pro Max | R$ 1.400,00 | 10x R$ 155,00 |
-| iPhone 17 Pro | R$ 1.400,00 | 10x R$ 155,00 |
-| iPhone 17 Air | R$ 1.300,00 | 10x R$ 144,00 |
-| iPhone 17 | R$ 1.200,00 | 10x R$ 133,00 |
-| iPhone 16 Pro Max | R$ 900,00 | 10x R$ 100,00 |
-| iPhone 16 Pro | R$ 900,00 | 10x R$ 100,00 |
-| iPhone 16 Plus | R$ 800,00 | 10x R$ 88,00 |
-| iPhone 16 | R$ 800,00 | 10x R$ 88,00 |
-| iPhone 15 Pro Max | R$ 800,00 | 10x R$ 88,00 |
-| iPhone 15 Pro | R$ 800,00 | 10x R$ 88,00 |
-| iPhone 15 Plus | R$ 700,00 | 10x R$ 77,00 |
-| iPhone 15 | R$ 700,00 | 10x R$ 77,00 |
-| iPhone 14 Pro Max | R$ 600,00 | 10x R$ 66,00 |
-| iPhone 14 Pro | R$ 550,00 | 10x R$ 61,00 |
-| iPhone 14 Plus | R$ 500,00 | 10x R$ 55,00 |
-| iPhone 14 | R$ 500,00 | 10x R$ 55,00 |
-| iPhone 13 Pro Max | R$ 1.000,00 | 10x R$ 111,00 |
-| iPhone 13 Pro | R$ 500,00 | 10x R$ 55,00 |
-| iPhone 13 mini | R$ 400,00 | 10x R$ 44,00 |
-| iPhone 13 | R$ 400,00 | 10x R$ 44,00 |
-| iPhone 12 Pro Max | R$ 450,00 | 10x R$ 50,00 |
-| iPhone 12 Pro | R$ 450,00 | 10x R$ 50,00 |
-| iPhone 12 mini | R$ 350,00 | 10x R$ 39,00 |
-| iPhone 12 | R$ 350,00 | 10x R$ 39,00 |
-| iPhone 11 Pro Max | R$ 300,00 | 10x R$ 33,00 |
-| iPhone 11 Pro | R$ 350,00 | 10x R$ 39,00 |
-| iPhone 11 | R$ 300,00 | 10x R$ 33,00 |
+| iPhone 17 Pro Max | Sob consulta | Sob consulta |
+| iPhone 17 Pro | Sob consulta | Sob consulta |
+| iPhone 17 Air | Sob consulta | Sob consulta |
+| iPhone 17 | Sob consulta | Sob consulta |
+| iPhone 16 Pro Max | R$ 890,00 | 9x R$ 109,99 (total R$ 989,90) |
+| iPhone 16 Pro | R$ 890,00 | 9x R$ 109,99 (total R$ 989,90) |
+| iPhone 16 Plus | R$ 800,00 | 8x R$ 111,24 (total R$ 889,90) |
+| iPhone 16 | R$ 800,00 | 8x R$ 111,24 (total R$ 889,90) |
+| iPhone 15 Pro Max | R$ 710,00 | 7x R$ 112,84 (total R$ 789,90) |
+| iPhone 15 Pro | R$ 710,00 | 7x R$ 112,84 (total R$ 789,90) |
+| iPhone 15 Plus | R$ 620,00 | 6x R$ 114,98 (total R$ 689,90) |
+| iPhone 15 | R$ 620,00 | 6x R$ 114,98 (total R$ 689,90) |
+| iPhone 14 Pro Max | R$ 530,00 | 5x R$ 117,98 (total R$ 589,90) |
+| iPhone 14 Pro | R$ 530,00 | 5x R$ 117,98 (total R$ 589,90) |
+| iPhone 14 Plus | R$ 440,00 | 4x R$ 122,47 (total R$ 489,90) |
+| iPhone 14 | R$ 440,00 | 4x R$ 122,47 (total R$ 489,90) |
+| iPhone 13 Pro Max | R$ 440,00 | 4x R$ 122,47 (total R$ 489,90) |
+| iPhone 13 Pro | R$ 440,00 | 4x R$ 122,47 (total R$ 489,90) |
+| iPhone 13 mini | R$ 350,00 | 3x R$ 129,97 (total R$ 389,90) |
+| iPhone 13 | R$ 350,00 | 3x R$ 129,97 (total R$ 389,90) |
+| iPhone 12 Pro Max | R$ 390,00 | 4x R$ 109,97 (total R$ 439,90) |
+| iPhone 12 Pro | R$ 390,00 | 4x R$ 109,97 (total R$ 439,90) |
+| iPhone 12 mini | R$ 390,00 | 4x R$ 97,47 (total R$ 389,90) |
+| iPhone 12 | R$ 300,00 | 3x R$ 113,30 (total R$ 339,90) |
+| iPhone 11 Pro Max | R$ 290,00 | 3x R$ 106,63 (total R$ 319,90) |
+| iPhone 11 Pro | R$ 300,00 | 3x R$ 113,30 (total R$ 339,90) |
+| iPhone 11 | R$ 260,00 | 2x R$ 144,95 (total R$ 289,90) |
+| iPhone XR | Sob consulta | Sob consulta |
 
 ---
 
