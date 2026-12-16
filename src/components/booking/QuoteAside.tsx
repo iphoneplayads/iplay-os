@@ -1,7 +1,7 @@
 import type { BookingStepId } from '@/types/booking';
 import type { DeviceModel, Price, Service, ServiceOption } from '@/types/domain';
 import { formatBRL } from '@/lib/utils/format';
-import { displayInstallment, effectiveCard, effectivePix, priceInstallmentCount } from '@/lib/pricing';
+import { effectiveCard, effectivePix, installmentValueForTotal, priceInstallmentCount } from '@/lib/pricing';
 
 export interface QuoteSelection {
   model: DeviceModel | null;
@@ -60,7 +60,7 @@ export function QuoteAside({
           <dt className="text-cinza">Cartão</dt>
           <dd className="text-right font-display text-base font-extrabold text-gelo">
             {selection.price
-              ? `${priceInstallmentCount(selection.price)}x de ${formatBRL(displayInstallment(effectiveCard(selection.price) + addonPrice, priceInstallmentCount(selection.price)))} (total ${formatBRL(effectiveCard(selection.price) + addonPrice)})`
+              ? `${priceInstallmentCount(selection.price)}x de ${formatBRL(installmentValueForTotal(selection.price, addonPrice))} (total ${formatBRL(effectiveCard(selection.price) + addonPrice)})`
               : '—'}
           </dd>
         </div>

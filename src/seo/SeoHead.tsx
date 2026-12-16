@@ -47,13 +47,24 @@ export function SeoHead({ meta, schemas = [] }: { meta: SeoRouteMeta; schemas?: 
     upsertMeta('property', 'og:site_name', SEO_CONFIG.brand);
     if (canonical) upsertMeta('property', 'og:url', canonical);
     const image = base ? `${base}${SEO_CONFIG.defaultImagePath}` : null;
-    if (image) upsertMeta('property', 'og:image', image);
+    if (image) {
+      upsertMeta('property', 'og:image', image);
+      upsertMeta('property', 'og:image:width', '1200');
+      upsertMeta('property', 'og:image:height', '630');
+      upsertMeta('property', 'og:image:type', 'image/png');
+    }
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', meta.title);
     upsertMeta('name', 'twitter:description', meta.description);
     if (image) upsertMeta('name', 'twitter:image', image);
 
+    // Remove o JSON-LD estático do prerender antes de injetar o do cliente:
+    // sem isso cada schema existia em dobro após o JS (review/breadcrumb
+    // duplicados e inválidos no Search Console).
+    document.head
+      .querySelectorAll('script[type="application/ld+json"][data-seo-schema]')
+      .forEach((el) => el.remove());
     const scripts: HTMLScriptElement[] = schemas.map((schema) => {
       const el = document.createElement('script');
       el.type = 'application/ld+json';

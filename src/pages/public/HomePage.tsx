@@ -5,6 +5,7 @@ import { SERVICE_SLUGS } from '@/config/constants';
 import { trackEvent } from '@/lib/analytics/events';
 import { GoogleProof } from '@/components/brand/GoogleProof';
 import { BeforeAfter } from '@/components/brand/BeforeAfter';
+import { PriceSummary } from '@/pages/seo/components/SeoBlocks';
 import {
   BackGlassIcon,
   BatteryIcon,
@@ -201,6 +202,8 @@ export function HomePage() {
           ))}
         </div>
       </section>
+
+      <PriceSummary />
 
       {/* ============ JORNADA ============ */}
       <section className="mt-20 sm:mt-24">

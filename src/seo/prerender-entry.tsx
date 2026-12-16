@@ -8,7 +8,7 @@ import { ConsertoIphonePage, FAQ as consertoFaq } from '@/pages/seo/ConsertoIpho
 import { TrocaBateriaIphonePage, FAQ as bateriaFaq } from '@/pages/seo/TrocaBateriaIphonePage';
 import { TrocaTelaIphonePage, FAQ as trocaTelaFaq } from '@/pages/seo/TrocaTelaIphonePage';
 import { TrocaVidroIphonePage } from '@/pages/seo/TrocaVidroIphonePage';
-import { VidroTraseiroIphonePage } from '@/pages/seo/VidroTraseiroIphonePage';
+import { VidroTraseiroIphonePage, FAQ as vidroTraseiroPageFaq } from '@/pages/seo/VidroTraseiroIphonePage';
 import { OutrosDefeitosIphonePage } from '@/pages/seo/OutrosDefeitosIphonePage';
 import { OrientacoesHubPage } from '@/pages/seo/OrientacoesHubPage';
 import { OrientacaoTelaPage } from '@/pages/seo/OrientacaoTelaPage';
@@ -70,6 +70,9 @@ const PAGE_BY_ROUTE = {
   orientacaoVidroTraseiro: OrientacaoVidroTraseiroPage,
 } as const;
 
+/** Meta do /agendar para o shell estático gerado no prerender (noindex). */
+export const AGENDAR_META = SEO_ROUTES.agendar;
+
 export function renderTargetBody(routeId: PrerenderTarget['routeId']): string {
   const Page = PAGE_BY_ROUTE[routeId];
   // Mesma composição do App (providers inclusos): o primeiro render do
@@ -111,5 +114,5 @@ export function targetSchemas(routeId: PrerenderTarget['routeId'], siteUrl?: str
     return orientacaoSchemas('Conserto de iPhone delivery no mesmo dia no RJ', '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/', 'Conserto delivery no mesmo dia', meta, siteUrl, mesmoDiaFaq);
   if (routeId === 'orientacaoVidroTraseiro')
     return orientacaoSchemas('Troca de vidro traseiro de iPhone no RJ', '/orientacoes/vidro-traseiro-ou-carcaca-iphone/', 'Vidro traseiro ou carcaça', meta, siteUrl, vidroTraseiroFaq);
-  return vidroTraseiroSchemas(meta, siteUrl);
+  return vidroTraseiroSchemas(meta, siteUrl, vidroTraseiroPageFaq);
 }

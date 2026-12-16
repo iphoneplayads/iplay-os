@@ -44,7 +44,7 @@ export const SEO_CONFIG = {
   googleReviewsUrl: 'https://share.google/7UGKSTUHppFp5C0KO',
   siteUrl: readSiteUrl(),
   /** Imagem padrão de compartilhamento (OG/Twitter), arquivo real do site. */
-  defaultImagePath: '/brand/logo-iplay.png',
+  defaultImagePath: '/brand/og-iplay.png',
   defaultTitle: 'Conserto de iPhone RJ com Delivery | Assistência | iPlay',
   defaultDescription:
     'Conserto de iPhone no Rio de Janeiro com atendimento delivery: escolha o modelo, veja o preço antes de agendar e receba o técnico onde você estiver.',

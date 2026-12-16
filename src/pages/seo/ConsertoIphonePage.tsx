@@ -5,7 +5,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { consertoSchemas } from '@/seo/schemas';
-import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps } from './components/SeoBlocks';
+import { Breadcrumbs, Faq, PriceSummary, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps } from './components/SeoBlocks';
 
 const SERVICES = [
   { label: 'Tela quebrada', desc: 'Substituição completa da tela.', href: '/troca-tela-iphone/' },
@@ -98,6 +98,8 @@ export function ConsertoIphonePage() {
             ))}
           </div>
         </section>
+
+        <PriceSummary />
 
         <section id="como-funciona" className="mt-14 scroll-mt-24">
           <SeoEyebrow>O processo</SeoEyebrow>

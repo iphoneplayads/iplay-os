@@ -20,7 +20,7 @@ import { useBookingFlow } from '@/hooks/useBookingFlow';
 import { useOptionPrices } from '@/hooks/useOptionPrices';
 import { trackEvent } from '@/lib/analytics/events';
 import { WindowTakenError } from '@/lib/booking/errors';
-import { effectivePix, effectiveCard, displayInstallment, priceInstallmentCount } from '@/lib/pricing';
+import { effectivePix, effectiveCard, displayInstallment, installmentValueForTotal, priceInstallmentCount } from '@/lib/pricing';
 import { MAX_CARD_INSTALLMENTS } from '@/config/pricing';
 import { newIdempotencyKey } from '@/lib/booking/idempotency';
 import { nextCalendarDays, saoPauloNow, windowLabel } from '@/lib/scheduling';
@@ -234,7 +234,7 @@ export function BookingPage() {
     const pixLabel = pixTotal != null ? formatBRL(pixTotal) : 'a confirmar';
     const cardLabel =
       cardTotal != null
-        ? `${formatBRL(cardTotal)} em ${selection.price ? priceInstallmentCount(selection.price) : MAX_CARD_INSTALLMENTS}x de ${formatBRL(displayInstallment(cardTotal, selection.price ? priceInstallmentCount(selection.price) : MAX_CARD_INSTALLMENTS))}`
+        ? `${formatBRL(cardTotal)} em ${selection.price ? priceInstallmentCount(selection.price) : MAX_CARD_INSTALLMENTS}x de ${formatBRL(selection.price ? installmentValueForTotal(selection.price, selectedFilmPrice) : displayInstallment(cardTotal, MAX_CARD_INSTALLMENTS))}`
         : 'a confirmar';
     return (
       <div className="rounded-3xl bg-musgo p-6 text-center border border-linha">

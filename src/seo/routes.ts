@@ -30,7 +30,7 @@ export const SEO_ROUTES = {
     description:
       'Agende o conserto do seu iPhone com a iPlay: escolha o modelo, confira o valor e selecione dia e janela de atendimento delivery.',
     // /agendar?servico=* canonicaliza para /agendar (sem query).
-    canonicalPath: '/agendar',
+    canonicalPath: '/agendar/',
     // Conversão, não aquisição: futuras landings SEO assumem o orgânico.
     robots: 'noindex,follow',
     ogType: 'website',
