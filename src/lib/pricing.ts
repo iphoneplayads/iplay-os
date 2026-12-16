@@ -113,3 +113,18 @@ export function priceInstallmentValue(
   if (p.installment_price != null && p.installment_price > 0) return p.installment_price;
   return displayInstallment(effectiveCard(p), priceInstallmentCount(p));
 }
+
+/**
+ * Parcela exibida para um total que pode incluir adicional (película).
+ * Sem adicional, vale a parcela GRAVADA na linha (campanha) — nunca
+ * recalcular total ÷ parcelas, que divergia por arredondamento
+ * (ex.: vidro traseiro 13 Pro Max: gravado 4x de R$ 122,47; recálculo
+ * de R$ 489,90 ÷ 4 arredondava para R$ 122,48 no resumo).
+ */
+export function installmentValueForTotal(
+  p: Pick<Price, 'price' | 'card_price' | 'installment_count' | 'installment_price'>,
+  addonPrice: number = 0,
+): number {
+  if (!addonPrice) return priceInstallmentValue(p);
+  return displayInstallment(effectiveCard(p) + addonPrice, priceInstallmentCount(p));
+}

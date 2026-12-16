@@ -9,9 +9,20 @@
   RewriteEngine On
   RewriteBase /
 
+  # Host canônico único: www -> sem www (301, preserva path e query).
+  RewriteCond %{HTTP_HOST} ^www\.iplayrio\.com\.br$ [NC]
+  RewriteRule ^(.*)$ https://iplayrio.com.br/$1 [R=301,L,QSA]
+
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
   RewriteRule ^ index.html [L]
 </IfModule>
+
+# Charset UTF-8 explícito (llms.txt/llms-full.txt e HTML estático):
+# sem isso o Apache servia text/plain sem charset e os acentos quebravam.
+AddCharset utf-8 .txt
+<FilesMatch "\.(txt|html)$">
+  AddDefaultCharset utf-8
+</FilesMatch>

@@ -113,3 +113,44 @@ export function Steps({ steps }: { steps: Step[] }) {
     </ol>
   );
 }
+
+/**
+ * Resumo estático de preços (HTML prerenderizado, sem depender de JS):
+ * valores "a partir de" no Pix da tabela oficial da campanha
+ * (igualados ao agendamento em 2026-12-10). Preço exato por modelo
+ * aparece antes de agendar — nada aqui é preço fechado por aparelho.
+ */
+const PRICE_SUMMARY = [
+  { label: 'Troca de tela', from: 'R$ 297', href: '/troca-tela-iphone/' },
+  { label: 'Troca de bateria', from: 'R$ 297', href: '/troca-bateria-iphone/' },
+  { label: 'Vidro traseiro', from: 'R$ 260', href: '/vidro-traseiro-iphone/' },
+];
+
+export function PriceSummary() {
+  return (
+    <section className="mt-14">
+      <SeoEyebrow>Preços</SeoEyebrow>
+      <SeoH2>Quanto custa consertar seu iPhone?</SeoH2>
+      <SeoLead>
+        Valores a partir de, no Pix com desconto, conforme o modelo. No cartão, o parcelamento e o total são
+        exibidos antes da confirmação. O preço exato do seu aparelho aparece antes de agendar.
+      </SeoLead>
+      <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        {PRICE_SUMMARY.map((item) => (
+          <Link
+            key={item.label}
+            to={item.href}
+            className="group block rounded-3xl border border-linha bg-musgo p-5 transition hover:border-lima active:scale-[0.99]"
+          >
+            <span className="block text-sm font-semibold text-cinza">{item.label}</span>
+            <span className="mt-1 block font-display text-2xl font-extrabold text-gelo">
+              a partir de {item.from}
+            </span>
+            <span className="mt-0.5 block text-sm text-cinza">no Pix, conforme o modelo</span>
+            <span className="mt-2 block text-sm font-bold text-lima">Ver preço por modelo →</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -49,6 +49,7 @@ export function localBusinessSchema(): Record<string, unknown> {
       ratingValue: SOCIAL_PROOF.googleRating,
       reviewCount: SOCIAL_PROOF.googleReviewCount,
       bestRating: 5,
+      worstRating: 1,
     },
     contactPoint: {
       '@type': 'ContactPoint',
@@ -79,7 +80,7 @@ export function organizationSchema(): Record<string, unknown> {
     '@id': ORGANIZATION_ID,
     name: 'iPlay - Conserto de iPhone RJ',
     url: base,
-    logo: `${base}${SEO_CONFIG.defaultImagePath}`,
+    logo: `${base}/brand/logo-iplay.png`,
     taxID: '23.683.100/0001-65',
     telephone: '+55-21-98004-7779',
     foundingDate: '2016',
@@ -318,13 +319,18 @@ export function vidroSchemas(meta: PageMetaInput, siteUrl?: string): Array<Recor
   return servicePageSchemas('Troca de vidro de iPhone', '/troca-vidro-iphone/', 'Troca de vidro', meta, siteUrl);
 }
 
-export function vidroTraseiroSchemas(meta: PageMetaInput, siteUrl?: string): Array<Record<string, unknown>> {
+export function vidroTraseiroSchemas(
+  meta: PageMetaInput,
+  siteUrl?: string,
+  faq?: FaqInput[],
+): Array<Record<string, unknown>> {
   return servicePageSchemas(
     'Troca de vidro traseiro de iPhone',
     '/vidro-traseiro-iphone/',
     'Vidro traseiro',
     meta,
     siteUrl,
+    faq,
   );
 }
 

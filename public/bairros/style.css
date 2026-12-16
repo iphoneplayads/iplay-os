@@ -1,0 +1,113 @@
+/* iPlay — páginas de bairro (/bairros/).
+   Identidade oficial: Noite #0A0F0D · Musgo #16211A · Lima #B4F000 ·
+   Gelo #F5F6F2 · Cinza #9AA39E · Névoa #CFD6D2 · Linha #26322B.
+   Este arquivo era referenciado (href="style.css") pelas 69 páginas,
+   mas não existia no repo — as páginas abriam sem estilo. */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap');
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; color-scheme: dark; }
+body {
+  margin: 0;
+  font-family: 'DM Sans', Arial, sans-serif;
+  background: #0a0f0d;
+  color: #f5f6f2;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+h1, h2, h3 { font-family: 'Sora', 'Arial Black', sans-serif; letter-spacing: -0.02em; line-height: 1.15; }
+a { color: #b4f000; }
+a:focus-visible { outline: 3px solid #b4f000; outline-offset: 3px; }
+.wrap { max-width: 1024px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+.header { border-bottom: 1px solid #26322b; background: #0a0f0d; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; flex-wrap: wrap; }
+.logo { font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 800; color: #b4f000; text-decoration: none; }
+.logo span { color: #f5f6f2; }
+.navlinks { display: flex; gap: 18px; flex-wrap: wrap; }
+.navlinks a { color: #cfd6d2; text-decoration: none; font-weight: 600; font-size: 15px; }
+.navlinks a:hover { color: #b4f000; }
+.navcta {
+  background: #b4f000; color: #0a0f0d; font-weight: 700; text-decoration: none;
+  padding: 10px 18px; border-radius: 14px; white-space: nowrap;
+}
+
+.breadcrumb { padding-top: 20px; font-size: 13px; font-weight: 600; color: #9aa39e; }
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+.hero { padding: 40px 0 8px; }
+.hero-location { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+@media (min-width: 860px) { .hero-location { grid-template-columns: 1.1fr 0.9fr; } }
+.hero h1 { font-size: clamp(34px, 5vw, 52px); font-weight: 800; margin: 14px 0 0; }
+.lead { margin-top: 16px; font-size: 18px; color: #cfd6d2; max-width: 560px; }
+.eyebrow {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b4f000;
+}
+.eyebrow::before { content: ''; width: 32px; height: 1px; background: #b4f000; flex: none; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn {
+  display: inline-block; background: #b4f000; color: #0a0f0d; font-weight: 700;
+  text-decoration: none; padding: 14px 24px; border-radius: 16px; text-align: center;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn.alt { background: #16211a; color: #f5f6f2; border: 1px solid #26322b; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid #26322b; background: #16211a; color: #f5f6f2;
+  border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700;
+}
+.hero-figure { margin: 0; }
+.hero-figure img { width: 100%; height: auto; border-radius: 24px; border: 1px solid #26322b; display: block; }
+.hero-figure figcaption { margin-top: 10px; font-size: 13px; color: #9aa39e; }
+
+.section { padding: 56px 0; }
+.section h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; margin: 12px 0 0; }
+.sub, .intro { color: #9aa39e; font-size: 16px; }
+.intro { max-width: 720px; margin-top: 12px; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+@media (min-width: 760px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.tile { background: #16211a; border: 1px solid #26322b; border-radius: 24px; padding: 24px; }
+.tile h3 { font-size: 19px; font-weight: 800; margin: 10px 0 0; }
+.tile p { color: #9aa39e; font-size: 15px; margin: 8px 0 0; }
+.tile a { display: inline-block; margin-top: 14px; font-weight: 700; font-size: 14px; text-decoration: none; }
+.tile a:hover { text-decoration: underline; }
+.num { font-size: 12px; font-weight: 800; letter-spacing: 0.16em; color: #b4f000; }
+
+.prose { max-width: 760px; }
+.prose h3 { font-size: 22px; font-weight: 800; margin: 28px 0 0; }
+.prose p { color: #cfd6d2; margin: 10px 0 0; }
+.faq details { border-top: 1px solid #26322b; padding: 18px 0; }
+.faq details:first-child { border-top: 0; }
+.faq summary { cursor: pointer; font-family: 'Sora', sans-serif; font-weight: 800; font-size: 16px; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq p { color: #9aa39e; font-size: 15px; }
+
+.area-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.area-links a {
+  border: 1px solid #26322b; background: #16211a; color: #f5f6f2;
+  border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.area-links a:hover { border-color: #b4f000; color: #b4f000; }
+
+.cta {
+  background: #b4f000; color: #0a0f0d; border-radius: 24px;
+  padding: 40px 32px; margin: 24px 0 64px; text-align: center;
+}
+.cta .eyebrow { justify-content: center; color: #304500; }
+.cta .eyebrow::before { background: #304500; }
+.cta h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; margin: 12px 0 0; }
+.cta p { max-width: 520px; margin: 14px auto 0; font-weight: 500; }
+.cta .btn { background: #0a0f0d; color: #f5f6f2; margin-top: 24px; }
+
+.footer { border-top: 1px solid #26322b; padding: 28px 0 96px; color: #9aa39e; font-size: 14px; }
+.footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.floating {
+  position: fixed; right: 18px; bottom: 18px; z-index: 20;
+  background: #b4f000; color: #0a0f0d; font-weight: 800; text-decoration: none;
+  padding: 14px 22px; border-radius: 999px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}

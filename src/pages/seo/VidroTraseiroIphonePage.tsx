@@ -15,7 +15,7 @@ const STEPS = [
   { n: '05', title: 'Pronto', text: 'Traseira renovada, com garantia conforme o serviço.' },
 ];
 
-const FAQ = [
+export const FAQ = [
   {
     q: 'O atendimento é feito no local para qualquer modelo?',
     a: 'Não necessariamente. O atendimento no local está disponível para modelos selecionados — consulte a disponibilidade no momento do agendamento.',
@@ -40,7 +40,7 @@ const FAQ = [
 
 export function VidroTraseiroIphonePage() {
   const meta = SEO_ROUTES.vidroTraseiro;
-  const schemas = useMemo(() => vidroTraseiroSchemas(meta, SEO_CONFIG.siteUrl), [meta]);
+  const schemas = useMemo(() => vidroTraseiroSchemas(meta, SEO_CONFIG.siteUrl, FAQ), [meta]);
   return (
     <>
       <SeoHead meta={meta} schemas={schemas} />
