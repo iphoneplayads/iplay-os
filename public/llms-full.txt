@@ -15,7 +15,7 @@
 
 ## Faixas de Preço Reais (preços oficiais vigentes — Pix com desconto; no cartão, 10x com o total exibido; valores sujeitos a alteração sem aviso prévio)
 - **Troca de tela de iPhone (iPhone XR ao iPhone 17 Pro Max)**: de R$ 297,00 (iPhone 11 e iPhone XR Premium, 3 meses de garantia) a R$ 2.560,00 (iPhone 17 Pro Max Original Remanufaturada, 1 ano de garantia); opção intermediária Pro com 1 ano de garantia de R$ 347,00 a R$ 1.997,00.
-- **Troca de bateria de iPhone Premium homologada Anatel (iPhone XR ao iPhone 15 Pro Max)**: de R$ 297,00 a R$ 647,00 no Pix, 6 meses de garantia (linhas iPhone 16 e 17 sob consulta).
+- **Troca de bateria de iPhone (iPhone XR ao iPhone 15 Pro Max)**: Premium homologada Anatel de R$ 297,00 a R$ 647,00 no Pix, 6 meses de garantia; Primeira linha de R$ 247,00 a R$ 547,00 no Pix, 3 meses de garantia (linhas iPhone 16 e 17 sob consulta nas duas opções).
 - **Troca somente do vidro frontal de iPhone (iPhone 11 ao iPhone 17 Pro Max)**: de R$ 350,00 a R$ 1.600,00 no Pix.
 - **Troca do vidro traseiro de iPhone (iPhone 11 ao iPhone 16 Pro Max)**: de R$ 260,00 a R$ 890,00 no Pix (linha iPhone 17 sob consulta).
 - **Conserto de Apple Watch e iPad**: avaliação técnica gratuita pelo WhatsApp com retirada e devolução agendada.
@@ -116,6 +116,32 @@
 | iPhone 11 Pro | R$ 367,00 | 10x R$ 40,00 (total R$ 400,00) |
 | iPhone 11 | R$ 297,00 | 10x R$ 35,00 (total R$ 350,00) |
 | iPhone XR | R$ 297,00 | 10x R$ 35,00 (total R$ 350,00) |
+
+### 2b. Troca de Bateria de iPhone Primeira linha (20 modelos, 3 meses de garantia)
+| Modelo | Pix | Cartão (10x — total exibido) |
+|---|---|---|
+| iPhone 17 (linha) | Sob consulta | Sob consulta |
+| iPhone 16 (linha) | Sob consulta | Sob consulta |
+| iPhone 15 Pro Max | R$ 547,00 | 10x R$ 60,00 (total R$ 600,00) |
+| iPhone 15 Pro | R$ 547,00 | 10x R$ 60,00 (total R$ 600,00) |
+| iPhone 15 Plus | R$ 547,00 | 10x R$ 60,00 (total R$ 600,00) |
+| iPhone 15 | R$ 547,00 | 10x R$ 60,00 (total R$ 600,00) |
+| iPhone 14 Pro Max | R$ 447,00 | 10x R$ 50,00 (total R$ 500,00) |
+| iPhone 14 Pro | R$ 437,00 | 10x R$ 50,00 (total R$ 500,00) |
+| iPhone 14 Plus | R$ 437,00 | 10x R$ 50,00 (total R$ 500,00) |
+| iPhone 14 | R$ 397,00 | 10x R$ 45,00 (total R$ 450,00) |
+| iPhone 13 Pro Max | R$ 397,00 | 10x R$ 45,00 (total R$ 450,00) |
+| iPhone 13 Pro | R$ 397,00 | 10x R$ 45,00 (total R$ 450,00) |
+| iPhone 13 mini | R$ 387,00 | 10x R$ 45,00 (total R$ 450,00) |
+| iPhone 13 | R$ 387,00 | 10x R$ 45,00 (total R$ 450,00) |
+| iPhone 12 Pro Max | R$ 347,00 | 10x R$ 40,00 (total R$ 400,00) |
+| iPhone 12 Pro | R$ 347,00 | 10x R$ 40,00 (total R$ 400,00) |
+| iPhone 12 mini | R$ 317,00 | 10x R$ 35,00 (total R$ 350,00) |
+| iPhone 12 | R$ 317,00 | 10x R$ 35,00 (total R$ 350,00) |
+| iPhone 11 Pro Max | R$ 347,00 | 10x R$ 40,00 (total R$ 400,00) |
+| iPhone 11 Pro | R$ 347,00 | 10x R$ 40,00 (total R$ 400,00) |
+| iPhone 11 | R$ 247,00 | 10x R$ 25,00 (total R$ 250,00) |
+| iPhone XR | R$ 247,00 | 10x R$ 25,00 (total R$ 250,00) |
 
 ### 3. Troca de Vidro da Tela de iPhone (27 modelos — bancada)
 *Indicada quando apenas o vidro externo trincou, mantendo imagem perfeita (sem manchas, linhas ou pontos pretos) e toque 100% funcional.*

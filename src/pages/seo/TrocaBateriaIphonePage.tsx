@@ -26,7 +26,7 @@ export const FAQ = [
   },
   {
     q: 'A troca de bateria tem garantia?',
-    a: 'Sim, com cobertura conforme o serviço contratado — o prazo aparece junto do preço antes da confirmação.',
+    a: 'Sim. A bateria Premium homologada Anatel tem 6 meses de garantia e a Primeira linha, 3 meses — o prazo aparece junto do preço antes da confirmação.',
   },
   {
     q: 'Vocês vão até minha casa?',

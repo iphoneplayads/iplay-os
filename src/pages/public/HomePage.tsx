@@ -98,7 +98,7 @@ export const HOME_FAQ_ITEMS = [
   },
   {
     q: 'Qual é a garantia de cada reparo?',
-    a: 'Conforme o reparo: tela Premium, 3 meses; tela Pro ou Original Remanufaturada, 1 ano; bateria Premium, 6 meses; vidro de Apple Watch, 90 dias contra defeitos de fabricação. Vidro traseiro: garantia vitalícia exclusivamente contra descolamento da peça. Não cobre trincas, quebras, quedas ou danos provocados por impactos. Danos físicos, umidade e violação do aparelho podem invalidar a cobertura.',
+    a: 'Conforme o reparo: tela Premium, 3 meses; tela Pro ou Original Remanufaturada, 1 ano; bateria Premium homologada Anatel, 6 meses; bateria Primeira linha, 3 meses; vidro de Apple Watch, 90 dias contra defeitos de fabricação. Vidro traseiro: garantia vitalícia exclusivamente contra descolamento da peça. Não cobre trincas, quebras, quedas ou danos provocados por impactos. Danos físicos, umidade e violação do aparelho podem invalidar a cobertura.',
   },
   {
     q: 'Qual o telefone e o CNPJ da iPlay?',

@@ -122,7 +122,7 @@ export function Steps({ steps }: { steps: Step[] }) {
  */
 const PRICE_SUMMARY = [
   { label: 'Troca de tela', from: 'R$ 297', href: '/troca-tela-iphone/' },
-  { label: 'Troca de bateria', from: 'R$ 297', href: '/troca-bateria-iphone/' },
+  { label: 'Troca de bateria', from: 'R$ 247', href: '/troca-bateria-iphone/' },
   { label: 'Vidro traseiro', from: 'R$ 260', href: '/vidro-traseiro-iphone/' },
 ];
 
