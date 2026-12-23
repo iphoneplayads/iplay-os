@@ -18,6 +18,7 @@ const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { renderTargetBody, targetSchemas, PRERENDER_TARGETS, AGENDAR_META } = require('../dist-prerender/prerender-entry.cjs');
 const { generateOgImage } = await import('./generate-og-image.mjs');
+const { generateBrandAssets } = await import('./generate-brand-assets.mjs');
 const dist = join(root, 'dist');
 
 function siteUrl() {
@@ -40,6 +41,7 @@ if (base.includes('data-prerendered=')) {
 const url = siteUrl();
 // og:image 1200x630 gerado do logo oficial (dist/brand/og-iplay.png).
 generateOgImage(dist);
+generateBrandAssets(dist);
 
 for (const target of PRERENDER_TARGETS) {
   const body = renderTargetBody(target.routeId);

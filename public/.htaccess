@@ -1,10 +1,13 @@
-# iPlay — SPA fallback para Hostinger (Apache).
+# iPlay — Hostinger (Apache). Etapa 1 (2026-12-23): 404 real.
 # Prioridade:
-# 1. Arquivo físico existente -> serve direto (assets, sitemap.xml, robots.txt).
+# 1. Arquivo físico existente -> serve direto (assets, sitemap.xml, robots.txt,
+#    /bairros/*.html, /404.html, /favicon.ico).
 # 2. Diretório físico existente -> serve direto (landings SEO prerenderizadas
-#    como /troca-tela-iphone/ -> /troca-tela-iphone/index.html via DirectoryIndex).
-# 3. Demais rotas client-side (/agendar, /admin/*, etc.) -> rewrite INTERNO
-#    para /index.html (sem 301/302, preserva a URL no navegador).
+#    como /troca-tela-iphone/ e o shell /agendar/ via DirectoryIndex;
+#    /agendar?servico=... redireciona para /agendar/?servico=... pelo mod_dir).
+# 3. Só /admin/* (única rota SPA sem arquivo físico) -> rewrite INTERNO
+#    para /index.html. Qualquer outra URL inexistente -> HTTP 404 real
+#    com /404.html (ErrorDocument abaixo), sem soft-404.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -17,8 +20,14 @@
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  RewriteRule ^ index.html [L]
+  # Fallback SPA restrito ao admin (rotas client-side sem prerender).
+  RewriteRule ^admin(/.*)?$ index.html [L]
+
+  # Todo o resto que não existe é 404 de verdade.
+  RewriteRule ^ - [R=404,L]
 </IfModule>
+
+ErrorDocument 404 /404.html
 
 # Charset UTF-8 explícito (llms.txt/llms-full.txt e HTML estático):
 # sem isso o Apache servia text/plain sem charset e os acentos quebravam.

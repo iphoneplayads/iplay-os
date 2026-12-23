@@ -1,6 +1,7 @@
 /**
  * Empacota src/seo/prerender-entry.tsx para Node (o prerender.mjs importa o
- * bundle gerado). Sem rede, sem segredos; import.meta.env vira {} (o prerender
+ * bundle gerado). Sem rede, sem segredos; import.meta.env vira {BASE_URL:'/'} — sem isso o HTML prerenderizado
+ * saía com src="undefinedbrand/..." (o prerender
  * usa apenas conteúdo estático + mocks; dados reais hidratam no cliente).
  */
 const path = require('node:path');
@@ -14,7 +15,7 @@ esbuild
     format: 'cjs',
     jsx: 'automatic',
     alias: { '@': path.join(__dirname, '..', 'src') },
-    define: { 'import.meta.env': '{}' },
+    define: { 'import.meta.env': '{"BASE_URL":"/"}' },
     outfile: path.join(__dirname, '..', 'dist-prerender', 'prerender-entry.cjs'),
     logLevel: 'warning',
   })
