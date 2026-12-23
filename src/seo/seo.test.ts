@@ -36,7 +36,7 @@ describe('SEO fundação', () => {
 
   it('/agendar é noindex,follow com canonical sem query', () => {
     assert.equal(SEO_ROUTES.agendar.robots, 'noindex,follow');
-    assert.equal(SEO_ROUTES.agendar.canonicalPath, '/agendar');
+    assert.equal(SEO_ROUTES.agendar.canonicalPath, '/agendar/');
   });
 
   it('admin e 404 são noindex', () => {
@@ -52,9 +52,6 @@ describe('SEO fundação', () => {
       '/troca-bateria-iphone/',
       '/troca-vidro-iphone/',
       '/vidro-traseiro-iphone/',
-      '/quanto-custa-consertar-iphone-rj/',
-      '/conserto-apple-watch/',
-      '/conserto-ipad/',
       '/outros-defeitos-iphone/',
       '/orientacoes/',
       '/orientacoes/tela-premium-pro-remanufaturada/',
@@ -63,6 +60,10 @@ describe('SEO fundação', () => {
       '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
       '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
       '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
+      '/orientacoes/vidro-traseiro-trincado-cuidados/',
+      '/quanto-custa-consertar-iphone-rj/',
+      '/conserto-apple-watch/',
+      '/conserto-ipad/',
     ]);
     const xml = buildSitemapXml('https://www.iplay.example') ?? '';
     assert.ok(!xml.includes('/admin') && !xml.includes('/agendar'));
@@ -104,9 +105,17 @@ describe('SEO landings 2A/2B', () => {
     assert.equal(SEO_ROUTES.vidroTraseiro.title, 'Troca de Vidro Traseiro de iPhone no Rio de Janeiro | iPlay');
     assert.equal(SEO_ROUTES.vidroTraseiro.canonicalPath, '/vidro-traseiro-iphone/');
     assert.equal(SEO_ROUTES.vidroTraseiro.robots, 'index,follow');
+    assert.equal(SEO_ROUTES.orientacaoVidroTraseiroTrincado.title, 'Vidro traseiro do iPhone trincado: o que fazer | iPlay');
+    assert.equal(
+      SEO_ROUTES.orientacaoVidroTraseiroTrincado.description,
+      'O vidro traseiro do iPhone trincou? Veja os cuidados imediatos, o que verificar antes do reparo e como pedir o orçamento no Rio de Janeiro.',
+    );
+    assert.equal(SEO_ROUTES.orientacaoVidroTraseiroTrincado.canonicalPath, '/orientacoes/vidro-traseiro-trincado-cuidados/');
+    assert.equal(SEO_ROUTES.orientacaoVidroTraseiroTrincado.robots, 'index,follow');
+    assert.equal(SEO_ROUTES.orientacaoVidroTraseiroTrincado.ogType, 'article');
   });
 
-  it('sitemap contém as 15 URLs e nada futuro', () => {
+  it('sitemap contém as 18 URLs e nada futuro', () => {
     assert.deepEqual(SEO_SITEMAP_PATHS, [
       '/',
       '/conserto-iphone/',
@@ -114,9 +123,6 @@ describe('SEO landings 2A/2B', () => {
       '/troca-bateria-iphone/',
       '/troca-vidro-iphone/',
       '/vidro-traseiro-iphone/',
-      '/quanto-custa-consertar-iphone-rj/',
-      '/conserto-apple-watch/',
-      '/conserto-ipad/',
       '/outros-defeitos-iphone/',
       '/orientacoes/',
       '/orientacoes/tela-premium-pro-remanufaturada/',
@@ -125,6 +131,10 @@ describe('SEO landings 2A/2B', () => {
       '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
       '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
       '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
+      '/orientacoes/vidro-traseiro-trincado-cuidados/',
+      '/quanto-custa-consertar-iphone-rj/',
+      '/conserto-apple-watch/',
+      '/conserto-ipad/',
     ]);
     const xml = buildSitemapXml('https://www.iplay.example') ?? '';
     assert.ok(!xml.includes('/admin') && !xml.includes('/agendar') && !xml.includes('blog'));
@@ -214,7 +224,7 @@ describe('SEO hidratação 2C', () => {
   });
 
   it('rotas prerenderizadas incluem as doze (sem modelo/bairro/blog)', () => {
-    for (const id of ['home', 'conserto', 'trocaTela', 'trocaBateria', 'trocaVidro', 'vidroTraseiro', 'outrosDefeitos', 'orientacoes', 'orientacaoTela', 'orientacaoBateria', 'orientacaoDelivery', 'orientacaoGuia', 'orientacaoMesmoDia', 'orientacaoVidroTraseiro']) {
+    for (const id of ['home', 'conserto', 'trocaTela', 'trocaBateria', 'trocaVidro', 'vidroTraseiro', 'outrosDefeitos', 'orientacoes', 'orientacaoTela', 'orientacaoBateria', 'orientacaoDelivery', 'orientacaoGuia', 'orientacaoMesmoDia', 'orientacaoVidroTraseiro', 'orientacaoVidroTraseiroTrincado']) {
       assert.ok(entry.includes(`'${id}'`), id);
     }
     assert.ok(!/bateria-nova|por-modelo|blog/.test(entry));

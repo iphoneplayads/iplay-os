@@ -8,9 +8,8 @@ import { Breadcrumbs, SeoEyebrow, SeoH2 } from './components/SeoBlocks';
 
 /**
  * Hub de orientações — portado do iplayrio.com (2026-12-08).
- * Lista os guias publicados no .com.br. O artigo sobre vidro traseiro
- * trincado ainda não foi portado (conteúdo não verificado no .com) e
- * por isso não aparece aqui.
+ * Lista os guias publicados no .com.br, incluindo o de vidro traseiro
+ * trincado (etapa 2 do plano iPlay, 2026-12-23).
  */
 
 const ARTICLES = [
@@ -38,6 +37,11 @@ const ARTICLES = [
     href: '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
     title: 'Vale mais a pena trocar o vidro traseiro do iPhone ou a carcaça inteira?',
     text: 'Na maioria dos casos, só o vidro. Veja quando a carcaça inteira faz sentido.',
+  },
+  {
+    href: '/orientacoes/vidro-traseiro-trincado-cuidados/',
+    title: 'Vidro traseiro do iPhone trincado: o que fazer',
+    text: 'Cuidados imediatos, o que verificar antes do reparo e como pedir o orçamento.',
   },
   {
     href: '/orientacoes/assistencia-tecnica-iphone-rj-guia/',

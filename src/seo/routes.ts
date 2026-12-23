@@ -168,6 +168,15 @@ export const SEO_ROUTES = {
     robots: 'index,follow',
     ogType: 'article',
   },
+  orientacaoVidroTraseiroTrincado: {
+    id: 'orientacaoVidroTraseiroTrincado',
+    title: 'Vidro traseiro do iPhone trincado: o que fazer | iPlay',
+    description:
+      'O vidro traseiro do iPhone trincou? Veja os cuidados imediatos, o que verificar antes do reparo e como pedir o orçamento no Rio de Janeiro.',
+    canonicalPath: '/orientacoes/vidro-traseiro-trincado-cuidados/',
+    robots: 'index,follow',
+    ogType: 'article',
+  },
   quantoCusta: {
     id: 'quantoCusta',
     title: 'Quanto Custa Consertar iPhone no RJ (2026): Tabela de Tela, Bateria e Vidro | iPlay',
@@ -226,6 +235,7 @@ export const SEO_SITEMAP_PATHS: string[] = [
   '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
   '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
   '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
+  '/orientacoes/vidro-traseiro-trincado-cuidados/',
   '/quanto-custa-consertar-iphone-rj/',
   '/conserto-apple-watch/',
   '/conserto-ipad/',

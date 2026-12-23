@@ -25,6 +25,7 @@ import { OrientacaoDeliveryPage } from '@/pages/seo/OrientacaoDeliveryPage';
 import { OrientacaoGuiaPage } from '@/pages/seo/OrientacaoGuiaPage';
 import { OrientacaoMesmoDiaPage } from '@/pages/seo/OrientacaoMesmoDiaPage';
 import { OrientacaoVidroTraseiroPage } from '@/pages/seo/OrientacaoVidroTraseiroPage';
+import { OrientacaoVidroTraseiroTrincadoPage } from '@/pages/seo/OrientacaoVidroTraseiroTrincadoPage';
 import { useMemo } from 'react';
 import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
@@ -205,6 +206,17 @@ export function App() {
                 element={
                   <PublicLayout wide>
                     <OrientacaoVidroTraseiroPage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/orientacoes/vidro-traseiro-trincado-cuidados', '/orientacoes/vidro-traseiro-trincado-cuidados/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <OrientacaoVidroTraseiroTrincadoPage />
                   </PublicLayout>
                 }
               />
