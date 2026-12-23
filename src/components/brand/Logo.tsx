@@ -6,9 +6,10 @@
 export function Logo({ height = 32, className }: { height?: number; className?: string }) {
   return (
     <img
-      src={`${import.meta.env.BASE_URL}brand/logo-iplay.png`}
+      src={`${(import.meta.env.BASE_URL ?? '/')}brand/logo-iplay.png`}
       alt="iPlay — Conserto de iPhone. Onde você estiver."
-      height={height}
+      width={3600}
+      height={1064}
       style={{ height, width: 'auto' }}
       className={className}
       draggable={false}

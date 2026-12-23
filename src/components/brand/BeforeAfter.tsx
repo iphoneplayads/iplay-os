@@ -16,6 +16,8 @@ export function BeforeAfter({ beforeSrc, afterSrc }: { beforeSrc?: string; after
   const trackRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
   const ready = Boolean(beforeSrc && afterSrc);
+  const srcSet = (src?: string) =>
+    src?.endsWith('.webp') ? `${src.replace(/\.webp$/, '-640.webp')} 640w, ${src} 1024w` : undefined;
 
   const setFromClientX = useCallback((clientX: number) => {
     const el = trackRef.current;
@@ -106,12 +108,11 @@ export function BeforeAfter({ beforeSrc, afterSrc }: { beforeSrc?: string; after
           <>
             {/* base: SEM iPlay — mesmo enquadramento do overlay (object-cover +
                 mesma caixa = alinhamento garantido; sem scale/distortion) */}
-            {/* PNG intencional (SEO FASE 1): os .webp em /public/brand são bytes
-                PNG renomeados (sem economia, MIME errado) — conversão real pendente. */}
-            <img src={beforeSrc} alt="iPhone com tela quebrada" draggable={false} loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full rounded-3xl object-cover [filter:drop-shadow(0_30px_45px_rgba(0,0,0,0.55))]" style={{ objectPosition: '50% 50%' }} />
+            {/* WebP real otimizado (etapa 1, 2026-12-23); PNG original mantido em /brand. */}
+            <img src={beforeSrc} srcSet={srcSet(beforeSrc)} sizes="(max-width: 768px) 90vw, 520px" width={1024} height={1536} alt="iPhone com tela quebrada" draggable={false} loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full rounded-3xl object-cover [filter:drop-shadow(0_30px_45px_rgba(0,0,0,0.55))]" style={{ objectPosition: '50% 50%' }} />
             {/* overlay: COM iPlay (recortado pela posição do slider) */}
             <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
-              <img src={afterSrc} alt="iPhone com tela perfeita" draggable={false} loading="eager" decoding="async" className="absolute inset-0 h-full w-full rounded-3xl object-cover [filter:drop-shadow(0_30px_45px_rgba(0,0,0,0.55))]" style={{ objectPosition: '50% 50%' }} />
+              <img src={afterSrc} srcSet={srcSet(afterSrc)} sizes="(max-width: 768px) 90vw, 520px" width={1024} height={1536} alt="iPhone com tela perfeita" draggable={false} loading="eager" decoding="async" className="absolute inset-0 h-full w-full rounded-3xl object-cover [filter:drop-shadow(0_30px_45px_rgba(0,0,0,0.55))]" style={{ objectPosition: '50% 50%' }} />
             </div>
             {/* fusão das bordas com o fundo do Hero */}
             <div
