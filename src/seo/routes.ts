@@ -177,6 +177,33 @@ export const SEO_ROUTES = {
     robots: 'index,follow',
     ogType: 'article',
   },
+  longtailTelaBarra: {
+    id: 'longtailTelaBarra',
+    title: 'Troca de tela de iPhone na Barra da Tijuca com delivery | iPlay',
+    description:
+      'Tela do iPhone trincou na Barra da Tijuca? A iPlay troca no seu endereço, seg–sáb 9h–19h, a partir de R$ 297 no Pix. Veja o preço do seu modelo antes de agendar.',
+    canonicalPath: '/orientacoes/troca-tela-iphone-barra-da-tijuca/',
+    robots: 'index,follow',
+    ogType: 'article',
+  },
+  longtailBateria13: {
+    id: 'longtailBateria13',
+    title: 'Troca de bateria do iPhone 13 no Rio: preço e delivery | iPlay',
+    description:
+      'Bateria do iPhone 13 descarregando rápido? Troca com delivery no Rio a partir de R$ 387 no Pix, seg–sáb 9h–19h. Veja as opções e agende.',
+    canonicalPath: '/orientacoes/troca-bateria-iphone-13-rio/',
+    robots: 'index,follow',
+    ogType: 'article',
+  },
+  longtailVidro14ZonaSul: {
+    id: 'longtailVidro14ZonaSul',
+    title: 'Vidro traseiro do iPhone 14 trincado na Zona Sul: troca no local | iPlay',
+    description:
+      'Vidro traseiro do iPhone 14 trincou? Na Zona Sul a iPlay troca no seu endereço, a partir de R$ 260 no Pix, seg–sáb 9h–19h. Peça o orçamento.',
+    canonicalPath: '/orientacoes/vidro-traseiro-iphone-14-zona-sul/',
+    robots: 'index,follow',
+    ogType: 'article',
+  },
   quantoCusta: {
     id: 'quantoCusta',
     title: 'Quanto Custa Consertar iPhone no RJ (2026): Tabela de Tela, Bateria e Vidro | iPlay',
@@ -236,6 +263,9 @@ export const SEO_SITEMAP_PATHS: string[] = [
   '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
   '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
   '/orientacoes/vidro-traseiro-trincado-cuidados/',
+  '/orientacoes/troca-tela-iphone-barra-da-tijuca/',
+  '/orientacoes/troca-bateria-iphone-13-rio/',
+  '/orientacoes/vidro-traseiro-iphone-14-zona-sul/',
   '/quanto-custa-consertar-iphone-rj/',
   '/conserto-apple-watch/',
   '/conserto-ipad/',

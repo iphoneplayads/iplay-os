@@ -18,6 +18,7 @@ import { OrientacaoGuiaPage, FAQ as guiaFaq } from '@/pages/seo/OrientacaoGuiaPa
 import { OrientacaoMesmoDiaPage, FAQ as mesmoDiaFaq } from '@/pages/seo/OrientacaoMesmoDiaPage';
 import { OrientacaoVidroTraseiroPage, FAQ as vidroTraseiroFaq } from '@/pages/seo/OrientacaoVidroTraseiroPage';
 import { OrientacaoVidroTraseiroTrincadoPage } from '@/pages/seo/OrientacaoVidroTraseiroTrincadoPage';
+import { FAQ_BATERIA_13, FAQ_TELA_BARRA, FAQ_VIDRO14_ZONA_SUL, TrocaBateria13RioPage, TrocaTelaBarraPage, VidroTraseiro14ZonaSulPage } from '@/pages/seo/OrientacoesLongtailPages';
 import { SEO_ROUTES, type SeoRouteMeta } from '@/seo/routes';
 import { bateriaSchemas, consertoSchemas, homeSchemas, orientacaoSchemas, orientacoesHubSchemas, servicePageSchemas, trocaTelaSchemas, vidroSchemas, vidroTraseiroSchemas } from '@/seo/schemas';
 
@@ -32,7 +33,7 @@ import { bateriaSchemas, consertoSchemas, homeSchemas, orientacaoSchemas, orient
  */
 
 export interface PrerenderTarget {
-  routeId: 'home' | 'conserto' | 'trocaTela' | 'trocaBateria' | 'trocaVidro' | 'vidroTraseiro' | 'outrosDefeitos' | 'orientacoes' | 'orientacaoTela' | 'orientacaoBateria' | 'orientacaoDelivery' | 'orientacaoGuia' | 'orientacaoMesmoDia' | 'orientacaoVidroTraseiro' | 'orientacaoVidroTraseiroTrincado';
+  routeId: 'home' | 'conserto' | 'trocaTela' | 'trocaBateria' | 'trocaVidro' | 'vidroTraseiro' | 'outrosDefeitos' | 'orientacoes' | 'orientacaoTela' | 'orientacaoBateria' | 'orientacaoDelivery' | 'orientacaoGuia' | 'orientacaoMesmoDia' | 'orientacaoVidroTraseiro' | 'orientacaoVidroTraseiroTrincado' | 'longtailTelaBarra' | 'longtailBateria13' | 'longtailVidro14ZonaSul';
   meta: SeoRouteMeta;
   outFile: string;
 }
@@ -53,6 +54,9 @@ export const PRERENDER_TARGETS: PrerenderTarget[] = [
   { routeId: 'orientacaoMesmoDia', meta: SEO_ROUTES.orientacaoMesmoDia, outFile: 'orientacoes/conserto-iphone-delivery-mesmo-dia-rj/index.html' },
   { routeId: 'orientacaoVidroTraseiro', meta: SEO_ROUTES.orientacaoVidroTraseiro, outFile: 'orientacoes/vidro-traseiro-ou-carcaca-iphone/index.html' },
   { routeId: 'orientacaoVidroTraseiroTrincado', meta: SEO_ROUTES.orientacaoVidroTraseiroTrincado, outFile: 'orientacoes/vidro-traseiro-trincado-cuidados/index.html' },
+  { routeId: 'longtailTelaBarra', meta: SEO_ROUTES.longtailTelaBarra, outFile: 'orientacoes/troca-tela-iphone-barra-da-tijuca/index.html' },
+  { routeId: 'longtailBateria13', meta: SEO_ROUTES.longtailBateria13, outFile: 'orientacoes/troca-bateria-iphone-13-rio/index.html' },
+  { routeId: 'longtailVidro14ZonaSul', meta: SEO_ROUTES.longtailVidro14ZonaSul, outFile: 'orientacoes/vidro-traseiro-iphone-14-zona-sul/index.html' },
 ];
 
 const PAGE_BY_ROUTE = {
@@ -71,6 +75,9 @@ const PAGE_BY_ROUTE = {
   orientacaoMesmoDia: OrientacaoMesmoDiaPage,
   orientacaoVidroTraseiro: OrientacaoVidroTraseiroPage,
   orientacaoVidroTraseiroTrincado: OrientacaoVidroTraseiroTrincadoPage,
+  longtailTelaBarra: TrocaTelaBarraPage,
+  longtailBateria13: TrocaBateria13RioPage,
+  longtailVidro14ZonaSul: VidroTraseiro14ZonaSulPage,
 } as const;
 
 /** Meta do /agendar para o shell estático gerado no prerender (noindex). */
@@ -119,5 +126,11 @@ export function targetSchemas(routeId: PrerenderTarget['routeId'], siteUrl?: str
     return orientacaoSchemas('Troca de vidro traseiro de iPhone no RJ', '/orientacoes/vidro-traseiro-ou-carcaca-iphone/', 'Vidro traseiro ou carcaça', meta, siteUrl, vidroTraseiroFaq);
   if (routeId === 'orientacaoVidroTraseiroTrincado')
     return orientacaoSchemas('Vidro traseiro do iPhone trincado', '/orientacoes/vidro-traseiro-trincado-cuidados/', 'Vidro traseiro trincado', meta, siteUrl);
+  if (routeId === 'longtailTelaBarra')
+    return orientacaoSchemas('Troca de tela de iPhone na Barra da Tijuca', '/orientacoes/troca-tela-iphone-barra-da-tijuca/', 'Troca de tela na Barra da Tijuca', meta, siteUrl, FAQ_TELA_BARRA);
+  if (routeId === 'longtailBateria13')
+    return orientacaoSchemas('Troca de bateria do iPhone 13 no Rio de Janeiro', '/orientacoes/troca-bateria-iphone-13-rio/', 'Bateria do iPhone 13 no Rio', meta, siteUrl, FAQ_BATERIA_13);
+  if (routeId === 'longtailVidro14ZonaSul')
+    return orientacaoSchemas('Troca do vidro traseiro do iPhone 14 na Zona Sul', '/orientacoes/vidro-traseiro-iphone-14-zona-sul/', 'Vidro traseiro iPhone 14 na Zona Sul', meta, siteUrl, FAQ_VIDRO14_ZONA_SUL);
   return vidroTraseiroSchemas(meta, siteUrl, vidroTraseiroPageFaq);
 }

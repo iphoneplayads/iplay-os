@@ -61,6 +61,9 @@ describe('SEO fundação', () => {
       '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
       '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
       '/orientacoes/vidro-traseiro-trincado-cuidados/',
+      '/orientacoes/troca-tela-iphone-barra-da-tijuca/',
+      '/orientacoes/troca-bateria-iphone-13-rio/',
+      '/orientacoes/vidro-traseiro-iphone-14-zona-sul/',
       '/quanto-custa-consertar-iphone-rj/',
       '/conserto-apple-watch/',
       '/conserto-ipad/',
@@ -115,7 +118,7 @@ describe('SEO landings 2A/2B', () => {
     assert.equal(SEO_ROUTES.orientacaoVidroTraseiroTrincado.ogType, 'article');
   });
 
-  it('sitemap contém as 18 URLs e nada futuro', () => {
+  it('sitemap contém as 21 URLs e nada futuro', () => {
     assert.deepEqual(SEO_SITEMAP_PATHS, [
       '/',
       '/conserto-iphone/',
@@ -132,17 +135,20 @@ describe('SEO landings 2A/2B', () => {
       '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
       '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
       '/orientacoes/vidro-traseiro-trincado-cuidados/',
+      '/orientacoes/troca-tela-iphone-barra-da-tijuca/',
+      '/orientacoes/troca-bateria-iphone-13-rio/',
+      '/orientacoes/vidro-traseiro-iphone-14-zona-sul/',
       '/quanto-custa-consertar-iphone-rj/',
       '/conserto-apple-watch/',
       '/conserto-ipad/',
     ]);
     const xml = buildSitemapXml('https://www.iplay.example') ?? '';
     assert.ok(!xml.includes('/admin') && !xml.includes('/agendar') && !xml.includes('blog'));
-    assert.ok(!/por-modelo|copacabana|ipanema|barra/.test(xml));
+    assert.ok(!/por-modelo|copacabana|ipanema/.test(xml));
   });
 
   it('sem páginas futuras, sem bairro, sem blog nas rotas', () => {
-    for (const bad of ['/blog', 'copacabana', 'ipanema', 'barra-da-tijuca', 'por-modelo']) {
+    for (const bad of ['/blog', 'copacabana', 'ipanema', 'por-modelo']) {
       assert.ok(!app.includes(bad), bad);
       assert.ok(!SEO_SITEMAP_PATHS.some((p) => p.includes(bad)), bad);
     }
@@ -224,7 +230,7 @@ describe('SEO hidratação 2C', () => {
   });
 
   it('rotas prerenderizadas incluem as doze (sem modelo/bairro/blog)', () => {
-    for (const id of ['home', 'conserto', 'trocaTela', 'trocaBateria', 'trocaVidro', 'vidroTraseiro', 'outrosDefeitos', 'orientacoes', 'orientacaoTela', 'orientacaoBateria', 'orientacaoDelivery', 'orientacaoGuia', 'orientacaoMesmoDia', 'orientacaoVidroTraseiro', 'orientacaoVidroTraseiroTrincado']) {
+    for (const id of ['home', 'conserto', 'trocaTela', 'trocaBateria', 'trocaVidro', 'vidroTraseiro', 'outrosDefeitos', 'orientacoes', 'orientacaoTela', 'orientacaoBateria', 'orientacaoDelivery', 'orientacaoGuia', 'orientacaoMesmoDia', 'orientacaoVidroTraseiro', 'orientacaoVidroTraseiroTrincado', 'longtailTelaBarra', 'longtailBateria13', 'longtailVidro14ZonaSul']) {
       assert.ok(entry.includes(`'${id}'`), id);
     }
     assert.ok(!/bateria-nova|por-modelo|blog/.test(entry));
