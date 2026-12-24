@@ -44,6 +44,21 @@ const ARTICLES = [
     text: 'Cuidados imediatos, o que verificar antes do reparo e como pedir o orçamento.',
   },
   {
+    href: '/orientacoes/troca-tela-iphone-barra-da-tijuca/',
+    title: 'Troca de tela de iPhone na Barra da Tijuca',
+    text: 'Troca no seu endereço, a partir de R$ 297 no Pix, seg–sáb 9h–19h.',
+  },
+  {
+    href: '/orientacoes/troca-bateria-iphone-13-rio/',
+    title: 'Troca de bateria do iPhone 13 no Rio',
+    text: 'Primeira linha R$ 387 ou Premium homologada R$ 397 no Pix, com delivery.',
+  },
+  {
+    href: '/orientacoes/vidro-traseiro-iphone-14-zona-sul/',
+    title: 'Vidro traseiro do iPhone 14 na Zona Sul: troca no local',
+    text: 'Do iPhone 14 em diante, troca no seu endereço, a partir de R$ 260 no Pix.',
+  },
+  {
     href: '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
     title: 'Assistência Técnica de iPhone no RJ: Como Escolher com Segurança',
     text: 'Checklist de 6 critérios verificáveis e perguntas frequentes.',

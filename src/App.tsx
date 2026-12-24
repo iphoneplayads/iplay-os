@@ -26,6 +26,7 @@ import { OrientacaoGuiaPage } from '@/pages/seo/OrientacaoGuiaPage';
 import { OrientacaoMesmoDiaPage } from '@/pages/seo/OrientacaoMesmoDiaPage';
 import { OrientacaoVidroTraseiroPage } from '@/pages/seo/OrientacaoVidroTraseiroPage';
 import { OrientacaoVidroTraseiroTrincadoPage } from '@/pages/seo/OrientacaoVidroTraseiroTrincadoPage';
+import { TrocaBateria13RioPage, TrocaTelaBarraPage, VidroTraseiro14ZonaSulPage } from '@/pages/seo/OrientacoesLongtailPages';
 import { useMemo } from 'react';
 import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
@@ -217,6 +218,39 @@ export function App() {
                 element={
                   <PublicLayout wide>
                     <OrientacaoVidroTraseiroTrincadoPage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/orientacoes/troca-tela-iphone-barra-da-tijuca', '/orientacoes/troca-tela-iphone-barra-da-tijuca/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <TrocaTelaBarraPage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/orientacoes/troca-bateria-iphone-13-rio', '/orientacoes/troca-bateria-iphone-13-rio/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <TrocaBateria13RioPage />
+                  </PublicLayout>
+                }
+              />
+            ))}
+            {['/orientacoes/vidro-traseiro-iphone-14-zona-sul', '/orientacoes/vidro-traseiro-iphone-14-zona-sul/'].map((path) => (
+              <Route
+                key={path}
+                path={path}
+                element={
+                  <PublicLayout wide>
+                    <VidroTraseiro14ZonaSulPage />
                   </PublicLayout>
                 }
               />
