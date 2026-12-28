@@ -156,6 +156,12 @@ export function BookingPage() {
     if (preselectDone.current || flowLoading || flowError) return;
     const slug = searchParams.get('servico');
     if (!slug) return;
+    // Vidro frontal (etapa 4.5): sem preço publicado — nunca pré-seleciona
+    // para o fluxo de preço/agendamento; o orçamento é pelo WhatsApp.
+    if (slug === SERVICE_SLUGS.frontGlass) {
+      preselectDone.current = true;
+      return;
+    }
     const svc = services.find((s) => s.slug === slug);
     if (!svc) return;
     preselectDone.current = true;
@@ -301,6 +307,18 @@ export function BookingPage() {
             services={flow.services}
             selectedId={flow.serviceId}
             onSelect={async (id) => {
+              const chosen = flow.services.find((service) => service.id === id);
+              if (chosen?.slug === SERVICE_SLUGS.frontGlass) {
+                // Vidro frontal: valor "Sob orçamento" — leva ao WhatsApp,
+                // sem entrar no fluxo de preço/agendamento.
+                trackEvent('service_selected', { serviceId: id, via: 'whatsapp_orcamento' });
+                window.open(
+                  `https://wa.me/${APP_CONFIG.company.whatsapp}?text=${encodeURIComponent(`Olá! Quebrou o vidro do meu ${flow.selectedModel?.name ?? 'iPhone'}, mas imagem e touch continuam funcionando. Pode me passar o orçamento da troca somente do vidro?`)}`,
+                  '_blank',
+                  'noopener,noreferrer',
+                );
+                return;
+              }
               if (flow.serviceId && flow.serviceId !== id) flow.clearOptionSelection();
               flow.setServiceId(id);
               trackEvent('service_selected', { serviceId: id });

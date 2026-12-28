@@ -59,6 +59,24 @@ const ARTICLES = [
     text: 'Do iPhone 14 em diante, troca no seu endereço, a partir de R$ 260 no Pix.',
   },
   {
+    href: '/orientacoes/bateria-iphone-inchada-o-que-fazer/',
+    title: 'Bateria do iPhone inchada: o que fazer agora',
+    text: 'A bateria inchou e levantou a tela? Veja o que fazer agora e o que evitar.',
+    staticPage: true,
+  },
+  {
+    href: '/orientacoes/iphone-nao-carrega-o-que-fazer/',
+    title: 'iPhone não carrega: o que verificar e quando consertar',
+    text: 'Verificações simples, causas mais comuns e quando pedir o conserto.',
+    staticPage: true,
+  },
+  {
+    href: '/orientacoes/tela-iphone-com-listras-ou-mancha/',
+    title: 'Tela do iPhone com listras ou mancha: tem conserto?',
+    text: 'Listras, mancha preta ou metade da tela apagada: causas e solução.',
+    staticPage: true,
+  },
+  {
     href: '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
     title: 'Assistência Técnica de iPhone no RJ: Como Escolher com Segurança',
     text: 'Checklist de 6 critérios verificáveis e perguntas frequentes.',
@@ -88,17 +106,28 @@ export function OrientacoesHubPage() {
           <SeoEyebrow>Guias</SeoEyebrow>
           <SeoH2>Orientações para cuidar do seu iPhone</SeoH2>
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {ARTICLES.map((article) => (
-              <Link
-                key={article.href}
-                to={article.href}
-                className="group rounded-3xl border border-linha bg-musgo p-6 transition hover:border-lima active:scale-[0.99]"
-              >
-                <p className="font-display text-lg font-extrabold leading-snug text-gelo">{article.title}</p>
-                <p className="mt-2 text-sm text-cinza">{article.text}</p>
-                <span className="mt-3 block text-sm font-bold text-lima">Ler orientação →</span>
-              </Link>
-            ))}
+            {ARTICLES.map((article) => {
+              const cardClass =
+                'group rounded-3xl border border-linha bg-musgo p-6 transition hover:border-lima active:scale-[0.99]';
+              const cardBody = (
+                <>
+                  <p className="font-display text-lg font-extrabold leading-snug text-gelo">{article.title}</p>
+                  <p className="mt-2 text-sm text-cinza">{article.text}</p>
+                  <span className="mt-3 block text-sm font-bold text-lima">Ler orientação →</span>
+                </>
+              );
+              // Guias estáticos (public/orientacoes/<slug>/): link normal,
+              // fora do router, para o servidor entregar o HTML do guia.
+              return 'staticPage' in article && article.staticPage ? (
+                <a key={article.href} href={article.href} className={cardClass}>
+                  {cardBody}
+                </a>
+              ) : (
+                <Link key={article.href} to={article.href} className={cardClass}>
+                  {cardBody}
+                </Link>
+              );
+            })}
           </div>
         </section>
       </div>
