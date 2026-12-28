@@ -199,7 +199,7 @@ export const SEO_ROUTES = {
     id: 'longtailVidro14ZonaSul',
     title: 'Vidro traseiro do iPhone 14 trincado na Zona Sul: troca no local | iPlay',
     description:
-      'Vidro traseiro do iPhone 14 trincou? Na Zona Sul a iPlay troca no seu endereço, a partir de R$ 260 no Pix, seg–sáb 9h–19h. Peça o orçamento.',
+      'Vidro traseiro do iPhone 14 trincou? Na Zona Sul a iPlay troca no seu endereço, a partir de R$ 440 no Pix, seg–sáb 9h–19h. Peça o orçamento.',
     canonicalPath: '/orientacoes/vidro-traseiro-iphone-14-zona-sul/',
     robots: 'index,follow',
     ogType: 'article',
