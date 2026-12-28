@@ -71,3 +71,12 @@ export const BAIRROS = {
   "estacio": { nome: "Estácio", prep: "no" },
 };
 export const REESCRITOS = ["copacabana", "ipanema", "leblon", "barra-da-tijuca", "recreio-dos-bandeirantes", "jacarepagua", "botafogo", "flamengo", "laranjeiras", "lagoa", "freguesia-jacarepagua", "taquara", "gardenia-azul", "praca-seca", "vila-valqueire", "meier", "rio-comprido", "sao-cristovao", "leme", "jardim-botanico", "gavea", "sao-conrado", "vidigal", "rocinha", "humaita", "urca", "catete", "gloria", "cosme-velho"];
+
+// Páginas de região (item 6.2): visita obrigatória própria, mesma trava.
+export const REGIOES = {
+  "zona-sul": { nome: "Zona Sul", visita: "Atendemos os 18 bairros da Zona Sul, do Leme a São Conrado e da Glória à Gávea. O técnico vai à sua casa ou ao seu trabalho, na janela que você escolher." },
+  "barra-e-jacarepagua": { nome: "Barra, Recreio e Jacarepaguá", visita: "A região é grande, por isso o atendimento é feito com janela marcada. Informe o bairro e o endereço no agendamento. Em condomínio, você autoriza a entrada na portaria e escolhe se o reparo será na unidade ou em área comum." },
+  "grande-meier": { nome: "Grande Méier", visita: "Atendemos o Méier e os bairros vizinhos em casa ou no trabalho, com horário agendado. A iPlay não tem loja na região: o técnico vai até você." },
+  "grande-tijuca": { nome: "Grande Tijuca", visita: "Atendemos a Tijuca e os bairros vizinhos, do Maracanã ao Grajaú. Em prédio, o reparo é feito no apartamento ou combinado na portaria; em escritório, no horário de trabalho." },
+  "centro": { nome: "Centro", visita: "Atendemos o entorno das avenidas Rio Branco e Presidente Vargas, da Cinelândia, do Castelo e da Praça Mauá. O reparo pode ser feito no seu escritório, no horário de trabalho, sem você precisar sair para procurar uma loja." },
+};
