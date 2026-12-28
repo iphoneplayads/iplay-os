@@ -111,3 +111,9 @@ a:focus-visible { outline: 3px solid #b4f000; outline-offset: 3px; }
   background: #b4f000; color: #0a0f0d; font-weight: 800; text-decoration: none;
   padding: 14px 22px; border-radius: 999px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
+
+.price-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 15px; }
+.price-table caption { text-align: left; color: #9aa39e; font-size: 14px; padding-bottom: 10px; }
+.price-table th, .price-table td { border-top: 1px solid #26322b; padding: 12px 10px; text-align: left; }
+.price-table thead th { border-top: 0; color: #b4f000; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+.price-table td:last-child, .price-table th:last-child { text-align: right; white-space: nowrap; font-weight: 700; }

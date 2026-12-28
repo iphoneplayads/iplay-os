@@ -27,3 +27,13 @@ Procedimento mínimo:
    removido. Nunca deixar o deploy apagar página manual em silêncio.
 4. Só então publicar e, depois, verificar ao vivo (HTTP 200) as páginas que
    estavam só no servidor e as páginas alteradas no deploy.
+
+## Script de contagem: versionar a URL a cada nova versão
+
+O script `/iplay-contagem.js` é carregado em **todas** as páginas (template
+React `index.html`, páginas estáticas de `public/`, bairros, guias e dados)
+sempre com a versão na URL: `<script src="/iplay-contagem.js?v=N" defer></script>`
+(v2 desde 28/12/2026). **A cada nova versão do script, incrementar o `?v=N`
+em todas as páginas** — sem isso o navegador/CDN pode servir a versão antiga
+em cache e a contagem nova nunca entra. Vale também para o exemplo de
+instalação no cabeçalho do próprio `public/iplay-contagem.js`.
