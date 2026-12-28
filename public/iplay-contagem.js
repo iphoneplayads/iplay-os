@@ -13,7 +13,7 @@
    footer que persistem entre rotas ganham o rótulo da página atual —
    o [site: ...] antigo é substituído, não duplicado.
    Sem cookie, sem IP, sem user-agent, sem nome/telefone.
-   Instalação: <script src="/iplay-contagem.js" defer></script> antes de </body> */
+   Instalação: <script src="/iplay-contagem.js?v=2" defer></script> antes de </body> */
 (function () {
   'use strict';
   if (window.__iplayContagem) return; // nunca instala 2x
