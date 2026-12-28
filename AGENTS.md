@@ -37,3 +37,11 @@ sempre com a versão na URL: `<script src="/iplay-contagem.js?v=N" defer></scrip
 em todas as páginas** — sem isso o navegador/CDN pode servir a versão antiga
 em cache e a contagem nova nunca entra. Vale também para o exemplo de
 instalação no cabeçalho do próprio `public/iplay-contagem.js`.
+
+## Banco de dados: cópia e conferência de linhas antes de escrever
+
+**Antes de qualquer escrita no banco, fazer uma cópia (backup) e conferir o
+total de linhas** das tabelas afetadas (antes e depois da escrita). **Se o
+total de linhas mudar sem explicação, parar e avisar na hora** — não
+continuar a operação nem tentar corrigir por conta própria até o dono
+confirmar o que aconteceu.
