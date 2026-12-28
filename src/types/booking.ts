@@ -51,6 +51,10 @@ export interface SchedulingInput {
 }
 
 export interface AttributionInput {
+  /** Página interna de onde veio o clique p/ /agendar (origem=<página>,
+   *  carimbado pelo iplay-contagem.js). Separado dos utm_*: anúncio e
+   *  página interna coexistem, nenhum apaga o outro. */
+  origem: string | null;
   utm_source: string | null;
   utm_medium: string | null;
   utm_campaign: string | null;

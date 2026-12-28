@@ -1,41 +1,54 @@
 import { SEO_CONFIG } from './config';
-import { SOCIAL_PROOF } from '@/config/app';
 import { SCREEN_CAMPAIGN_PRICES, SCREEN_PIX_MAX, SCREEN_PIX_MIN } from '@/data/prices/screen-campaign';
 
 /**
- * Dados estruturados — P0 SEO/GEO (2026-12-06).
+ * Dados estruturados — P0 SEO/GEO (2026-12-06) + Etapa 5 (2026-12-28).
  *
- * Entidade local: LocalBusiness, SEM endereço público (decisão do dono,
- * 2026-12-05 — delivery, sem loja física; só areaServed Rio de Janeiro).
- * Horário oficial único: segunda a sábado, janelas das 09:00 às 19:00.
- * aggregateRating: 4,8/126 — contagem de 04/12/2026 (screenshot do dono),
- * PROVISÓRIA até a automação via Google Places/Business Profile API.
- * Preços de tela no AggregateOffer: faixa Pix da campanha (fonte única
- * em src/data/prices/screen-campaign.ts). JSON-LD reflete conteúdo visível
- * na página (nome, telefone, CNPJ, horário, nota e preços).
+ * Cadastro ÚNICO da empresa (anexo etapa5-dados-da-empresa.json do plano),
+ * incluído em todas as páginas e referenciado pelo @id
+ * (provider/publisher/author = { "@id": LOCAL_BUSINESS_ID }).
+ * Sem aggregateRating no schema: a nota 4,8 continua visível na página,
+ * com link para o Google. Sem endereço público (decisão do dono,
+ * 2026-12-05 — delivery, sem loja física; só areaServed).
+ * BreadcrumbList: item com URL completa em todas as posições, MENOS na
+ * última (página atual), conforme a recomendação do Google.
+ * Guias em /orientacoes/ são Article (não Service), autor = a própria
+ * iPlay pelo @id (nenhum autor pessoa inventado) e datas reais do
+ * histórico do repositório (ARTICLE_DATES).
  */
 
 export const LOCAL_BUSINESS_ID = 'https://iplayrio.com.br/#localbusiness';
+export const SITE_URL = 'https://iplayrio.com.br';
+
+/** Base para URLs absolutas do schema (domínio canônico oficial). */
+function baseUrl(siteUrl?: string): string {
+  return (siteUrl ?? SEO_CONFIG.siteUrl ?? SITE_URL).replace(/\/+$/, '');
+}
 
 export function localBusinessSchema(): Record<string, unknown> {
-  const sameAs = [SEO_CONFIG.instagram, SEO_CONFIG.tiktok, SEO_CONFIG.facebook, SEO_CONFIG.googleMaps].filter(
-    (u: string) => u !== '',
-  );
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': LOCAL_BUSINESS_ID,
     name: 'iPlay - Conserto de iPhone RJ',
-    slogan: SEO_CONFIG.slogan,
-    url: SEO_CONFIG.siteUrl ?? 'https://iplayrio.com.br',
+    alternateName: 'iPlay',
+    url: 'https://iplayrio.com.br/',
+    logo: 'https://iplayrio.com.br/brand/logo-iplay.png',
+    image: 'https://iplayrio.com.br/brand/og-iplay.png',
     telephone: '+55-21-98004-7779',
     taxID: '23.683.100/0001-65',
     foundingDate: '2016',
-    priceRange: `R$ ${SCREEN_PIX_MIN} - R$ ${SCREEN_PIX_MAX.toLocaleString('pt-BR')}`,
-    areaServed: {
-      '@type': 'City',
-      name: 'Rio de Janeiro',
-    },
+    priceRange: 'R$ 247 - R$ 2.560',
+    areaServed: [
+      { '@type': 'City', name: 'Rio de Janeiro' },
+      { '@type': 'Place', name: 'Zona Sul, Rio de Janeiro' },
+      { '@type': 'Place', name: 'Barra da Tijuca, Rio de Janeiro' },
+      { '@type': 'Place', name: 'Recreio dos Bandeirantes, Rio de Janeiro' },
+      { '@type': 'Place', name: 'Jacarepaguá, Rio de Janeiro' },
+      { '@type': 'Place', name: 'Centro, Rio de Janeiro' },
+      { '@type': 'Place', name: 'Grande Tijuca, Rio de Janeiro' },
+      { '@type': 'Place', name: 'Grande Méier, Rio de Janeiro' },
+    ],
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -44,61 +57,18 @@ export function localBusinessSchema(): Record<string, unknown> {
         closes: '19:00',
       },
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: SOCIAL_PROOF.googleRating,
-      reviewCount: SOCIAL_PROOF.googleReviewCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+55-21-98004-7779',
-      contactType: 'customer service',
-      areaServed: 'Rio de Janeiro',
-      availableLanguage: ['Portuguese'],
-    },
-    sameAs,
-  };
-}
-
-export const ORGANIZATION_ID = 'https://iplayrio.com.br/#organization';
-
-/**
- * Organization — a marca, sem geo ou avaliação (a nota fica no
- * LocalBusiness). Emitida na home junto de LocalBusiness/WebPage/
- * FAQPage/WebSite para o Google e as IAs entenderem quem é a marca.
- */
-export function organizationSchema(): Record<string, unknown> {
-  const sameAs = [SEO_CONFIG.instagram, SEO_CONFIG.tiktok, SEO_CONFIG.facebook, SEO_CONFIG.googleMaps].filter(
-    (u: string) => u !== '',
-  );
-  const base = SEO_CONFIG.siteUrl ?? 'https://iplayrio.com.br';
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': ORGANIZATION_ID,
-    name: 'iPlay - Conserto de iPhone RJ',
-    url: base,
-    logo: `${base}/brand/logo-iplay.png`,
-    taxID: '23.683.100/0001-65',
-    telephone: '+55-21-98004-7779',
-    foundingDate: '2016',
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+55-21-98004-7779',
-      contactType: 'customer service',
-      areaServed: 'Rio de Janeiro',
-      availableLanguage: ['Portuguese'],
-    },
-    sameAs,
+    sameAs: [
+      'https://www.instagram.com/iplay.rio/',
+      'https://www.tiktok.com/@iphoneplayrj',
+      'https://www.facebook.com/iphoneplayrj',
+      'https://www.google.com/maps/search/?api=1&query=iPlay+-+Conserto+de+IPhone+RJ&query_place_id=ChIJhY-AeE59mQARitw09z5yJ1Y',
+    ],
   };
 }
 
 /**
- * WebSite — o site como entidade, publicado pela Organization.
- * Sem SearchAction: não existe busca interna no site, então não
- * inventamos uma.
+ * WebSite — o site como entidade, publicado pelo cadastro único
+ * da empresa (@id). Sem SearchAction: não existe busca interna.
  */
 export function webSiteSchema(): Record<string, unknown> {
   return {
@@ -106,13 +76,9 @@ export function webSiteSchema(): Record<string, unknown> {
     '@type': 'WebSite',
     '@id': 'https://iplayrio.com.br/#website',
     name: 'iPlay',
-    url: SEO_CONFIG.siteUrl ?? 'https://iplayrio.com.br',
+    url: 'https://iplayrio.com.br/',
     inLanguage: 'pt-BR',
-    publisher: {
-      '@type': 'Organization',
-      '@id': ORGANIZATION_ID,
-      name: 'iPlay - Conserto de iPhone RJ',
-    },
+    publisher: { '@id': LOCAL_BUSINESS_ID },
   };
 }
 
@@ -130,8 +96,9 @@ export function webPageSchema(input: { name: string; url?: string; description: 
 }
 
 /**
- * Service: descreve o serviço oferecido. O provider referencia o
- * LocalBusiness pelo @id (a entidade completa vai no mesmo documento).
+ * Service: descreve o serviço oferecido. O provider é só a referência
+ * ao cadastro único da empresa pelo @id (a entidade completa vai no
+ * mesmo documento).
  */
 export function serviceSchema(input: {
   name: string;
@@ -143,11 +110,7 @@ export function serviceSchema(input: {
     '@type': 'Service',
     name: input.name,
     description: input.description,
-    provider: {
-      '@type': 'LocalBusiness',
-      '@id': LOCAL_BUSINESS_ID,
-      name: 'iPlay - Conserto de iPhone RJ',
-    },
+    provider: { '@id': LOCAL_BUSINESS_ID },
     areaServed: { '@type': 'City', name: `${SEO_CONFIG.city}/${SEO_CONFIG.region}` },
   };
   if (input.url) schema.url = input.url;
@@ -184,7 +147,11 @@ export function screenAggregateOfferSchema(url?: string): Record<string, unknown
   return schema;
 }
 
-/** BreadcrumbList espelhando EXATAMENTE a hierarquia visível da página. */
+/**
+ * BreadcrumbList espelhando EXATAMENTE a hierarquia visível da página.
+ * item (URL completa) em todas as posições menos na última — a página
+ * atual entra só com name/position.
+ */
 export function breadcrumbSchema(items: Array<{ name: string; url?: string }>): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -195,10 +162,61 @@ export function breadcrumbSchema(items: Array<{ name: string; url?: string }>): 
         position: i + 1,
         name: item.name,
       };
-      if (item.url) entry.item = item.url;
+      if (item.url && i < items.length - 1) entry.item = item.url;
       return entry;
     }),
   };
+}
+
+/**
+ * Datas reais dos guias (Etapa 5): publicação = primeiro commit da
+ * página neste repositório (port .com → .com.br em 2026-12-08, etapa 2
+ * em 2026-12-23, longtail em 2026-12-24); modificação = último commit
+ * de conteúdo antes da etapa 5. Nada inventado, nada "atualizado hoje"
+ * só por mudança de schema/rodapé.
+ */
+export const ARTICLE_DATES: Record<string, { published: string; modified: string }> = {
+  '/orientacoes/tela-premium-pro-remanufaturada/': { published: '2026-12-08', modified: '2026-12-08' },
+  '/orientacoes/bateria-descarregando-rapido/': { published: '2026-12-08', modified: '2026-12-08' },
+  '/orientacoes/assistencia-delivery-rj/': { published: '2026-12-08', modified: '2026-12-08' },
+  '/orientacoes/assistencia-tecnica-iphone-rj-guia/': { published: '2026-12-08', modified: '2026-12-28' },
+  '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/': { published: '2026-12-08', modified: '2026-12-08' },
+  '/orientacoes/vidro-traseiro-ou-carcaca-iphone/': { published: '2026-12-08', modified: '2026-12-28' },
+  '/orientacoes/vidro-traseiro-trincado-cuidados/': { published: '2026-12-23', modified: '2026-12-23' },
+  '/orientacoes/troca-tela-iphone-barra-da-tijuca/': { published: '2026-12-24', modified: '2026-12-28' },
+  '/orientacoes/troca-bateria-iphone-13-rio/': { published: '2026-12-24', modified: '2026-12-28' },
+  '/orientacoes/vidro-traseiro-iphone-14-zona-sul/': { published: '2026-12-24', modified: '2026-12-28' },
+};
+
+/**
+ * Article dos guias em /orientacoes/. Autor e publisher são a iPlay
+ * pelo @id — nenhum técnico/autor pessoa inventado (o plano previa
+ * "[PREENCHER: técnico responsável]"; até o dono indicar um nome real,
+ * a autoria fica com a empresa).
+ */
+export function articleSchema(input: {
+  headline: string;
+  url: string;
+  description: string;
+  path: string;
+}): Record<string, unknown> {
+  const dates = ARTICLE_DATES[input.path];
+  const schema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: input.headline,
+    description: input.description,
+    mainEntityOfPage: input.url,
+    inLanguage: 'pt-BR',
+    image: 'https://iplayrio.com.br/brand/og-iplay.png',
+    author: { '@id': LOCAL_BUSINESS_ID },
+    publisher: { '@id': LOCAL_BUSINESS_ID },
+  };
+  if (dates) {
+    schema.datePublished = dates.published;
+    schema.dateModified = dates.modified;
+  }
+  return schema;
 }
 
 export interface PageMetaInput {
@@ -224,11 +242,10 @@ export function homeSchemas(
   siteUrl?: string,
   faq?: FaqInput[],
 ): Array<Record<string, unknown>> {
-  const url = siteUrl ? `${siteUrl}/` : undefined;
+  const url = `${baseUrl(siteUrl)}/`;
   return withFaq(
     [
       localBusinessSchema(),
-      organizationSchema(),
       webSiteSchema(),
       webPageSchema({ name: meta.title, url, description: meta.description }),
     ],
@@ -241,15 +258,15 @@ export function consertoSchemas(
   siteUrl?: string,
   faq?: FaqInput[],
 ): Array<Record<string, unknown>> {
-  const url = siteUrl ? `${siteUrl}/conserto-iphone/` : undefined;
-  const home = siteUrl ? `${siteUrl}/` : undefined;
+  const base = baseUrl(siteUrl);
+  const url = `${base}/conserto-iphone/`;
   return withFaq(
     [
       localBusinessSchema(),
       webPageSchema({ name: meta.title, url, description: meta.description }),
       serviceSchema({ name: 'Conserto de iPhone', url, description: meta.description }),
       breadcrumbSchema([
-        { name: 'Início', url: home },
+        { name: 'Início', url: `${base}/` },
         { name: 'Conserto de iPhone', url },
       ]),
     ],
@@ -262,9 +279,8 @@ export function trocaTelaSchemas(
   siteUrl?: string,
   faq?: FaqInput[],
 ): Array<Record<string, unknown>> {
-  const url = siteUrl ? `${siteUrl}/troca-tela-iphone/` : undefined;
-  const home = siteUrl ? `${siteUrl}/` : undefined;
-  const hub = siteUrl ? `${siteUrl}/conserto-iphone/` : undefined;
+  const base = baseUrl(siteUrl);
+  const url = `${base}/troca-tela-iphone/`;
   return withFaq(
     [
       localBusinessSchema(),
@@ -272,8 +288,8 @@ export function trocaTelaSchemas(
       serviceSchema({ name: 'Troca de tela de iPhone', url, description: meta.description }),
       screenAggregateOfferSchema(url),
       breadcrumbSchema([
-        { name: 'Início', url: home },
-        { name: 'Conserto de iPhone', url: hub },
+        { name: 'Início', url: `${base}/` },
+        { name: 'Conserto de iPhone', url: `${base}/conserto-iphone/` },
         { name: 'Troca de tela', url },
       ]),
     ],
@@ -289,17 +305,16 @@ export function servicePageSchemas(
   siteUrl?: string,
   faq?: FaqInput[],
 ): Array<Record<string, unknown>> {
-  const url = siteUrl ? `${siteUrl}${path}` : undefined;
-  const home = siteUrl ? `${siteUrl}/` : undefined;
-  const hub = siteUrl ? `${siteUrl}/conserto-iphone/` : undefined;
+  const base = baseUrl(siteUrl);
+  const url = `${base}${path}`;
   return withFaq(
     [
       localBusinessSchema(),
       webPageSchema({ name: meta.title, url, description: meta.description }),
       serviceSchema({ name: serviceName, url, description: meta.description }),
       breadcrumbSchema([
-        { name: 'Início', url: home },
-        { name: 'Conserto de iPhone', url: hub },
+        { name: 'Início', url: `${base}/` },
+        { name: 'Conserto de iPhone', url: `${base}/conserto-iphone/` },
         { name: crumb, url },
       ]),
     ],
@@ -339,28 +354,31 @@ export function vidroTraseiroSchemas(
 }
 
 /**
- * Páginas informativas (orientações e guias) — mesma composição das
- * páginas de serviço, com o hub "Orientações" no breadcrumb.
+ * Guias em /orientacoes/ — Article (Etapa 5.4) + cadastro único da
+ * empresa + breadcrumb com hub "Orientações".
  */
 export function orientacaoSchemas(
-  serviceName: string,
   path: string,
   crumb: string,
   meta: PageMetaInput,
   siteUrl?: string,
   faq?: FaqInput[],
 ): Array<Record<string, unknown>> {
-  const url = siteUrl ? `${siteUrl}${path}` : undefined;
-  const home = siteUrl ? `${siteUrl}/` : undefined;
-  const hub = siteUrl ? `${siteUrl}/orientacoes/` : undefined;
+  const base = baseUrl(siteUrl);
+  const url = `${base}${path}`;
   return withFaq(
     [
       localBusinessSchema(),
       webPageSchema({ name: meta.title, url, description: meta.description }),
-      serviceSchema({ name: serviceName, url, description: meta.description }),
+      articleSchema({
+        headline: meta.title.replace(/\s*\|\s*iPlay$/, ''),
+        url,
+        description: meta.description,
+        path,
+      }),
       breadcrumbSchema([
-        { name: 'Início', url: home },
-        { name: 'Orientações', url: hub },
+        { name: 'Início', url: `${base}/` },
+        { name: 'Orientações', url: `${base}/orientacoes/` },
         { name: crumb, url },
       ]),
     ],
@@ -373,14 +391,14 @@ export function orientacoesHubSchemas(
   meta: PageMetaInput,
   siteUrl?: string,
 ): Array<Record<string, unknown>> {
-  const url = siteUrl ? `${siteUrl}/orientacoes/` : undefined;
-  const home = siteUrl ? `${siteUrl}/` : undefined;
+  const base = baseUrl(siteUrl);
+  const url = `${base}/orientacoes/`;
   return [
     localBusinessSchema(),
     webPageSchema({ name: meta.title, url, description: meta.description }),
     serviceSchema({ name: 'Orientações sobre reparos de iPhone', url, description: meta.description }),
     breadcrumbSchema([
-      { name: 'Início', url: home },
+      { name: 'Início', url: `${base}/` },
       { name: 'Orientações', url },
     ]),
   ];

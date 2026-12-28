@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { servicePageSchemas } from '@/seo/schemas';
-import { Breadcrumbs, SeoCta, SeoEyebrow, SeoH2 } from './components/SeoBlocks';
+import { Breadcrumbs, SeoCta, SeoEyebrow, SeoH2, ServiceRelatedLinks } from './components/SeoBlocks';
 
 /**
  * Outros defeitos — portado do iplayrio.com (2026-12-08).
@@ -101,6 +101,7 @@ export function OutrosDefeitosIphonePage() {
             <SeoCta to="/agendar">Agendar atendimento</SeoCta>
           </div>
         </section>
+        <ServiceRelatedLinks guideHref="/orientacoes/iphone-nao-carrega-o-que-fazer/" guideLabel="iPhone não carrega: o que verificar e quando consertar" guideStatic />
       </div>
     </>
   );

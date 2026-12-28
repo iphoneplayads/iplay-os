@@ -172,6 +172,7 @@ export const mockBookingRepository: BookingRepository = {
       status: 'requested', service_mode: 'mobile',
       address_id: addressId, notes: input.notes ?? null,
       source: input.source ?? 'site',
+      origem_pagina: input.attribution.origem,
       utm_source: input.attribution.utm_source,
       utm_medium: input.attribution.utm_medium,
       utm_campaign: input.attribution.utm_campaign,

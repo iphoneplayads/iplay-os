@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { orientacaoSchemas } from '@/seo/schemas';
-import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2 } from './components/SeoBlocks';
+import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, ArticleByline } from './components/SeoBlocks';
 
 /**
  * Pergunta real de comprador (auditoria GEO, 2026-12-08): "conserto de
@@ -37,7 +37,7 @@ export function OrientacaoVidroTraseiroPage() {
   const schemas = useMemo(
     () =>
       orientacaoSchemas(
-        'Troca de vidro traseiro de iPhone no RJ',
+        
         '/orientacoes/vidro-traseiro-ou-carcaca-iphone/',
         'Vidro traseiro ou carcaça',
         meta,
@@ -63,6 +63,7 @@ export function OrientacaoVidroTraseiroPage() {
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-gelo sm:text-5xl">
             Vale mais a pena trocar o vidro traseiro do iPhone ou a carcaça inteira?
           </h1>
+          <ArticleByline path="/orientacoes/vidro-traseiro-ou-carcaca-iphone/" />
           <p className="mt-4 max-w-3xl text-lg text-nevoa">
             <strong className="text-gelo">Resposta direta:</strong> na maioria dos casos, trocar só o vidro traseiro.
             Se o dano for apenas trinca ou quebra do vidro e a estrutura do iPhone estiver reta, sem amassados, a

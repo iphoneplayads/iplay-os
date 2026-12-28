@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { orientacaoSchemas } from '@/seo/schemas';
-import { Breadcrumbs, SeoCta, SeoEyebrow, SeoH2 } from './components/SeoBlocks';
+import { Breadcrumbs, SeoCta, SeoEyebrow, SeoH2, ArticleByline } from './components/SeoBlocks';
 
 /** Guia de telas — portado do iplayrio.com (2026-12-08). */
 
@@ -13,7 +13,7 @@ export function OrientacaoTelaPage() {
   const schemas = useMemo(
     () =>
       orientacaoSchemas(
-        'Tela Premium, Pro e Original Remanufaturada',
+        
         '/orientacoes/tela-premium-pro-remanufaturada/',
         'Tela Premium, Pro e Original',
         meta,
@@ -38,6 +38,7 @@ export function OrientacaoTelaPage() {
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-gelo sm:text-5xl">
             Tela Premium, Pro e Original Remanufaturada: como escolher?
           </h1>
+          <ArticleByline path="/orientacoes/tela-premium-pro-remanufaturada/" />
         </section>
 
         <section className="mt-14">

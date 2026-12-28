@@ -113,24 +113,24 @@ export function targetSchemas(routeId: PrerenderTarget['routeId'], siteUrl?: str
     return servicePageSchemas('Outros defeitos de iPhone', '/outros-defeitos-iphone/', 'Outros defeitos', meta, siteUrl);
   if (routeId === 'orientacoes') return orientacoesHubSchemas(meta, siteUrl);
   if (routeId === 'orientacaoTela')
-    return orientacaoSchemas('Tela Premium, Pro e Original Remanufaturada', '/orientacoes/tela-premium-pro-remanufaturada/', 'Tela Premium, Pro e Original', meta, siteUrl);
+    return orientacaoSchemas('/orientacoes/tela-premium-pro-remanufaturada/', 'Tela Premium, Pro e Original', meta, siteUrl);
   if (routeId === 'orientacaoBateria')
-    return orientacaoSchemas('Bateria do iPhone descarregando rápido', '/orientacoes/bateria-descarregando-rapido/', 'Bateria descarregando rápido', meta, siteUrl);
+    return orientacaoSchemas('/orientacoes/bateria-descarregando-rapido/', 'Bateria descarregando rápido', meta, siteUrl);
   if (routeId === 'orientacaoDelivery')
-    return orientacaoSchemas('Assistência de iPhone delivery no RJ', '/orientacoes/assistencia-delivery-rj/', 'Assistência delivery no RJ', meta, siteUrl);
+    return orientacaoSchemas('/orientacoes/assistencia-delivery-rj/', 'Assistência delivery no RJ', meta, siteUrl);
   if (routeId === 'orientacaoGuia')
-    return orientacaoSchemas('Assistência técnica de iPhone no RJ', '/orientacoes/assistencia-tecnica-iphone-rj-guia/', 'Como escolher assistência', meta, siteUrl, guiaFaq);
+    return orientacaoSchemas('/orientacoes/assistencia-tecnica-iphone-rj-guia/', 'Como escolher assistência', meta, siteUrl, guiaFaq);
   if (routeId === 'orientacaoMesmoDia')
-    return orientacaoSchemas('Conserto de iPhone delivery no mesmo dia no RJ', '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/', 'Conserto delivery no mesmo dia', meta, siteUrl, mesmoDiaFaq);
+    return orientacaoSchemas('/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/', 'Conserto delivery no mesmo dia', meta, siteUrl, mesmoDiaFaq);
   if (routeId === 'orientacaoVidroTraseiro')
-    return orientacaoSchemas('Troca de vidro traseiro de iPhone no RJ', '/orientacoes/vidro-traseiro-ou-carcaca-iphone/', 'Vidro traseiro ou carcaça', meta, siteUrl, vidroTraseiroFaq);
+    return orientacaoSchemas('/orientacoes/vidro-traseiro-ou-carcaca-iphone/', 'Vidro traseiro ou carcaça', meta, siteUrl, vidroTraseiroFaq);
   if (routeId === 'orientacaoVidroTraseiroTrincado')
-    return orientacaoSchemas('Vidro traseiro do iPhone trincado', '/orientacoes/vidro-traseiro-trincado-cuidados/', 'Vidro traseiro trincado', meta, siteUrl);
+    return orientacaoSchemas('/orientacoes/vidro-traseiro-trincado-cuidados/', 'Vidro traseiro trincado', meta, siteUrl);
   if (routeId === 'longtailTelaBarra')
-    return orientacaoSchemas('Troca de tela de iPhone na Barra da Tijuca', '/orientacoes/troca-tela-iphone-barra-da-tijuca/', 'Troca de tela na Barra da Tijuca', meta, siteUrl, FAQ_TELA_BARRA);
+    return orientacaoSchemas('/orientacoes/troca-tela-iphone-barra-da-tijuca/', 'Troca de tela na Barra da Tijuca', meta, siteUrl, FAQ_TELA_BARRA);
   if (routeId === 'longtailBateria13')
-    return orientacaoSchemas('Troca de bateria do iPhone 13 no Rio de Janeiro', '/orientacoes/troca-bateria-iphone-13-rio/', 'Bateria do iPhone 13 no Rio', meta, siteUrl, FAQ_BATERIA_13);
+    return orientacaoSchemas('/orientacoes/troca-bateria-iphone-13-rio/', 'Bateria do iPhone 13 no Rio', meta, siteUrl, FAQ_BATERIA_13);
   if (routeId === 'longtailVidro14ZonaSul')
-    return orientacaoSchemas('Troca do vidro traseiro do iPhone 14 na Zona Sul', '/orientacoes/vidro-traseiro-iphone-14-zona-sul/', 'Vidro traseiro iPhone 14 na Zona Sul', meta, siteUrl, FAQ_VIDRO14_ZONA_SUL);
+    return orientacaoSchemas('/orientacoes/vidro-traseiro-iphone-14-zona-sul/', 'Vidro traseiro iPhone 14 na Zona Sul', meta, siteUrl, FAQ_VIDRO14_ZONA_SUL);
   return vidroTraseiroSchemas(meta, siteUrl, vidroTraseiroPageFaq);
 }

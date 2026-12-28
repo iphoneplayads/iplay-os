@@ -183,6 +183,9 @@ export interface Appointment {
   utm_content: string | null;
   utm_term: string | null;
   gclid: string | null;
+  /** Página interna de origem do agendamento (migration 0023).
+   *  Opcional no tipo: banco sem a migration ainda não devolve a coluna. */
+  origem_pagina?: string | null;
   /** FASE 4: protocolo público único (gerado no banco) + chave de idempotência. */
   protocol: string | null;
   idempotency_key: string | null;

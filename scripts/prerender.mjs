@@ -9,7 +9,7 @@
  * Hospedagem: servir /conserto-iphone/ pelo arquivo da pasta e manter
  * fallback SPA (todas as demais rotas → index.html da raiz).
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -132,4 +132,28 @@ for (const target of PRERENDER_TARGETS) {
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, html);
   console.log('prerender: agendar/index.html (shell com head próprio, noindex)');
+}
+
+// Páginas estáticas que reusam o CSS do app (watch/iPad/tabela de preços)
+// apontam para /assets/index-<hash>.css de um build antigo; sem reescrever
+// para o hash DESTE build, o deploy entrega essas páginas sem estilo.
+// Reescrita só no dist/ — o public/ do repo não é tocado.
+{
+  const css = readdirSync(join(dist, 'assets')).find((f) => /^index-.*\.css$/.test(f));
+  if (css) {
+    for (const rel of [
+      'conserto-apple-watch/index.html',
+      'conserto-ipad/index.html',
+      'quanto-custa-consertar-iphone-rj/index.html',
+    ]) {
+      const file = join(dist, rel);
+      if (!existsSync(file)) continue;
+      const html = readFileSync(file, 'utf8');
+      const fixed = html.replace(/\/assets\/index-[^"/]+\.css/g, `/assets/${css}`);
+      if (fixed !== html) {
+        writeFileSync(file, fixed);
+        console.log(`prerender: CSS atualizado em ${rel} -> /assets/${css}`);
+      }
+    }
+  }
 }

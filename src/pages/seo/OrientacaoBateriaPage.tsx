@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { orientacaoSchemas } from '@/seo/schemas';
-import { Breadcrumbs, SeoCta, SeoEyebrow, SeoH2 } from './components/SeoBlocks';
+import { Breadcrumbs, SeoCta, SeoEyebrow, SeoH2, ArticleByline } from './components/SeoBlocks';
 
 /** Guia de bateria — portado do iplayrio.com (2026-12-08). */
 
@@ -13,7 +13,7 @@ export function OrientacaoBateriaPage() {
   const schemas = useMemo(
     () =>
       orientacaoSchemas(
-        'Bateria do iPhone descarregando rápido',
+        
         '/orientacoes/bateria-descarregando-rapido/',
         'Bateria descarregando rápido',
         meta,
@@ -38,6 +38,7 @@ export function OrientacaoBateriaPage() {
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-gelo sm:text-5xl">
             Por que a bateria do iPhone descarrega rápido?
           </h1>
+          <ArticleByline path="/orientacoes/bateria-descarregando-rapido/" />
         </section>
 
         <section className="mt-14">

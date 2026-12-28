@@ -4,6 +4,7 @@ import { captureAttributionFromUrl } from '@/lib/attribution';
 import type { AttributionInput } from '@/types/booking';
 
 const EMPTY: AttributionInput = {
+  origem: null,
   utm_source: null, utm_medium: null, utm_campaign: null,
   utm_content: null, utm_term: null, gclid: null,
 };
