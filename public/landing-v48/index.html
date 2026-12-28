@@ -899,5 +899,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #bb
   cta.addEventListener('click',e=>{if(deadline-Date.now()<=0){e.preventDefault();render();return;}const u=new URL(cta.href);u.searchParams.set('expira',new Date(deadline).toISOString());cta.href=u.href;});
 })();
 </script>
+<script src="/iplay-contagem.js" defer></script>
 </body>
 </html>

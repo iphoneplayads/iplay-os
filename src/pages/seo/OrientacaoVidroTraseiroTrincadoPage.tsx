@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { orientacaoSchemas } from '@/seo/schemas';
-import { Breadcrumbs, SeoEyebrow, SeoH2 } from './components/SeoBlocks';
+import { Breadcrumbs, SeoEyebrow, SeoH2, ArticleByline } from './components/SeoBlocks';
 
 /**
  * Guia de cuidados com o vidro traseiro trincado — etapa 2 do plano
@@ -30,7 +30,7 @@ export function OrientacaoVidroTraseiroTrincadoPage() {
   const schemas = useMemo(
     () =>
       orientacaoSchemas(
-        'Vidro traseiro do iPhone trincado',
+        
         '/orientacoes/vidro-traseiro-trincado-cuidados/',
         'Vidro traseiro trincado',
         meta,
@@ -55,6 +55,7 @@ export function OrientacaoVidroTraseiroTrincadoPage() {
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-gelo sm:text-5xl">
             Vidro traseiro do iPhone trincado: o que fazer
           </h1>
+          <ArticleByline path="/orientacoes/vidro-traseiro-trincado-cuidados/" />
           <p className="mt-4 max-w-3xl text-lg text-nevoa">
             <strong className="text-gelo">Resposta direta:</strong> evite mexer na área quebrada, mantenha o iPhone
             longe de líquidos e não tente tirar o vidro em casa. Depois, verifique se a câmera e o carregamento

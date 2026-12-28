@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ARTICLE_DATES } from '@/seo/schemas';
 
 /** Primitivos visuais das landings SEO — mesmas classes/estética da Home. */
 
@@ -151,6 +152,76 @@ export function PriceSummary() {
           </Link>
         ))}
       </div>
+      <p className="mt-5">
+        <a href="/quanto-custa-consertar-iphone-rj/" className="text-sm font-bold text-lima hover:underline">
+          Ver tabela completa de preços →
+        </a>
+      </p>
+    </section>
+  );
+}
+
+function formatDateBr(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+/**
+ * Autoria e datas visíveis dos guias (Etapa 5.4): autor é a iPlay
+ * (nenhum nome de pessoa inventado) e as datas são as reais do
+ * histórico do repositório (ARTICLE_DATES em src/seo/schemas.ts).
+ */
+export function ArticleByline({ path }: { path: string }) {
+  const dates = ARTICLE_DATES[path];
+  if (!dates) return <p className="mt-4 text-sm text-cinza">Por iPlay</p>;
+  return (
+    <p className="mt-4 text-sm text-cinza">
+      Por iPlay · Publicado em <time dateTime={dates.published}>{formatDateBr(dates.published)}</time>
+      {dates.modified !== dates.published && (
+        <>
+          {' '}· Atualizado em <time dateTime={dates.modified}>{formatDateBr(dates.modified)}</time>
+        </>
+      )}
+    </p>
+  );
+}
+
+/**
+ * Links de saída das páginas de serviço (Etapa 5.2): tabela geral de
+ * preços + um guia relacionado. A tabela é página estática, então vai
+ * com <a> normal (fora do router), como /bairros/ e /conserto-ipad/.
+ */
+export function ServiceRelatedLinks({
+  guideHref,
+  guideLabel,
+  guideStatic,
+}: {
+  guideHref: string;
+  guideLabel: string;
+  guideStatic?: boolean;
+}) {
+  const linkClass = 'font-semibold text-lima hover:underline';
+  return (
+    <section className="mt-14">
+      <SeoEyebrow>Preços e orientação</SeoEyebrow>
+      <SeoH2>Antes de agendar, compare</SeoH2>
+      <p className="mt-4 max-w-3xl text-base leading-relaxed text-nevoa">
+        Veja a{' '}
+        <a href="/quanto-custa-consertar-iphone-rj/" className={linkClass}>
+          tabela completa de preços de conserto de iPhone no RJ
+        </a>{' '}
+        e leia o guia relacionado:{' '}
+        {guideStatic ? (
+          <a href={guideHref} className={linkClass}>
+            {guideLabel}
+          </a>
+        ) : (
+          <Link to={guideHref} className={linkClass}>
+            {guideLabel}
+          </Link>
+        )}
+        .
+      </p>
     </section>
   );
 }

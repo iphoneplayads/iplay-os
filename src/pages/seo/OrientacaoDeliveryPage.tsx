@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { orientacaoSchemas } from '@/seo/schemas';
-import { Breadcrumbs, SeoCta, SeoEyebrow, SeoH2 } from './components/SeoBlocks';
+import { Breadcrumbs, SeoCta, SeoEyebrow, SeoH2, ArticleByline } from './components/SeoBlocks';
 
 /** Guia de delivery — portado do iplayrio.com (2026-12-08). */
 
@@ -13,7 +13,7 @@ export function OrientacaoDeliveryPage() {
   const schemas = useMemo(
     () =>
       orientacaoSchemas(
-        'Assistência de iPhone delivery no RJ',
+        
         '/orientacoes/assistencia-delivery-rj/',
         'Assistência delivery no RJ',
         meta,
@@ -38,6 +38,7 @@ export function OrientacaoDeliveryPage() {
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-gelo sm:text-5xl">
             Como funciona a assistência de iPhone delivery no RJ?
           </h1>
+          <ArticleByline path="/orientacoes/assistencia-delivery-rj/" />
         </section>
 
         <section className="mt-14">

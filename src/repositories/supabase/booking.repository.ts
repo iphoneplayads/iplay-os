@@ -39,7 +39,7 @@ export function mapBookingRpcError(rpcError: { message: string }): Error {
  */
 export const supabaseBookingRepository: BookingRepository = {
   async createAppointment(input: CreateAppointmentInput): Promise<CreatedAppointment> {
-    const { data, error } = await db().rpc('create_booking', {
+    const chamarRpc = (comOrigem: boolean) => db().rpc('create_booking', {
       p_company_slug: APP_CONFIG.company.slug,
       p_client_name: input.client.name,
       p_client_phone: input.client.phone,
@@ -61,6 +61,10 @@ export const supabaseBookingRepository: BookingRepository = {
       p_notes: input.notes ?? '',
       p_idempotency_key: input.idempotencyKey ?? '',
       p_source: input.source ?? 'site',
+      // Página interna de origem (migration 0023). Parâmetro opcional na
+      // RPC: banco ainda sem a migration rejeita o nome desconhecido e o
+      // fallback abaixo repete SEM ele — agendamento nunca quebra por isso.
+      ...(comOrigem ? { p_origem_pagina: input.attribution.origem ?? '' } : {}),
       p_utm_source: input.attribution.utm_source ?? '',
       p_utm_medium: input.attribution.utm_medium ?? '',
       p_utm_campaign: input.attribution.utm_campaign ?? '',
@@ -70,6 +74,15 @@ export const supabaseBookingRepository: BookingRepository = {
       p_end_time: input.scheduling.endTime ?? null,
       p_parking_free: input.address.parking_free ?? null,
     });
+    let { data, error } = await chamarRpc(true);
+    // PGRST202/42883 = função com essa assinatura não existe (migration
+    // 0023 ainda não aplicada). Repete sem p_origem_pagina, com a MESMA
+    // chave de idempotência: nenhum agendamento duplicado, nenhum erro
+    // pro cliente — só a origem deixa de gravar até a migration rodar.
+    if (error && (error.code === 'PGRST202' || error.code === '42883' ||
+        /p_origem_pagina|create_booking.*(not found|does not exist)/i.test(error.message))) {
+      ({ data, error } = await chamarRpc(false));
+    }
     if (error) throw mapBookingRpcError(error);
     const bundle = data as unknown as CreatedAppointment;
     return bundle;

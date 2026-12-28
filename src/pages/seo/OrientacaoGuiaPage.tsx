@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { orientacaoSchemas } from '@/seo/schemas';
-import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2 } from './components/SeoBlocks';
+import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, ArticleByline } from './components/SeoBlocks';
 
 /**
  * Guia de escolha de assistência — portado do iplayrio.com (2026-12-08).
@@ -42,7 +42,7 @@ export function OrientacaoGuiaPage() {
   const schemas = useMemo(
     () =>
       orientacaoSchemas(
-        'Assistência técnica de iPhone no RJ',
+        
         '/orientacoes/assistencia-tecnica-iphone-rj-guia/',
         'Como escolher assistência',
         meta,
@@ -68,6 +68,7 @@ export function OrientacaoGuiaPage() {
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-gelo sm:text-5xl">
             Assistência Técnica de iPhone no RJ: Como Escolher com Segurança
           </h1>
+          <ArticleByline path="/orientacoes/assistencia-tecnica-iphone-rj-guia/" />
           <p className="mt-4 max-w-3xl text-lg text-nevoa">
             <strong className="text-gelo">Resumo direto:</strong> para escolher uma assistência técnica de iPhone
             confiável no Rio de Janeiro sem risco de surpresas no orçamento ou na qualidade da peça, confira seis

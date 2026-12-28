@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { bateriaSchemas } from '@/seo/schemas';
-import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps } from './components/SeoBlocks';
+import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps, ServiceRelatedLinks } from './components/SeoBlocks';
 import { ServicePriceExplorer } from './ServicePriceExplorer';
 import { StaticBatteryPriceTable } from './components/StaticServicePriceTables';
 
@@ -145,6 +145,7 @@ export function TrocaBateriaIphonePage() {
             <SeoCta to={`/agendar?servico=${SERVICE_SLUGS.battery}`}>Agendar troca da bateria</SeoCta>
           </div>
         </section>
+        <ServiceRelatedLinks guideHref="/orientacoes/bateria-descarregando-rapido/" guideLabel="por que a bateria do iPhone descarrega rápido" />
       </div>
     </>
   );

@@ -386,11 +386,18 @@ export function HomePage() {
           {' '}· CNPJ 23.683.100/0001-65 · Atendimento de segunda a sábado, em janelas das 9h às 19h.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
-          {['Copacabana', 'Ipanema', 'Leblon', 'Barra da Tijuca', 'Tijuca', 'Méier'].map((bairro) => (
-            <span key={bairro} className="inline-flex items-center gap-1.5 rounded-full border border-linha bg-noite px-3 py-1.5 text-xs font-bold text-gelo">
+          {[
+            { nome: 'Copacabana', href: '/bairros/conserto-iphone-copacabana.html' },
+            { nome: 'Ipanema', href: '/bairros/conserto-iphone-ipanema.html' },
+            { nome: 'Leblon', href: '/bairros/conserto-iphone-leblon.html' },
+            { nome: 'Barra da Tijuca', href: '/bairros/conserto-iphone-barra-da-tijuca.html' },
+            { nome: 'Recreio', href: '/bairros/conserto-iphone-recreio-dos-bandeirantes.html' },
+            { nome: 'Jacarepaguá', href: '/bairros/conserto-iphone-jacarepagua.html' },
+          ].map((bairro) => (
+            <a key={bairro.nome} href={bairro.href} className="inline-flex items-center gap-1.5 rounded-full border border-linha bg-noite px-3 py-1.5 text-xs font-bold text-gelo transition hover:border-lima hover:text-lima">
               <PinIcon className="h-3.5 w-3.5 text-lima" />
-              {bairro}
-            </span>
+              {bairro.nome}
+            </a>
           ))}
           <a href="/bairros/" className="inline-flex items-center gap-1.5 rounded-full border border-lima/40 bg-noite px-3 py-1.5 text-xs font-bold text-lima transition hover:brightness-110">
             Ver os 69 bairros →

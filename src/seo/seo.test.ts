@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SEO_CONFIG } from './config';
 import { SEO_ROUTES, SEO_SITEMAP_PATHS } from './routes';
-import { breadcrumbSchema, organizationSchema, serviceSchema, webPageSchema } from './schemas';
+import { articleSchema, breadcrumbSchema, homeSchemas, localBusinessSchema, orientacaoSchemas, serviceSchema, webPageSchema, webSiteSchema, LOCAL_BUSINESS_ID } from './schemas';
 import { buildRobotsTxt, buildSitemapXml, sitemapUrl } from './sitemap';
 
 const srcFile = (rel: string): string => readFileSync(join(process.cwd(), 'src', rel), 'utf8');
@@ -22,16 +22,70 @@ describe('SEO fundação', () => {
 
   it('slogan oficial, sem endereço físico em lugar nenhum', () => {
     assert.equal(SEO_CONFIG.slogan, 'Seu iPhone em boas mãos.');
-    const schema = JSON.stringify(organizationSchema());
+    const schema = JSON.stringify(localBusinessSchema());
     assert.ok(!/endereço|address|geo|latitude|longitude|como chegar/i.test(schema));
   });
 
-  it('Organization só com o que é verdade', () => {
-    const schema = organizationSchema() as Record<string, unknown>;
-    assert.equal(schema['@type'], 'Organization');
+  it('cadastro único da empresa (Etapa 5.3), sem aggregateRating', () => {
+    const schema = localBusinessSchema() as Record<string, unknown>;
+    assert.equal(schema['@type'], 'LocalBusiness');
+    assert.equal(schema['@id'], LOCAL_BUSINESS_ID);
+    assert.equal(schema['name'], 'iPlay - Conserto de iPhone RJ');
+    assert.equal(schema['priceRange'], 'R$ 247 - R$ 2.560');
     assert.ok(!('aggregateRating' in schema));
     assert.ok(!('address' in schema));
     assert.ok(!('geo' in schema));
+    const home = JSON.stringify(homeSchemas(SEO_ROUTES.home, 'https://iplayrio.com.br'));
+    assert.ok(!home.includes('aggregateRating'), 'home sem aggregateRating');
+    assert.ok(!home.includes('#organization'), 'home sem Organization separada');
+    const site = webSiteSchema() as { publisher: Record<string, unknown> };
+    assert.deepEqual(site.publisher, { '@id': LOCAL_BUSINESS_ID });
+    const svc = serviceSchema({ name: 's', description: 'd' }) as { provider: Record<string, unknown> };
+    assert.deepEqual(svc.provider, { '@id': LOCAL_BUSINESS_ID });
+  });
+
+  it('breadcrumb: item com URL completa em todas as posições menos na última', () => {
+    const crumbs = breadcrumbSchema([
+      { name: 'Início', url: 'https://iplayrio.com.br/' },
+      { name: 'Orientações', url: 'https://iplayrio.com.br/orientacoes/' },
+      { name: 'Guia', url: 'https://iplayrio.com.br/orientacoes/guia/' },
+    ]) as { itemListElement: Array<Record<string, unknown>> };
+    assert.equal(crumbs.itemListElement[0]['item'], 'https://iplayrio.com.br/');
+    assert.equal(crumbs.itemListElement[1]['item'], 'https://iplayrio.com.br/orientacoes/');
+    assert.ok(!('item' in crumbs.itemListElement[2]), 'última posição sem item');
+  });
+
+  it('guia é Article com autor iPlay (@id) e datas reais (Etapa 5.4)', () => {
+    const schemas = orientacaoSchemas(
+      '/orientacoes/tela-premium-pro-remanufaturada/',
+      'Tela Premium, Pro e Original',
+      SEO_ROUTES.orientacaoTela,
+      'https://iplayrio.com.br',
+    );
+    const article = schemas.find((x) => x['@type'] === 'Article') as Record<string, unknown>;
+    assert.ok(article, 'Article presente');
+    assert.ok(!schemas.some((x) => x['@type'] === 'Service'), 'sem Service no guia');
+    assert.deepEqual(article['author'], { '@id': LOCAL_BUSINESS_ID });
+    assert.deepEqual(article['publisher'], { '@id': LOCAL_BUSINESS_ID });
+    assert.equal(article['datePublished'], '2026-12-08');
+    assert.equal(article['dateModified'], '2026-12-08');
+    const direct = articleSchema({
+      headline: 'h', url: 'https://iplayrio.com.br/orientacoes/x/', description: 'd',
+      path: '/orientacoes/sem-data-conhecida/',
+    });
+    assert.ok(!('datePublished' in direct), 'sem data inventada');
+  });
+
+  it('rodapé único com watch/iPad/tabela e sem Sobre/Privacidade (Etapa 5.1)', () => {
+    const layout = srcFile('components/layout/Layout.tsx');
+    for (const href of ['/conserto-apple-watch/', '/conserto-ipad/', '/quanto-custa-consertar-iphone-rj/',
+      '/outros-defeitos-iphone/', '/bairros/', '/orientacoes/']) {
+      assert.ok(layout.includes(href), `rodapé → ${href}`);
+    }
+    assert.ok(!layout.includes('>Sobre a iPlay<'), 'sem link Sobre até a etapa 7');
+    assert.ok(!layout.includes('>Política de privacidade<'), 'sem link Privacidade até a etapa 7');
+    assert.ok(layout.includes('sem vínculo com a Apple'), 'aviso de independência');
+    assert.ok(layout.includes('23.683.100/0001-65'), 'CNPJ no rodapé');
   });
 
   it('/agendar é noindex,follow com canonical sem query', () => {

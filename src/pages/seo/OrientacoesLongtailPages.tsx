@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES, type SeoRouteMeta } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { orientacaoSchemas } from '@/seo/schemas';
-import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, type FaqItem } from './components/SeoBlocks';
+import { ArticleByline, Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, type FaqItem } from './components/SeoBlocks';
 
 /**
  * Páginas long-tail serviço+região/modelo (piloto em silo, leva 1 —
@@ -16,7 +16,6 @@ const WHATSAPP_HREF = 'https://wa.me/5521980047779';
 
 function LongtailShell({
   meta,
-  serviceName,
   path,
   crumb,
   h1,
@@ -24,7 +23,6 @@ function LongtailShell({
   children,
 }: {
   meta: SeoRouteMeta;
-  serviceName: string;
   path: string;
   crumb: string;
   h1: string;
@@ -32,8 +30,8 @@ function LongtailShell({
   children: React.ReactNode;
 }) {
   const schemas = useMemo(
-    () => orientacaoSchemas(serviceName, path, crumb, meta, SEO_CONFIG.siteUrl, faq),
-    [serviceName, path, crumb, meta, faq],
+    () => orientacaoSchemas(path, crumb, meta, SEO_CONFIG.siteUrl, faq),
+    [path, crumb, meta, faq],
   );
   return (
     <>
@@ -51,6 +49,7 @@ function LongtailShell({
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-gelo sm:text-5xl">
             {h1}
           </h1>
+          <ArticleByline path={path} />
           {children}
         </section>
         <section className="mt-14">
@@ -119,7 +118,6 @@ export function TrocaTelaBarraPage() {
   return (
     <LongtailShell
       meta={SEO_ROUTES.longtailTelaBarra}
-      serviceName="Troca de tela de iPhone na Barra da Tijuca"
       path="/orientacoes/troca-tela-iphone-barra-da-tijuca/"
       crumb="Troca de tela na Barra da Tijuca"
       h1="Troca de tela de iPhone na Barra da Tijuca"
@@ -205,7 +203,6 @@ export function TrocaBateria13RioPage() {
   return (
     <LongtailShell
       meta={SEO_ROUTES.longtailBateria13}
-      serviceName="Troca de bateria do iPhone 13 no Rio de Janeiro"
       path="/orientacoes/troca-bateria-iphone-13-rio/"
       crumb="Bateria do iPhone 13 no Rio"
       h1="Troca de bateria do iPhone 13 no Rio de Janeiro"
@@ -282,7 +279,6 @@ export function VidroTraseiro14ZonaSulPage() {
   return (
     <LongtailShell
       meta={SEO_ROUTES.longtailVidro14ZonaSul}
-      serviceName="Troca do vidro traseiro do iPhone 14 na Zona Sul"
       path="/orientacoes/vidro-traseiro-iphone-14-zona-sul/"
       crumb="Vidro traseiro iPhone 14 na Zona Sul"
       h1="Troca do vidro traseiro do iPhone 14 na Zona Sul"

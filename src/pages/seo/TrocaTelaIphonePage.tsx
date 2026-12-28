@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { trocaTelaSchemas } from '@/seo/schemas';
-import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps } from './components/SeoBlocks';
+import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps, ServiceRelatedLinks } from './components/SeoBlocks';
 import { ScreenPriceExplorer } from './ScreenPriceExplorer';
 import { StaticScreenPriceTable } from './components/StaticScreenPriceTable';
 
@@ -170,6 +170,7 @@ export function TrocaTelaIphonePage() {
             <SeoCta to="/agendar?servico=troca-de-tela">Agendar troca da tela</SeoCta>
           </div>
         </section>
+        <ServiceRelatedLinks guideHref="/orientacoes/tela-premium-pro-remanufaturada/" guideLabel="tela Premium, Pro e Original Remanufaturada: como escolher" />
       </div>
     </>
   );

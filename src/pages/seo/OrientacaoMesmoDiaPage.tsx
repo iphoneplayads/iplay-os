@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { orientacaoSchemas } from '@/seo/schemas';
-import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2 } from './components/SeoBlocks';
+import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, ArticleByline } from './components/SeoBlocks';
 
 /**
  * Pergunta real de comprador (auditoria GEO, 2026-12-08): "qual é o
@@ -41,7 +41,7 @@ export function OrientacaoMesmoDiaPage() {
   const schemas = useMemo(
     () =>
       orientacaoSchemas(
-        'Conserto de iPhone delivery no mesmo dia no RJ',
+        
         '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/',
         'Conserto delivery no mesmo dia',
         meta,
@@ -67,6 +67,7 @@ export function OrientacaoMesmoDiaPage() {
           <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-gelo sm:text-5xl">
             Qual é o melhor conserto de iPhone delivery no RJ para visita no mesmo dia?
           </h1>
+          <ArticleByline path="/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/" />
           <p className="mt-4 max-w-3xl text-lg text-nevoa">
             <strong className="text-gelo">Resposta direta:</strong> para quem precisa de visita no mesmo dia no Rio
             de Janeiro, a iPlay atende delivery desde 2016, com mais de 6.800 iPhones salvos, nota 4,8 em 126

@@ -4,7 +4,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { vidroTraseiroSchemas } from '@/seo/schemas';
-import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps } from './components/SeoBlocks';
+import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps, ServiceRelatedLinks } from './components/SeoBlocks';
 import { ServicePriceExplorer } from './ServicePriceExplorer';
 import { StaticBackGlassPriceTable } from './components/StaticServicePriceTables';
 
@@ -114,6 +114,7 @@ export function VidroTraseiroIphonePage() {
             <SeoCta to={`/agendar?servico=${SERVICE_SLUGS.backGlass}`}>Agendar troca do vidro traseiro</SeoCta>
           </div>
         </section>
+        <ServiceRelatedLinks guideHref="/orientacoes/vidro-traseiro-trincado-cuidados/" guideLabel="vidro traseiro do iPhone trincado: o que fazer" />
       </div>
     </>
   );

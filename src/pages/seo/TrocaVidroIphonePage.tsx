@@ -5,7 +5,7 @@ import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { vidroSchemas } from '@/seo/schemas';
-import { Breadcrumbs, Faq, SeoEyebrow, SeoH2, SeoLead, Steps } from './components/SeoBlocks';
+import { Breadcrumbs, Faq, SeoEyebrow, SeoH2, SeoLead, Steps, ServiceRelatedLinks } from './components/SeoBlocks';
 
 /**
  * Vidro frontal (etapa 4.5, 2026-12-28): sem preço publicado e sem garantia
@@ -144,6 +144,7 @@ export function TrocaVidroIphonePage() {
             </a>
           </div>
         </section>
+        <ServiceRelatedLinks guideHref="/orientacoes/tela-premium-pro-remanufaturada/" guideLabel="tela Premium, Pro e Original Remanufaturada: como escolher" />
       </div>
     </>
   );

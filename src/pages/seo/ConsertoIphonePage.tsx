@@ -1,18 +1,17 @@
 import { Link } from 'react-router-dom';
 import { useMemo } from 'react';
-import { SERVICE_SLUGS } from '@/config/constants';
 import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
 import { SeoHead } from '@/seo/SeoHead';
 import { consertoSchemas } from '@/seo/schemas';
-import { Breadcrumbs, Faq, PriceSummary, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps } from './components/SeoBlocks';
+import { Breadcrumbs, Faq, PriceSummary, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps, ServiceRelatedLinks } from './components/SeoBlocks';
 
 const SERVICES = [
   { label: 'Tela quebrada', desc: 'Substituição completa da tela.', href: '/troca-tela-iphone/' },
   { label: 'Bateria', desc: 'Substituição da bateria.', href: '/troca-bateria-iphone/' },
   { label: 'Vidro da tela', desc: 'Substituição somente do vidro da tela.', href: '/troca-vidro-iphone/', cta: 'Pedir orçamento' },
   { label: 'Vidro traseiro', desc: 'Substituição do vidro traseiro.', href: '/vidro-traseiro-iphone/' },
-  { label: 'Outro problema', desc: 'Diagnóstico para outros defeitos.', href: `/agendar?servico=${SERVICE_SLUGS.other}` },
+  { label: 'Outro problema', desc: 'Diagnóstico para outros defeitos.', href: '/outros-defeitos-iphone/', cta: 'Ver diagnóstico' },
 ];
 
 const STEPS = [
@@ -149,6 +148,7 @@ export function ConsertoIphonePage() {
             <SeoCta to="/agendar">Ver preço e agendar</SeoCta>
           </div>
         </section>
+        <ServiceRelatedLinks guideHref="/orientacoes/assistencia-tecnica-iphone-rj-guia/" guideLabel="como escolher uma assistência técnica de iPhone no RJ" />
       </div>
     </>
   );
