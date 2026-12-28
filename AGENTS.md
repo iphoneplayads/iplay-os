@@ -27,3 +27,20 @@ Procedimento mínimo:
    removido. Nunca deixar o deploy apagar página manual em silêncio.
 4. Só então publicar e, depois, verificar ao vivo (HTTP 200) as páginas que
    estavam só no servidor e as páginas alteradas no deploy.
+
+## Arquivos que já viveram só no servidor (não apagar)
+
+O deploy substitui a pasta e apaga o que só existe no servidor. Estes itens
+precisam estar no repo (em `public/`) antes de qualquer deploy:
+
+- `public/contar.php` e `public/iplay-contagem.js` — contador agregado de
+  conversão v1 (28/12/2026), incluídos no repo em 28/12/2026 depois que um
+  deploy os apagou do servidor (404 ao vivo). As páginas de guias e
+  `/dados-conserto-iphone-rio/` carregam `/iplay-contagem.js`.
+- `public/orientacoes/<slug>/index.html` — os 3 guias recuperados.
+- `public/dados-conserto-iphone-rio/index.html` — página de dados.
+- **`/novo/` — PENDENTE**: pasta que existia no servidor (403 na raiz) e
+  sumiu no deploy de 28/12/2026 (404 depois). Conteúdo ainda não recuperado
+  para o repo; antes do próximo deploy, baixar o conteúdo via Hostinger
+  (backup/File Manager) e incluir em `public/novo/`, ou confirmar com o
+  dono que pode ficar apagada. Não inventar conteúdo para ela.
