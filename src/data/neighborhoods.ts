@@ -1,5 +1,6 @@
 /**
- * 68 bairros atendidos — GERADO a partir de /bairros/sitemap-bairros.xml (ao vivo).
+ * 69 bairros atendidos (68 páginas de bairro + Centro) — GERADO a partir de
+ * /bairros/sitemap-bairros.xml (ao vivo).
  * Nomes extraídos do <title> de cada página; zonas seguem os agrupamentos do
  * llms.txt (Zona Sul / Barra e Jacarepaguá / Grande Tijuca / Grande Méier e Zona Norte).
  */

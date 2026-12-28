@@ -46,7 +46,12 @@ export function ServiceSelector({
             )}>
               <Icon />
             </span>
-            <span className="block min-w-0 font-display text-[13px] font-extrabold leading-tight sm:text-sm xl:text-[15px]">{p.serviceSlug === SERVICE_SLUGS.screen ? 'Tela quebrada' : p.serviceSlug === SERVICE_SLUGS.backGlass ? 'Vidro traseiro' : p.label}</span>
+            <span className="block min-w-0">
+              <span className="block font-display text-[13px] font-extrabold leading-tight sm:text-sm xl:text-[15px]">{p.serviceSlug === SERVICE_SLUGS.screen ? 'Tela quebrada' : p.serviceSlug === SERVICE_SLUGS.backGlass ? 'Vidro traseiro' : p.label}</span>
+              {p.serviceSlug === SERVICE_SLUGS.frontGlass && (
+                <span className="mt-0.5 block text-xs font-bold text-lima">Sob orçamento</span>
+              )}
+            </span>
           </button>
         );
       })}

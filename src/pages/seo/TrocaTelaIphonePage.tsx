@@ -19,7 +19,7 @@ const STEPS = [
 export const FAQ = [
   {
     q: 'Quanto tempo demora a troca de tela?',
-    a: 'O atendimento é realizado dentro da janela que você escolher no agendamento, com janelas de duas horas entre 9h e 19h, de segunda a sábado.',
+    a: 'A troca leva cerca de 30 minutos nos modelos compatíveis, dentro da janela de duas horas que você escolher, de segunda a sábado, das 9h às 19h.',
   },
   {
     q: 'A troca de tela tem garantia?',

@@ -78,7 +78,7 @@ export const HOME_FAQ_ITEMS = [
   },
   {
     q: 'Quais bairros do Rio de Janeiro a iPlay atende?',
-    a: 'A iPlay atende 68 bairros do Rio de Janeiro — Zona Sul, Barra e Jacarepaguá, Grande Tijuca e Grande Méier/Zona Norte — sempre com delivery sob agendamento. Veja a lista completa na página de bairros atendidos.',
+    a: 'A iPlay atende 69 bairros do Rio de Janeiro: Zona Sul, Barra, Recreio, Jacarepaguá, Centro, Grande Tijuca e Grande Méier — sempre com delivery sob agendamento. Veja a lista completa na página de bairros atendidos.',
   },
   {
     q: 'Quanto tempo demora a troca de tela?',
@@ -166,9 +166,8 @@ export function HomePage() {
               </a>
             </div>
             <p className="mt-6 max-w-xl text-sm leading-snug text-nevoa">
-              *Troca de tela e bateria: atendimento em domicílio para todos os modelos. Troca de vidro
-              traseiro: atendimento no local disponível para modelos selecionados — consulte a
-              disponibilidade. Para outros problemas, contamos com serviço leva e traz.
+              *Troca de tela e bateria: atendimento em domicílio para todos os modelos. Do iPhone 14 em diante, a troca do vidro traseiro é feita no local, onde você estiver. Do iPhone 11 ao 13, retiramos o aparelho e devolvemos no seu endereço. Para outros
+              problemas, contamos com serviço leva e traz.
             </p>
           </div>
           {/* Assets definitivos em /public/brand (mesmo aparelho/enquadramento) */}
@@ -379,8 +378,8 @@ export function HomePage() {
           Conserto de iPhone no Rio de Janeiro, com delivery
         </h2>
         <p className="mt-3 max-w-3xl text-base text-nevoa">
-          Atendemos toda a cidade do Rio de Janeiro e 68 bairros — Zona Sul, Barra e Jacarepaguá, Grande Tijuca e
-          Grande Méier/Zona Norte — sem loja física: o técnico vai até você, em casa, no trabalho ou no escritório.
+          Atendemos 69 bairros do Rio de Janeiro: Zona Sul, Barra, Recreio, Jacarepaguá, Centro, Grande Tijuca e
+          Grande Méier. Sem loja física: o técnico vai até você, em casa, no trabalho ou no escritório.
         </p>
         <p className="mt-3 max-w-3xl text-base text-nevoa">
           Telefone e WhatsApp <a href="tel:+5521980047779" className="font-semibold text-gelo hover:text-lima">(21) 98004-7779</a>
@@ -394,7 +393,7 @@ export function HomePage() {
             </span>
           ))}
           <a href="/bairros/" className="inline-flex items-center gap-1.5 rounded-full border border-lima/40 bg-noite px-3 py-1.5 text-xs font-bold text-lima transition hover:brightness-110">
-            Ver os 68 bairros →
+            Ver os 69 bairros →
           </a>
         </div>
         <h3 className="mt-10 font-display text-2xl font-extrabold text-gelo">Perguntas frequentes</h3>

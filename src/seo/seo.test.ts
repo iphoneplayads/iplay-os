@@ -64,7 +64,11 @@ describe('SEO fundação', () => {
       '/orientacoes/troca-tela-iphone-barra-da-tijuca/',
       '/orientacoes/troca-bateria-iphone-13-rio/',
       '/orientacoes/vidro-traseiro-iphone-14-zona-sul/',
+      '/orientacoes/bateria-iphone-inchada-o-que-fazer/',
+      '/orientacoes/iphone-nao-carrega-o-que-fazer/',
+      '/orientacoes/tela-iphone-com-listras-ou-mancha/',
       '/quanto-custa-consertar-iphone-rj/',
+      '/dados-conserto-iphone-rio/',
       '/conserto-apple-watch/',
       '/conserto-ipad/',
     ]);
@@ -118,7 +122,7 @@ describe('SEO landings 2A/2B', () => {
     assert.equal(SEO_ROUTES.orientacaoVidroTraseiroTrincado.ogType, 'article');
   });
 
-  it('sitemap contém as 21 URLs e nada futuro', () => {
+  it('sitemap contém as 25 URLs e nada futuro', () => {
     assert.deepEqual(SEO_SITEMAP_PATHS, [
       '/',
       '/conserto-iphone/',
@@ -138,7 +142,11 @@ describe('SEO landings 2A/2B', () => {
       '/orientacoes/troca-tela-iphone-barra-da-tijuca/',
       '/orientacoes/troca-bateria-iphone-13-rio/',
       '/orientacoes/vidro-traseiro-iphone-14-zona-sul/',
+      '/orientacoes/bateria-iphone-inchada-o-que-fazer/',
+      '/orientacoes/iphone-nao-carrega-o-que-fazer/',
+      '/orientacoes/tela-iphone-com-listras-ou-mancha/',
       '/quanto-custa-consertar-iphone-rj/',
+      '/dados-conserto-iphone-rio/',
       '/conserto-apple-watch/',
       '/conserto-ipad/',
     ]);

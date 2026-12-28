@@ -315,8 +315,12 @@ export function bateriaSchemas(
   return servicePageSchemas('Troca de bateria de iPhone', '/troca-bateria-iphone/', 'Troca de bateria', meta, siteUrl, faq);
 }
 
-export function vidroSchemas(meta: PageMetaInput, siteUrl?: string): Array<Record<string, unknown>> {
-  return servicePageSchemas('Troca de vidro de iPhone', '/troca-vidro-iphone/', 'Troca de vidro', meta, siteUrl);
+export function vidroSchemas(
+  meta: PageMetaInput,
+  siteUrl?: string,
+  faq?: FaqInput[],
+): Array<Record<string, unknown>> {
+  return servicePageSchemas('Troca de vidro de iPhone', '/troca-vidro-iphone/', 'Troca de vidro', meta, siteUrl, faq);
 }
 
 export function vidroTraseiroSchemas(

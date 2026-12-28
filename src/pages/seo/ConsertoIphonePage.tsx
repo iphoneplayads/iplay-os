@@ -10,7 +10,7 @@ import { Breadcrumbs, Faq, PriceSummary, SeoCta, SeoEyebrow, SeoH2, SeoLead, Ste
 const SERVICES = [
   { label: 'Tela quebrada', desc: 'Substituição completa da tela.', href: '/troca-tela-iphone/' },
   { label: 'Bateria', desc: 'Substituição da bateria.', href: '/troca-bateria-iphone/' },
-  { label: 'Vidro da tela', desc: 'Substituição somente do vidro da tela.', href: '/troca-vidro-iphone/' },
+  { label: 'Vidro da tela', desc: 'Substituição somente do vidro da tela.', href: '/troca-vidro-iphone/', cta: 'Pedir orçamento' },
   { label: 'Vidro traseiro', desc: 'Substituição do vidro traseiro.', href: '/vidro-traseiro-iphone/' },
   { label: 'Outro problema', desc: 'Diagnóstico para outros defeitos.', href: `/agendar?servico=${SERVICE_SLUGS.other}` },
 ];
@@ -35,7 +35,7 @@ const BENEFITS = [
 export const FAQ = [
   {
     q: 'Vocês atendem em domicílio?',
-    a: 'Sim. A iPlay atende no Rio de Janeiro com modelo delivery: troca de tela e bateria podem ser feitas no local, e outros reparos usam o serviço leva e traz.',
+    a: 'Sim. A iPlay atende no Rio de Janeiro com modelo delivery: troca de tela e bateria são feitas no local. Do iPhone 14 em diante, a troca do vidro traseiro é feita no local, onde você estiver. Do iPhone 11 ao 13, retiramos o aparelho e devolvemos no seu endereço. Outros reparos usam o serviço leva e traz.',
   },
   {
     q: 'Vou saber o preço antes de agendar?',
@@ -93,7 +93,7 @@ export function ConsertoIphonePage() {
               >
                 <span className="block font-display text-lg font-extrabold text-gelo">{service.label}</span>
                 <span className="mt-0.5 block text-sm text-cinza">{service.desc}</span>
-                <span className="mt-2 block text-sm font-bold text-lima">Ver preço →</span>
+                <span className="mt-2 block text-sm font-bold text-lima">{'cta' in service ? `${service.cta} →` : 'Ver preço →'}</span>
               </Link>
             ))}
           </div>
@@ -116,9 +116,7 @@ export function ConsertoIphonePage() {
               local, seguindo as regras operacionais de cada atendimento.
             </p>
             <p>
-              A troca do vidro traseiro tem atendimento no local somente para modelos selecionados — a disponibilidade
-              aparece no momento do agendamento. Para os demais reparos, o serviço leva e traz resolve sem você
-              precisar se deslocar.
+              Do iPhone 14 em diante, a troca do vidro traseiro é feita no local, onde você estiver. Do iPhone 11 ao 13, retiramos o aparelho e devolvemos no seu endereço. Para os demais reparos, o serviço leva e traz resolve sem você precisar se deslocar.
             </p>
             <p>
               O caso mais comum — tela quebrada — tem página própria com opções e preços por modelo:{' '}

@@ -20,7 +20,7 @@ export const FAQ = [
   },
   {
     q: 'A iPlay troca o vidro traseiro de iPhone com atendimento delivery no RJ?',
-    a: 'Sim. A iPlay faz troca de vidro traseiro de iPhone com atendimento delivery no Rio de Janeiro, sob agendamento de segunda a sábado, em janelas das 9h às 19h, conforme agenda e cobertura do bairro. O preço por modelo é consultado antes de agendar.',
+    a: 'Sim. A iPlay faz troca de vidro traseiro de iPhone com atendimento delivery no Rio de Janeiro, sob agendamento de segunda a sábado, em janelas das 9h às 19h, conforme agenda e cobertura do bairro. Do iPhone 14 em diante, a troca do vidro traseiro é feita no local, onde você estiver. Do iPhone 11 ao 13, retiramos o aparelho e devolvemos no seu endereço. O preço por modelo é consultado antes de agendar.',
   },
   {
     q: 'Quando a troca da carcaça inteira é a melhor opção?',
@@ -79,14 +79,15 @@ export function OrientacaoVidroTraseiroPage() {
               Se a queda trincou ou quebrou o vidro traseiro, mas o aparelho continua reto, sem amassados nas laterais
               e funcionando normalmente, a troca somente do vidro é a opção indicada. Na iPlay, esse reparo é feito
               com atendimento delivery no Rio de Janeiro, sob agendamento de segunda a sábado, em janelas das 9h às
-              19h, conforme agenda e cobertura do bairro.
+              19h, conforme agenda e cobertura do bairro. Do iPhone 14 em diante, a troca do vidro traseiro é feita no local, onde você estiver. Do iPhone 11 ao 13, retiramos o aparelho e devolvemos no seu endereço.
             </p>
             <p>
               Consulte o preço por modelo na página de{' '}
               <Link to="/vidro-traseiro-iphone/" className="font-semibold text-lima hover:underline">
                 troca de vidro traseiro de iPhone
               </Link>{' '}
-              antes de agendar. O pagamento pode ser no Pix com desconto ou no cartão em 10x, com o total exibido
+              antes de agendar. O pagamento pode ser no Pix com desconto ou no cartão, em parcelas de 2x a 9x conforme o
+              modelo, com o total exibido
               antes da confirmação.
             </p>
           </div>

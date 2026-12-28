@@ -7,7 +7,7 @@ import { HomePage, HOME_FAQ_ITEMS } from '@/pages/public/HomePage';
 import { ConsertoIphonePage, FAQ as consertoFaq } from '@/pages/seo/ConsertoIphonePage';
 import { TrocaBateriaIphonePage, FAQ as bateriaFaq } from '@/pages/seo/TrocaBateriaIphonePage';
 import { TrocaTelaIphonePage, FAQ as trocaTelaFaq } from '@/pages/seo/TrocaTelaIphonePage';
-import { TrocaVidroIphonePage } from '@/pages/seo/TrocaVidroIphonePage';
+import { TrocaVidroIphonePage, FAQ as trocaVidroFaq } from '@/pages/seo/TrocaVidroIphonePage';
 import { VidroTraseiroIphonePage, FAQ as vidroTraseiroPageFaq } from '@/pages/seo/VidroTraseiroIphonePage';
 import { OutrosDefeitosIphonePage } from '@/pages/seo/OutrosDefeitosIphonePage';
 import { OrientacoesHubPage } from '@/pages/seo/OrientacoesHubPage';
@@ -108,7 +108,7 @@ export function targetSchemas(routeId: PrerenderTarget['routeId'], siteUrl?: str
   if (routeId === 'conserto') return consertoSchemas(meta, siteUrl, consertoFaq);
   if (routeId === 'trocaTela') return trocaTelaSchemas(meta, siteUrl, trocaTelaFaq);
   if (routeId === 'trocaBateria') return bateriaSchemas(meta, siteUrl, bateriaFaq);
-  if (routeId === 'trocaVidro') return vidroSchemas(meta, siteUrl);
+  if (routeId === 'trocaVidro') return vidroSchemas(meta, siteUrl, trocaVidroFaq);
   if (routeId === 'outrosDefeitos')
     return servicePageSchemas('Outros defeitos de iPhone', '/outros-defeitos-iphone/', 'Outros defeitos', meta, siteUrl);
   if (routeId === 'orientacoes') return orientacoesHubSchemas(meta, siteUrl);

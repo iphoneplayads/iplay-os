@@ -167,8 +167,8 @@ export function OrientacaoGuiaPage() {
           <div className="mt-4 max-w-3xl space-y-3 text-base leading-relaxed text-nevoa">
             <p>
               No modelo 100% delivery da iPlay (sem loja física aberta ao público), reparos compatíveis de tela e
-              bateria são feitos no local combinado, e serviços de bancada (vidro frontal, vidro traseiro, Apple Watch
-              e iPad) contam com retirada e devolução agendadas de segunda a sábado, em janelas das 9h às 19h, sem
+              bateria são feitos no local combinado. Do iPhone 14 em diante, a troca do vidro traseiro é feita no local, onde você estiver. Do iPhone 11 ao 13, retiramos o aparelho e devolvemos no seu endereço. Serviços de bancada (vidro frontal, Apple Watch e iPad)
+              contam com retirada e devolução agendadas de segunda a sábado, em janelas das 9h às 19h, sem
               compartilhamento desnecessário de senha quando os testes podem ser feitos junto ao cliente.
             </p>
           </div>

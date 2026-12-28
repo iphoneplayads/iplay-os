@@ -6,6 +6,7 @@ import { SeoHead } from '@/seo/SeoHead';
 import { bateriaSchemas } from '@/seo/schemas';
 import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, SeoLead, Steps } from './components/SeoBlocks';
 import { ServicePriceExplorer } from './ServicePriceExplorer';
+import { StaticBatteryPriceTable } from './components/StaticServicePriceTables';
 
 const STEPS = [
   { n: '01', title: 'Escolha o modelo', text: 'Selecione a família e o modelo do seu iPhone.' },
@@ -76,6 +77,9 @@ export function TrocaBateriaIphonePage() {
           <SeoEyebrow>Preço por modelo</SeoEyebrow>
           <SeoH2>Quanto custa trocar a bateria do seu iPhone?</SeoH2>
           <SeoLead>Valores reais, direto do nosso catálogo — iguais aos do agendamento.</SeoLead>
+          <div className="mt-6">
+            <StaticBatteryPriceTable />
+          </div>
           <div className="mt-6">
             <ServicePriceExplorer
               serviceSlug={SERVICE_SLUGS.battery}

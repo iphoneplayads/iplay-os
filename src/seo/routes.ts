@@ -82,7 +82,7 @@ export const SEO_ROUTES = {
     id: 'trocaVidro',
     title: 'Troca de Vidro de iPhone no Rio de Janeiro | iPlay',
     description:
-      'Quebrou o vidro do iPhone, mas imagem e touch continuam funcionando? Veja como funciona a troca somente do vidro, consulte o preço e agende com a iPlay.',
+      'Quebrou o vidro do iPhone, mas imagem e touch continuam funcionando? Veja quando dá para trocar só o vidro e peça o orçamento à iPlay no Rio de Janeiro.',
     canonicalPath: '/troca-vidro-iphone/',
     robots: 'index,follow',
     ogType: 'website',
@@ -208,7 +208,7 @@ export const SEO_ROUTES = {
     id: 'quantoCusta',
     title: 'Quanto Custa Consertar iPhone no RJ (2026): Tabela de Tela, Bateria e Vidro | iPlay',
     description:
-      'Tabela atualizada de preços de conserto de iPhone no Rio de Janeiro em 2026: valores reais de troca de tela, bateria, vidro frontal e traseiro do iPhone 11 ao 17 Pro Max.',
+      'Tabela atualizada de preços de conserto de iPhone no Rio de Janeiro em 2026: valores reais de troca de tela, bateria e vidro traseiro do iPhone 11 ao 17 Pro Max.',
     canonicalPath: '/quanto-custa-consertar-iphone-rj/',
     robots: 'index,follow',
     ogType: 'website',
@@ -266,7 +266,12 @@ export const SEO_SITEMAP_PATHS: string[] = [
   '/orientacoes/troca-tela-iphone-barra-da-tijuca/',
   '/orientacoes/troca-bateria-iphone-13-rio/',
   '/orientacoes/vidro-traseiro-iphone-14-zona-sul/',
+  // Guias estáticos recuperados (public/orientacoes/<slug>/index.html).
+  '/orientacoes/bateria-iphone-inchada-o-que-fazer/',
+  '/orientacoes/iphone-nao-carrega-o-que-fazer/',
+  '/orientacoes/tela-iphone-com-listras-ou-mancha/',
   '/quanto-custa-consertar-iphone-rj/',
+  '/dados-conserto-iphone-rio/',
   '/conserto-apple-watch/',
   '/conserto-ipad/',
 ];
