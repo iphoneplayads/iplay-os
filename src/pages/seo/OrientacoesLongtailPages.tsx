@@ -270,7 +270,7 @@ export const FAQ_VIDRO14_ZONA_SUL: FaqItem[] = [
   },
   {
     q: 'Quanto custa?',
-    a: 'A partir de R$ 260 no Pix, conforme o modelo (14, 14 Plus, 14 Pro, 14 Pro Max). Preço exato na tabela antes de agendar.',
+    a: 'A partir de R$ 440 no Pix: iPhone 14 e 14 Plus, R$ 440; 14 Pro e 14 Pro Max, R$ 530. Preço exato na tabela antes de agendar.',
   },
   {
     q: 'A câmera e o carregamento sem fio continuam funcionando?',
@@ -291,7 +291,7 @@ export function VidroTraseiro14ZonaSulPage() {
       <p className={LEAD}>
         <strong className="text-gelo">Resposta direta:</strong> do iPhone 14 em diante, a troca do vidro
         traseiro é feita no local, onde você estiver na Zona Sul — sem deixar o aparelho. A iPlay atende de
-        segunda a sábado, das 9h às 19h, com vidro traseiro a partir de R$ 260 no Pix conforme o modelo. Do
+        segunda a sábado, das 9h às 19h, com vidro traseiro a partir de R$ 440 no Pix (iPhone 14 e 14 Plus, R$ 440; 14 Pro e 14 Pro Max, R$ 530). Do
         iPhone 11 ao 13, retiramos o aparelho e devolvemos no seu endereço.
       </p>
 
@@ -316,7 +316,7 @@ export function VidroTraseiro14ZonaSulPage() {
       <section className="mt-10">
         <SeoH2>Preço e agendamento</SeoH2>
         <p className={P}>
-          A partir de R$ 260 no Pix conforme o modelo; o valor exato está em{' '}
+          A partir de R$ 440 no Pix — iPhone 14 e 14 Plus, R$ 440; 14 Pro e 14 Pro Max, R$ 530; o valor exato está em{' '}
           <Link to="/vidro-traseiro-iphone/" className={A}>
             troca de vidro traseiro de iPhone
           </Link>{' '}
