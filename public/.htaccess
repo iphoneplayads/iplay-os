@@ -6,7 +6,7 @@
 #    como /troca-tela-iphone/ e o shell /agendar/ via DirectoryIndex;
 #    /agendar?servico=... redireciona para /agendar/?servico=... pelo mod_dir).
 # 3. Só /admin/* (única rota SPA sem arquivo físico) -> rewrite INTERNO
-#    para /index.html. Qualquer outra URL inexistente -> HTTP 404 real
+#    para /admin/index.html (arquivo próprio, separado da home). Qualquer outra URL inexistente -> HTTP 404 real
 #    com /404.html (ErrorDocument abaixo), sem soft-404.
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -26,7 +26,7 @@
   RewriteRule ^ - [L]
 
   # Fallback SPA restrito ao admin (rotas client-side sem prerender).
-  RewriteRule ^admin(/.*)?$ index.html [L]
+  RewriteRule ^admin(/.*)?$ admin/index.html [L]
 
   # Todo o resto que não existe é 404 de verdade.
   RewriteRule ^ - [R=404,L]

@@ -26,6 +26,10 @@ const FILES = [
     'telas-iphone-comparacao-computador.webp.b64',
     'orientacoes/tela-premium-pro-remanufaturada/telas-iphone-comparacao-computador.webp',
   ],
+  // Prévia home 2027 (2026-12-28): imagens da nova home.
+  ...['logo-iplay','inteiro','quebrado','quebradoCel','telaDeitada','bateria','traseira','costas'].map(
+    (n) => [`home2027-${n}.webp.b64`, `home-2027/img/${n}.webp`],
+  ),
 ];
 
 export function generateBrandAssets(dist) {

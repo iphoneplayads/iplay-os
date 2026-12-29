@@ -1,4 +1,4 @@
-/* iPlay — contagem de conversão sem dado pessoal (v2, 2026-12-28)
+/* iPlay — contagem de conversão sem dado pessoal (v3, 2026-12-28)
    O que faz, e só isso:
    1) Conta clique em link wa.me e em link /agendar, por página (slug).
    2) Acrescenta "[site: <página>]" no fim da mensagem pré-preenchida do
@@ -13,13 +13,13 @@
    footer que persistem entre rotas ganham o rótulo da página atual —
    o [site: ...] antigo é substituído, não duplicado.
    Sem cookie, sem IP, sem user-agent, sem nome/telefone.
-   Instalação: <script src="/iplay-contagem.js?v=2" defer></script> antes de </body> */
+   Instalação: <script src="/iplay-contagem.js?v=3" defer></script> antes de </body> */
 (function () {
   'use strict';
   if (window.__iplayContagem) return; // nunca instala 2x
-  // Mirror /site/ é cópia de preview (noindex): clique de teste lá não
+  // Mirror /site/ e /previa-home/ são cópias de preview (noindex): clique de teste lá não
   // entra na contagem nem ganha carimbo.
-  if (/^\/site(\/|$)/.test(location.pathname)) return;
+  if (/^\/(site|previa-home)(\/|$)/.test(location.pathname)) return;
   var ultimo = {}; // dedupe por evento (clique duplo não conta 2x)
   var agendado = false;
 
