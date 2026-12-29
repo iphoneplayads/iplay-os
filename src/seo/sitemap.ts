@@ -16,12 +16,13 @@ export function isProductionUrl(raw: string | undefined): raw is string {
  */
 export function buildSitemapXml(siteUrl: string | undefined, today = new Date()): string | null {
   if (!isProductionUrl(siteUrl)) return null;
-  // lastmod real da ultima alteracao de conteudo (etapas 4-7, 28/12/2026),
-  // nunca a data do build. Atualizar ao mudar conteudo das paginas.
-  const date = '2026-12-28'; void today;
+  // lastmod real da ultima alteracao de conteudo, nunca a data do build.
+  // Home nova publicada 29/12/2026; demais paginas etapas 4-7, 28/12/2026.
+  void today;
+  const dateFor = (path: string) => (path === '/' ? '2026-12-29' : '2026-12-28');
   const urls = SEO_SITEMAP_PATHS.map(
     (path) =>
-      `  <url>\n    <loc>${siteUrl}${path}</loc>\n    <lastmod>${date}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${path === '/' ? '1.0' : '0.8'}</priority>\n  </url>`,
+      `  <url>\n    <loc>${siteUrl}${path}</loc>\n    <lastmod>${dateFor(path)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${path === '/' ? '1.0' : '0.8'}</priority>\n  </url>`,
   ).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
