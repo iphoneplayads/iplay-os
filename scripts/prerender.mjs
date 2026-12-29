@@ -170,3 +170,15 @@ for (const target of PRERENDER_TARGETS) {
     }
   }
 }
+
+// Home nova em produção (aprovada 28/12/2026): dist/index.html passa a ser
+// a página estática da prévia, com index,follow. /previa-home/ continua
+// noindex até o dono conferir. Rollback: reverter este commit (home React
+// anterior volta) — versão guardada fora do repo pelo agente.
+{
+  const nova = readFileSync(join(root, 'public', 'previa-home', 'index.html'), 'utf8')
+    .replace('<meta name="robots" content="noindex,nofollow" />', '<meta name="robots" content="index,follow" />');
+  if (!nova.includes('content="index,follow"')) throw new Error('prerender: home nova sem index,follow');
+  writeFileSync(join(dist, 'index.html'), nova);
+  console.log('prerender: index.html = home nova (index,follow, canonical raiz, contagem v3)');
+}
