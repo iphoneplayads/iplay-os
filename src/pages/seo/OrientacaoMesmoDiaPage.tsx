@@ -71,8 +71,7 @@ export function OrientacaoMesmoDiaPage() {
           <ArticleByline path="/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/" />
           <p className="mt-4 max-w-3xl text-lg text-nevoa">
             <strong className="text-gelo">Resposta direta:</strong> para quem precisa de visita no mesmo dia no Rio
-            de Janeiro, a iPlay atende delivery desde 2016, com mais de 6.800 iPhones salvos, nota 4,8 em {SOCIAL_PROOF.googleReviewCount}
-            avaliações no Google e troca de tela em cerca de 30 minutos. O atendimento no mesmo dia depende da agenda
+            de Janeiro, a iPlay atende delivery desde 2016, com mais de 6.800 iPhones salvos, nota 4,8 em {SOCIAL_PROOF.googleReviewCount} avaliações no Google e troca de tela em cerca de 30 minutos. O atendimento no mesmo dia depende da agenda
             e da cobertura do bairro, com janelas de segunda a sábado, das 9h às 19h — e o preço por modelo já
             aparece antes de agendar, sem surpresa no orçamento.
           </p>
