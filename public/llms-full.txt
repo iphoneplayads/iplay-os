@@ -20,11 +20,13 @@
 - **Troca do vidro traseiro de iPhone (iPhone 11 ao iPhone 16 Pro Max)**: de R$ 260,00 a R$ 890,00 no Pix (linha iPhone 17 sob consulta).
 - **Conserto de Apple Watch e iPad**: avaliação técnica gratuita pelo WhatsApp com retirada e devolução agendada.
 
-## Regiões Atendidas no Rio de Janeiro
-- **Zona Sul**: Copacabana, Ipanema, Leblon, Botafogo, Flamengo, Laranjeiras, Catete, Glória, Humaitá, Urca, Lagoa, Jardim Botânico, Gávea e São Conrado.
-- **Barra e Jacarepaguá**: Barra da Tijuca, Recreio dos Bandeirantes, Jacarepaguá, Freguesia, Taquara, Pechincha e Vila Valqueire.
-- **Grande Tijuca**: Tijuca, Vila Isabel, Maracanã, Grajaú e Andaraí.
-- **Grande Méier e Zona Norte / Centro**: Méier, Cachambi, Del Castilho, Todos os Santos, Engenho de Dentro, Pilares, Centro e adjacências (69 bairros atendidos; páginas de bairro em https://iplayrio.com.br/bairros/).
+## Regiões Atendidas no Rio de Janeiro (69 no total: 68 bairros + Centro)
+- **Zona Sul (18)**: Copacabana, Leme, Ipanema, Leblon, Lagoa, Jardim Botânico, Gávea, São Conrado, Vidigal, Rocinha, Botafogo, Flamengo, Catete, Glória, Laranjeiras, Cosme Velho, Humaitá e Urca. Página da região: https://iplayrio.com.br/bairros/zona-sul/
+- **Barra, Recreio e Jacarepaguá (18)**: Barra da Tijuca, Recreio dos Bandeirantes, Jacarepaguá, Freguesia, Taquara, Praça Seca, Vila Valqueire, Gardênia Azul, Anil, Pechincha, Tanque, Curicica, Cidade de Deus, Vargem Pequena, Vargem Grande, Camorim, Grumari e Itanhangá. Página da região: https://iplayrio.com.br/bairros/barra-e-jacarepagua/
+- **Grande Méier (22)**: Méier, Cachambi, Engenho de Dentro, Todos os Santos, Pilares, Abolição, Jacaré, Sampaio, Engenho Novo, Lins de Vasconcelos, Riachuelo, Rocha, São Francisco Xavier, Encantado, Água Santa, Piedade, Quintino Bocaiúva, Higienópolis, Maria da Graça, Del Castilho, Inhaúma e Bonsucesso. Página da região: https://iplayrio.com.br/bairros/grande-meier/
+- **Grande Tijuca (10)**: Rio Comprido, São Cristóvão, Tijuca, Alto da Boa Vista, Maracanã, Praça da Bandeira, Vila Isabel, Andaraí, Grajaú e Estácio. Página da região: https://iplayrio.com.br/bairros/grande-tijuca/
+- **Centro (separado dos 69 bairros)**: Centro do Rio e entorno das avenidas Rio Branco e Presidente Vargas, Cinelândia, Castelo e Praça Mauá. Página: https://iplayrio.com.br/bairros/centro/
+- **Todos os bairros**: https://iplayrio.com.br/bairros/
 
 ## Páginas Principais e Tabelas Completas
 - [Início](https://iplayrio.com.br/): Apresentação, diferenciais e agendamento online
@@ -36,6 +38,8 @@
 - [Conserto de Apple Watch](https://iplayrio.com.br/conserto-apple-watch/): Troca de vidro, display OLED e bateria com retirada e entrega
 - [Conserto de iPad](https://iplayrio.com.br/conserto-ipad/): Troca de vidro, tela, bateria e reparo em placa
 - [Quanto Custa Consertar iPhone no RJ (2026)](https://iplayrio.com.br/quanto-custa-consertar-iphone-rj/): Tabela consolidada de preços e comparativo
+- [Sobre a iPlay](https://iplayrio.com.br/sobre/): Quem somos, como trabalhamos e dados da empresa
+- [Política de Privacidade](https://iplayrio.com.br/politica-de-privacidade/): Dados coletados, fornecedores e seus direitos
 - [Bairros Atendidos no RJ](https://iplayrio.com.br/bairros/): Cobertura detalhada em 69 bairros do Rio de Janeiro
 - [Outros defeitos de iPhone no RJ](https://iplayrio.com.br/outros-defeitos-iphone/): iPhone não carrega, não liga, áudio e câmeras — diagnóstico e orçamento grátis
 - [Orientações sobre reparos de iPhone](https://iplayrio.com.br/orientacoes/): Guias sobre bateria, telas e delivery

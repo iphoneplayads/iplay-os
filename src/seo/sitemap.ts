@@ -16,7 +16,9 @@ export function isProductionUrl(raw: string | undefined): raw is string {
  */
 export function buildSitemapXml(siteUrl: string | undefined, today = new Date()): string | null {
   if (!isProductionUrl(siteUrl)) return null;
-  const date = today.toISOString().slice(0, 10);
+  // lastmod real da ultima alteracao de conteudo (etapas 4-7, 28/12/2026),
+  // nunca a data do build. Atualizar ao mudar conteudo das paginas.
+  const date = '2026-12-28'; void today;
   const urls = SEO_SITEMAP_PATHS.map(
     (path) =>
       `  <url>\n    <loc>${siteUrl}${path}</loc>\n    <lastmod>${date}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${path === '/' ? '1.0' : '0.8'}</priority>\n  </url>`,
