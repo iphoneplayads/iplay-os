@@ -110,8 +110,7 @@ export function OrientacaoVidroTraseiroPage() {
                 agendar
               </Link>{' '}
               ou pelo WhatsApp (21) 98004-7779 — o técnico confirma a solução, a peça e o orçamento antes do reparo.
-              A iPlay atende delivery no Rio desde 2016, com mais de 6.800 iPhones salvos e nota 4,8 em {SOCIAL_PROOF.googleReviewCount}
-              avaliações no Google.
+              A iPlay atende delivery no Rio desde 2016, com mais de 6.800 iPhones salvos e nota 4,8 em {SOCIAL_PROOF.googleReviewCount} avaliações no Google.
             </p>
           </div>
         </section>
