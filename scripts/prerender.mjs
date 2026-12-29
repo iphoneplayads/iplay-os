@@ -134,6 +134,19 @@ for (const target of PRERENDER_TARGETS) {
   console.log('prerender: agendar/index.html (shell com head próprio, noindex)');
 }
 
+// /admin: shell próprio (separado do index.html da home, 2026-12-28).
+// A troca da home não pode derrubar o painel: .htaccess reescreve
+// /admin/* para admin/index.html, nunca para a home.
+{
+  let html = base;
+  html = html.replace(/<title>.*?<\/title>/, '<title>iPlay OS — Admin</title>');
+  html = html.replace('</head>', '    <meta name="robots" content="noindex,nofollow" />\n  </head>');
+  const outPath = join(dist, 'admin', 'index.html');
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, html);
+  console.log('prerender: admin/index.html (shell próprio, noindex)');
+}
+
 // Páginas estáticas que reusam o CSS do app (watch/iPad/tabela de preços)
 // apontam para /assets/index-<hash>.css de um build antigo; sem reescrever
 // para o hash DESTE build, o deploy entrega essas páginas sem estilo.
