@@ -231,6 +231,24 @@ export const SEO_ROUTES = {
     robots: 'index,follow',
     ogType: 'website',
   },
+  sobre: {
+    id: 'sobre',
+    title: 'Sobre a iPlay | Conserto de iPhone delivery no Rio',
+    description:
+      'Conheça a iPlay, assistência técnica independente de iPhone que atende em casa ou no trabalho no Rio de Janeiro desde 2016.',
+    canonicalPath: '/sobre/',
+    robots: 'index,follow',
+    ogType: 'website',
+  },
+  privacidade: {
+    id: 'privacidade',
+    title: 'Política de privacidade | iPlay',
+    description:
+      'Veja quais dados a iPlay coleta no agendamento, para que usa, com quem compartilha e como pedir acesso, correção ou exclusão.',
+    canonicalPath: '/politica-de-privacidade/',
+    robots: 'index,follow',
+    ogType: 'website',
+  },
   bairros: {
     id: 'bairros',
     title: 'Conserto de iPhone nos Bairros do Rio de Janeiro | iPlay',
@@ -274,4 +292,6 @@ export const SEO_SITEMAP_PATHS: string[] = [
   '/dados-conserto-iphone-rio/',
   '/conserto-apple-watch/',
   '/conserto-ipad/',
+  '/sobre/',
+  '/politica-de-privacidade/',
 ];

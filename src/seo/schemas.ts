@@ -177,8 +177,8 @@ export function breadcrumbSchema(items: Array<{ name: string; url?: string }>): 
  */
 export const ARTICLE_DATES: Record<string, { published: string; modified: string }> = {
   '/orientacoes/tela-premium-pro-remanufaturada/': { published: '2026-12-08', modified: '2026-12-08' },
-  '/orientacoes/bateria-descarregando-rapido/': { published: '2026-12-08', modified: '2026-12-08' },
-  '/orientacoes/assistencia-delivery-rj/': { published: '2026-12-08', modified: '2026-12-08' },
+  '/orientacoes/bateria-descarregando-rapido/': { published: '2026-12-08', modified: '2026-12-28' },
+  '/orientacoes/assistencia-delivery-rj/': { published: '2026-12-08', modified: '2026-12-28' },
   '/orientacoes/assistencia-tecnica-iphone-rj-guia/': { published: '2026-12-08', modified: '2026-12-28' },
   '/orientacoes/conserto-iphone-delivery-mesmo-dia-rj/': { published: '2026-12-08', modified: '2026-12-08' },
   '/orientacoes/vidro-traseiro-ou-carcaca-iphone/': { published: '2026-12-08', modified: '2026-12-28' },
@@ -400,6 +400,25 @@ export function orientacoesHubSchemas(
     breadcrumbSchema([
       { name: 'Início', url: `${base}/` },
       { name: 'Orientações', url },
+    ]),
+  ];
+}
+
+/** Página institucional simples (/sobre/, /politica-de-privacidade/): WebPage + breadcrumb. */
+export function simplePageSchemas(
+  path: string,
+  crumb: string,
+  meta: PageMetaInput,
+  siteUrl?: string,
+): Array<Record<string, unknown>> {
+  const base = baseUrl(siteUrl);
+  const url = `${base}${path}`;
+  return [
+    localBusinessSchema(),
+    webPageSchema({ name: meta.title, url, description: meta.description }),
+    breadcrumbSchema([
+      { name: 'Início', url: `${base}/` },
+      { name: crumb, url },
     ]),
   ];
 }

@@ -27,6 +27,7 @@ import { OrientacaoMesmoDiaPage } from '@/pages/seo/OrientacaoMesmoDiaPage';
 import { OrientacaoVidroTraseiroPage } from '@/pages/seo/OrientacaoVidroTraseiroPage';
 import { OrientacaoVidroTraseiroTrincadoPage } from '@/pages/seo/OrientacaoVidroTraseiroTrincadoPage';
 import { TrocaBateria13RioPage, TrocaTelaBarraPage, VidroTraseiro14ZonaSulPage } from '@/pages/seo/OrientacoesLongtailPages';
+import { PrivacidadePage, SobrePage } from '@/pages/seo/SobrePrivacidadePages';
 import { useMemo } from 'react';
 import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
@@ -254,6 +255,12 @@ export function App() {
                   </PublicLayout>
                 }
               />
+            ))}
+            {['/sobre', '/sobre/'].map((path) => (
+              <Route key={path} path={path} element={<PublicLayout wide><SobrePage /></PublicLayout>} />
+            ))}
+            {['/politica-de-privacidade', '/politica-de-privacidade/'].map((path) => (
+              <Route key={path} path={path} element={<PublicLayout wide><PrivacidadePage /></PublicLayout>} />
             ))}
             <Route
               path="/admin/login"

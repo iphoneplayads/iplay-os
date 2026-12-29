@@ -511,6 +511,13 @@ export function BookingPage() {
       {flow.step === 'customer' && (
         <BookingStep title="Seus dados" hint="Etapa 5 — poucos campos, direto ao ponto.">
           <CustomerForm value={flow.customer} errors={formErrors} onChange={flow.setCustomer} />
+          <p className="mt-3 text-xs leading-relaxed text-cinza">
+            Usamos seus dados para agendar e realizar o atendimento. Veja a{' '}
+            <a href="/politica-de-privacidade/" target="_blank" rel="noreferrer" className="font-semibold text-lima hover:underline">
+              Política de privacidade
+            </a>
+            .
+          </p>
           <div className="mt-4 grid grid-cols-2 gap-2">
             <Button variant="secondary" onClick={() => flow.setStep('price')}>Voltar</Button>
             <Button

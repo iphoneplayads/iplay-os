@@ -35,9 +35,8 @@ export function Header() {
 }
 
 /**
- * Rodapé único (Etapa 5.1) — mesmo conteúdo nas páginas React e nas
- * estáticas (public/). Sem "Sobre" e sem "Política de privacidade"
- * até essas páginas existirem (etapa 7). Páginas estáticas
+ * Rodapé único (Etapa 5.1 + links da etapa 7) — mesmo conteúdo nas
+ * páginas React e nas estáticas (public/). Páginas estáticas
  * (Apple Watch, iPad, tabela de preços, bairros) vão com <a> normal,
  * fora do router, para o servidor entregar o HTML delas.
  */
@@ -79,6 +78,8 @@ export function Footer() {
           <nav aria-label="Empresa">
             <p className={FOOTER_HEADING}>Empresa</p>
             <div className="mt-3">
+              <Link to="/sobre/" className={FOOTER_LINK}>Sobre a iPlay</Link>
+              <Link to="/politica-de-privacidade/" className={FOOTER_LINK}>Política de privacidade</Link>
               <a href={SOCIAL_PROOF.googleReviewsUrl} target="_blank" rel="noreferrer" className={FOOTER_LINK}>
                 Avaliações no Google
               </a>

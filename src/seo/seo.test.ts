@@ -125,6 +125,8 @@ describe('SEO fundação', () => {
       '/dados-conserto-iphone-rio/',
       '/conserto-apple-watch/',
       '/conserto-ipad/',
+      '/sobre/',
+      '/politica-de-privacidade/',
     ]);
     const xml = buildSitemapXml('https://www.iplay.example') ?? '';
     assert.ok(!xml.includes('/admin') && !xml.includes('/agendar'));
@@ -176,7 +178,7 @@ describe('SEO landings 2A/2B', () => {
     assert.equal(SEO_ROUTES.orientacaoVidroTraseiroTrincado.ogType, 'article');
   });
 
-  it('sitemap contém as 25 URLs e nada futuro', () => {
+  it('sitemap contém as 27 URLs e nada futuro', () => {
     assert.deepEqual(SEO_SITEMAP_PATHS, [
       '/',
       '/conserto-iphone/',
@@ -203,6 +205,8 @@ describe('SEO landings 2A/2B', () => {
       '/dados-conserto-iphone-rio/',
       '/conserto-apple-watch/',
       '/conserto-ipad/',
+      '/sobre/',
+      '/politica-de-privacidade/',
     ]);
     const xml = buildSitemapXml('https://www.iplay.example') ?? '';
     assert.ok(!xml.includes('/admin') && !xml.includes('/agendar') && !xml.includes('blog'));
