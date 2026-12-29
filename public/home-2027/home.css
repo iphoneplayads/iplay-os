@@ -298,4 +298,11 @@ h1{font-size:clamp(4.6rem,min(9.6vw,14.4vh),10.5rem)}h1 .r{font-size:.42em}
 @media(min-width:900px) and (max-width:1279px){.rio{margin-top:-110px}.lua{transform:translate(194px,-190px)}h1{font-size:clamp(4.6rem,min(8.6vw,14.4vh),10.5rem)}}
 @media(min-width:900px) and (max-width:1399px){.corc{--k:.8;--recuo:84px}.hero .txt{--recuo:84px}}
 @media(min-width:1600px){.corc{--k:1.15;--recuo:0px}.hero .txt{--recuo:0px}}
+/* WhatsApp fixo do computador: entra quando o botão do topo sai da tela */
+.zapfixo{position:fixed;z-index:49;right:28px;bottom:28px;padding:0 26px 0 22px;background:var(--lima);color:var(--tinta);box-shadow:0 0 0 3px var(--tinta);opacity:0;visibility:hidden;translate:0 24px;transition:transform .25s var(--mola),opacity .25s,translate .45s var(--mola),visibility 0s .3s}
+.zapfixo.on{opacity:1;visibility:visible;translate:0 0;transition:transform .25s var(--mola),opacity .25s,translate .45s var(--mola)}
+.zapfixo .balao{bottom:calc(100% + 18px);right:0;transform-origin:calc(100% - 40px) calc(100% + 8px);background:var(--gelo);color:var(--tinta);box-shadow:0 0 0 3px var(--tinta)}.zapfixo .balao::after{bottom:-6px;right:34px;box-shadow:3px 3px 0 var(--tinta)}
+/* linha pequena do topo, dentro do H1 */
+.hero h1{margin-top:0}h1 .quem{font:700 1rem/1.5 var(--texto);letter-spacing:normal;margin-bottom:8px}h1 .quem .so{display:inline}
+@media(max-width:899px){h1 .quem{font-size:min(1rem,3.950vw)}}@media(min-width:900px){h1 .quem{font-size:1.125rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bonde,*,*::before,*::after{animation:none!important;transition:none!important}}
