@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { SOCIAL_PROOF } from '@/config/app';
 import { Link } from 'react-router-dom';
 import { SEO_CONFIG } from '@/seo/config';
 import { SEO_ROUTES } from '@/seo/routes';
@@ -9,7 +10,7 @@ import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, ArticleByline } from './co
 /**
  * Guia de escolha de assistência — portado do iplayrio.com (2026-12-08).
  * Fatos corrigidos no porte (não copiados do .com): contagem de
- * avaliações desatualizada → 126; horário antigo → seg–sáb 9h–19h;
+ * avaliações → fonte única SOCIAL_PROOF; horário antigo → seg–sáb 9h–19h;
  * rótulo de parcelamento antigo → rótulo decidido (Pix com desconto;
  * no cartão, 10x com o total exibido).
  */
@@ -17,7 +18,7 @@ import { Breadcrumbs, Faq, SeoCta, SeoEyebrow, SeoH2, ArticleByline } from './co
 export const FAQ = [
   {
     q: 'Como saber se uma assistência técnica de iPhone no RJ é confiável?',
-    a: 'Verifique se a empresa possui CNPJ ativo e histórico verificável (a iPlay opera sob o CNPJ 23.683.100/0001-65 desde 2016), avaliações públicas consistentes no Google Maps (nota 4,8 em 126 avaliações), tabela de preços transparente antes do serviço e garantia formal por escrito.',
+    a: `Verifique se a empresa possui CNPJ ativo e histórico verificável (a iPlay opera sob o CNPJ 23.683.100/0001-65 desde 2016), avaliações públicas consistentes no Google Maps (nota 4,8 em ${SOCIAL_PROOF.googleReviewCount} avaliações), tabela de preços transparente antes do serviço e garantia formal por escrito.`,
   },
   {
     q: 'Vale a pena escolher assistência técnica de iPhone delivery no Rio de Janeiro?',
@@ -75,7 +76,7 @@ export function OrientacaoGuiaPage() {
             critérios objetivos: CNPJ ativo e histórico, preço fechado antes do reparo, distinção clara entre telas
             (Premium, Pro e Original Remanufaturada), garantia formal por escrito, reputação verificável no Google Maps
             e logística delivery transparente. A iPlay atua no RJ desde 2016 (CNPJ 23.683.100/0001-65), com nota 4,8 em
-            126 avaliações no Google e atendimento 100% delivery sob agendamento de segunda a sábado, em janelas das
+            {SOCIAL_PROOF.googleReviewCount} avaliações no Google e atendimento 100% delivery sob agendamento de segunda a sábado, em janelas das
             9h às 19h.
           </p>
         </section>
@@ -158,7 +159,7 @@ export function OrientacaoGuiaPage() {
           <div className="mt-4 max-w-3xl space-y-3 text-base leading-relaxed text-nevoa">
             <p>
               Consulte a nota média e os comentários verificados no Perfil da Empresa no Google. A iPlay mantém nota
-              4,8 de 5 estrelas com 126 avaliações públicas no Google Maps.
+              4,8 de 5 estrelas com {SOCIAL_PROOF.googleReviewCount} avaliações públicas no Google Maps.
             </p>
           </div>
         </section>
