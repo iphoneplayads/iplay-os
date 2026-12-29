@@ -49,6 +49,8 @@ h2{font-size:clamp(3.1rem,8.6vw,7.25rem);line-height:.9}
 @keyframes bonde{from{offset-distance:4%}to{offset-distance:93%}}
 .bonde{offset-rotate:0deg;offset-distance:55%}#bondec{offset-path:path("M-16 146Q170 188 360 174")}@media(min-width:560px) and (max-width:899px){.cel{display:none}.pc{display:block;height:900px;bottom:130px}}
 #bondep{offset-path:path("M706 474Q1040 520 1322 280")}.cena #bondep{animation:bondep 15s linear infinite alternate}@keyframes bondep{0%{offset-distance:2%;animation-timing-function:ease-in}10%{offset-distance:4%}38%{offset-distance:24%}48%{offset-distance:74%}90%{offset-distance:93%;animation-timing-function:ease-out}100%{offset-distance:95%}}
+@media(min-width:900px) and (max-width:1279px){.cena #bondep{animation-name:bondeq}}@keyframes bondeq{0%{offset-distance:46%}30%{offset-distance:70%}100%{offset-distance:95%}}
+@media(min-width:431px) and (max-width:559px){.aparelho{margin-top:108px!important}}
 .quem{font-weight:700;font-size:1rem}
 h1{font-size:clamp(3.55rem,18.4vw,6.4rem);line-height:.84;letter-spacing:-.05em;margin-top:8px}
 h1 span{display:block}h1 .r{font-size:.475em;line-height:.98;letter-spacing:-.035em;margin-top:.42em}
@@ -126,6 +128,18 @@ h1 a{text-decoration:none}
 .todos table{width:100%;border-collapse:collapse;margin:6px 0 26px;font-size:.9375rem}.todos th,.todos td{text-align:left;padding:10px 12px 10px 0;vertical-align:top;border-top:1px solid #1d2822}.todos thead th{color:#b9c2bc;font-weight:500}.todos tbody th{font-weight:700;white-space:nowrap}.todos td b{white-space:nowrap;color:var(--lima)}.todos td small{display:block;color:#b9c2bc;font-size:.8125rem}
 @media(max-width:899px){.frontal a{grid-template-columns:1fr!important;gap:8px!important}}
 @media(max-width:699px){.todos thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.todos table,.todos tbody,.todos tr,.todos td,.todos tbody th{display:block}.todos tr{padding:18px 0 12px;border-top:1px solid #2c3932}.todos tbody th{font:800 1.375rem/1 var(--titulo);letter-spacing:-.02em;border:0;padding:0 0 6px}.todos td{display:grid;grid-template-columns:1fr auto;gap:0 12px;border:0;padding:6px 0;text-align:right}.todos td::before{content:attr(data-l);text-align:left;grid-row:1/3}.todos td b{font-size:1.0625rem}}
+
+/* balão do WhatsApp */
+.acao .b3,.doca .z{position:relative}.acao{position:relative;z-index:8}
+.balao{position:absolute;box-sizing:border-box;height:42px;width:var(--w,64px);border-radius:21px;font:700 .9375rem/42px var(--texto);letter-spacing:0;text-align:center;white-space:nowrap;opacity:0;visibility:hidden;scale:.3;transition:scale .45s var(--mola),opacity .2s,visibility 0s .3s,width .4s cubic-bezier(.3,1.2,.4,1)}
+.balao.on{opacity:1;visibility:inherit;scale:1;transition:scale .45s var(--mola),opacity .15s,width .4s cubic-bezier(.3,1.2,.4,1)}
+.balao::after{content:"";position:absolute;width:15px;height:15px;border-radius:3px;background:inherit;rotate:45deg}
+.balao em{position:absolute;inset:0;font-style:normal;opacity:0;translate:0 7px;transition:opacity .15s,translate .3s var(--mola)}.balao em.on{opacity:1;translate:0 0;transition-delay:.12s}
+.balao u{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5px;opacity:0;text-decoration:none}.balao u.on{opacity:1}
+.balao u b{width:7px;height:7px;border-radius:50%;background:currentColor;animation:digita .9s ease-in-out infinite}.balao u b:nth-child(2){animation-delay:.14s}.balao u b:nth-child(3){animation-delay:.28s}@keyframes digita{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+.acao .balao{top:calc(100% + 13px);right:0;transform-origin:calc(100% - 30px) -8px;background:var(--tinta);color:var(--lima)}.acao .balao::after{top:-4px;right:22px}
+.doca .balao{bottom:calc(100% + 19px);right:-3px;transform-origin:calc(100% - 30px) calc(100% + 8px);background:var(--lima);color:var(--tinta);box-shadow:0 0 0 3px var(--tinta)}.doca .balao::after{bottom:-6px;right:22px;box-shadow:3px 3px 0 var(--tinta)}
+.fala svg{animation:chama .7s ease-in-out}@keyframes chama{20%{transform:rotate(-16deg) scale(1.15)}45%{transform:rotate(13deg) scale(1.15)}70%{transform:rotate(-7deg)}}
 
 /* jornada */
 .jornada{background:var(--lima);padding-top:84px}
@@ -248,7 +262,7 @@ footer{padding-bottom:108px}}
 .hero .txt{padding-top:clamp(112px,16.5vh,170px);padding-bottom:190px}
 h1{font-size:clamp(4.6rem,min(9.6vw,14.4vh),10.5rem)}h1 .r{font-size:.42em}
 .quem{font-size:1.125rem}.hero .lead{font-size:1.25rem;margin-top:20px}
-.acao{margin-top:28px;max-width:none}.acao .b1{flex:none;padding:0 32px}.acao .b3{width:auto;padding:0 28px}.acao .b3 span{position:static;width:auto;height:auto;clip-path:none}
+.acao .balao{right:auto;left:0;transform-origin:40px -8px}.acao .balao::after{right:auto;left:33px}.acao{margin-top:28px;max-width:none}.acao .b1{flex:none;padding:0 32px}.acao .b3{width:auto;padding:0 28px}.acao .b3 span{position:static;width:auto;height:auto;clip-path:none}
 .aparelho{width:min(35vw,54vh,520px);margin:clamp(108px,15vh,150px) auto -400px}
 .dica{bottom:44%}
 .hero .ondas{margin-top:-120px}
