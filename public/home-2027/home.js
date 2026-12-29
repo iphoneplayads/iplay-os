@@ -72,6 +72,22 @@
   /* Confiança: cada quadro se monta quando entra na tela */
   if (!calmo) { const monta = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { monta.unobserve(e.target); e.target.classList.remove('espera'); } }), { threshold: .35 }); $$('.cenario').forEach(c => { c.classList.add('espera'); monta.observe(c); }); }
 
+  /* Balão do WhatsApp: três falas, no botão que estiver na tela; para depois de quatro rodadas ou do toque */
+  if (!calmo) {
+    const FALAS = ['Fale com um especialista agora', 'Quero um orçamento agora', 'Quero um orçamento grátis'], pausa = ms => new Promise(r => setTimeout(r, ms));
+    let chega = false;
+    const monta = a => { const i = document.createElement('i'); i.className = 'balao'; i.setAttribute('aria-hidden', 'true'); i.innerHTML = '<u><b></b><b></b><b></b></u>' + FALAS.map(f => `<em>${f}</em>`).join(''); a.append(i); a.addEventListener('click', () => { chega = true; i.classList.remove('on'); });
+      const m = document.createRange(), [pontos, ...falas] = i.children;
+      return { a, i, mostra(n) { [...i.children].forEach(e => e.classList.remove('on')); (n < 0 ? pontos : falas[n]).classList.add('on'); let w = 64; if (n >= 0) { m.selectNodeContents(falas[n]); w = Math.ceil(m.getBoundingClientRect().width / (i.classList.contains('on') ? 1 : .3)) + 34; } i.style.setProperty('--w', w + 'px'); } }; };
+    const topo = monta($('.acao .b3')), barra = monta($('.doca .z'));
+    const daVez = () => { if (document.hidden || chega) return null; if (innerWidth < 900 && $('#doca').classList.contains('on')) return barra; const r = topo.a.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 50 ? topo : null; };
+    (async () => { await pausa(2200);
+      for (let volta = 0; volta < 4 && !chega;) { const b = daVez(); if (!b) { await pausa(500); continue; }
+        let ok = true; b.a.classList.add('fala');
+        for (let n = 0; n < FALAS.length && ok; n++) { b.mostra(-1); b.i.classList.add('on'); await pausa(850); b.mostra(n); for (let t = 0; t < 14 && ok; t++) { await pausa(200); ok = daVez() === b; } }
+        b.i.classList.remove('on'); b.a.classList.remove('fala'); if (ok) { volta++; await pausa(9000); } else await pausa(700); } })();
+  }
+
   /* Rolagem: ondas em sentidos opostos, caminho da jornada, ilha e doca */
   const ondas = $$('.ondas').map(o => [o, [...o.children]]), via = $('#via'), ps = [...via.querySelectorAll('.p')], acao = $('#acao'), roda = $('#roda'), fim = $('#fim'), doca = $('#doca'), vivo = $('#vivo'), ilha = $('#ilha');
   let pede = 0;
