@@ -72,24 +72,24 @@
   /* Confiança: cada quadro se monta quando entra na tela */
   if (!calmo) { const monta = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { monta.unobserve(e.target); e.target.classList.remove('espera'); } }), { threshold: .35 }); $$('.cenario').forEach(c => { c.classList.add('espera'); monta.observe(c); }); }
 
-  /* Balão do WhatsApp: três falas, no botão que estiver na tela; para depois de quatro rodadas ou do toque */
+  /* Balão do WhatsApp: uma fala por vez no botão que estiver na tela, a cada 20 segundos; para depois de 12 falas ou do toque */
   if (!calmo) {
     const FALAS = ['Fale com um especialista agora', 'Quero um orçamento agora', 'Quero um orçamento grátis'], pausa = ms => new Promise(r => setTimeout(r, ms));
     let chega = false;
     const monta = a => { const i = document.createElement('i'); i.className = 'balao'; i.setAttribute('aria-hidden', 'true'); i.innerHTML = '<u><b></b><b></b><b></b></u>' + FALAS.map(f => `<em>${f}</em>`).join(''); a.append(i); a.addEventListener('click', () => { chega = true; i.classList.remove('on'); });
       const m = document.createRange(), [pontos, ...falas] = i.children;
       return { a, i, mostra(n) { [...i.children].forEach(e => e.classList.remove('on')); (n < 0 ? pontos : falas[n]).classList.add('on'); let w = 64; if (n >= 0) { m.selectNodeContents(falas[n]); w = Math.ceil(m.getBoundingClientRect().width / (i.classList.contains('on') ? 1 : .3)) + 34; } i.style.setProperty('--w', w + 'px'); } }; };
-    const topo = monta($('.acao .b3')), barra = monta($('.doca .z'));
-    const daVez = () => { if (document.hidden || chega) return null; if (innerWidth < 900 && $('#doca').classList.contains('on')) return barra; const r = topo.a.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 50 ? topo : null; };
+    const topo = monta($('.acao .b3')), barra = monta($('.doca .z')), fixo = monta($('#zapfixo'));
+    const daVez = () => { if (document.hidden || chega) return null; if (innerWidth < 900 && $('#doca').classList.contains('on')) return barra; if ($('#zapfixo').classList.contains('on')) return innerWidth < 900 ? null : fixo; const r = topo.a.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 50 ? topo : null; };
     (async () => { await pausa(2200);
-      for (let volta = 0; volta < 4 && !chega;) { const b = daVez(); if (!b) { await pausa(500); continue; }
-        let ok = true; b.a.classList.add('fala');
-        for (let n = 0; n < FALAS.length && ok; n++) { b.mostra(-1); b.i.classList.add('on'); await pausa(850); b.mostra(n); for (let t = 0; t < 14 && ok; t++) { await pausa(200); ok = daVez() === b; } }
-        b.i.classList.remove('on'); b.a.classList.remove('fala'); if (ok) { volta++; await pausa(9000); } else await pausa(700); } })();
+      for (let n = 0; n < 12 && !chega;) { const b = daVez(); if (!b) { await pausa(500); continue; }
+        b.a.classList.add('fala'); b.mostra(-1); b.i.classList.add('on'); await pausa(850); b.mostra(n % FALAS.length);
+        let t = 0; while (t < 30 && !chega && daVez() === b) { await pausa(200); t++; }
+        b.i.classList.remove('on'); b.a.classList.remove('fala'); if (t < 10) { await pausa(2500); continue; } n++; await pausa(13000); } })();
   }
 
   /* Rolagem: ondas em sentidos opostos, caminho da jornada, ilha e doca */
-  const ondas = $$('.ondas').map(o => [o, [...o.children]]), via = $('#via'), ps = [...via.querySelectorAll('.p')], acao = $('#acao'), roda = $('#roda'), fim = $('#fim'), doca = $('#doca'), vivo = $('#vivo'), ilha = $('#ilha');
+  const ondas = $$('.ondas').map(o => [o, [...o.children]]), via = $('#via'), ps = [...via.querySelectorAll('.p')], acao = $('#acao'), roda = $('#roda'), fim = $('#fim'), doca = $('#doca'), vivo = $('#vivo'), ilha = $('#ilha'), zapTopo = $('.acao .b3'), zapFixo = $('#zapfixo');
   let pede = 0;
 
   /* Carrinho: segue a pista da jornada junto com a rolagem e vira nas curvas */
@@ -107,7 +107,7 @@
   const rola = () => { pede = 0; if (!calmo && scrollY < innerHeight * 1.6) planos.forEach(p => p.style.transform = `translateY(${(scrollY * p.dataset.v).toFixed(1)}px)`); const h = innerHeight, per = innerWidth >= 900 ? 420 : 240;
     if (!calmo) for (const [o, f] of ondas) { const r = o.getBoundingClientRect(); if (r.bottom > -40 && r.top < h + 40) f.forEach((i, k) => { i.style.transform = `translate3d(${((r.top * (k % 2 ? .3 : -.3) + k * per * .37) % per).toFixed(1)}px,0,0)`; }); }
     const v = via.getBoundingClientRect(); alvoCarro = calmo ? 1.045 : prende((h * .58 - v.top) / v.height, .03, 1.045); if (v.bottom > -200 && v.top < h + 200 && !dirige) dirige = requestAnimationFrame(guia);
-    const passou = acao.getBoundingClientRect().bottom < 4, f = fim.getBoundingClientRect(); const dd = passou && f.top > h * .55; doca.classList.toggle('on', dd); ilha.classList.toggle('mini', dd);
+    const passou = acao.getBoundingClientRect().bottom < 4, f = fim.getBoundingClientRect(); const dd = passou && f.top > h * .55; doca.classList.toggle('on', dd); ilha.classList.toggle('mini', dd); const zt = zapTopo.getBoundingClientRect(); zapFixo.classList.toggle('on', h > 0 && innerWidth >= 900 && (zt.bottom < 100 || zt.top > h - 30));
     const vv = mexeu && roda.getBoundingClientRect().bottom < h * .5 && f.top > h * .55; vivo.classList.toggle('on', vv); ilha.classList.toggle('larga', vv); };
   addEventListener('scroll', () => { if (!pede) pede = requestAnimationFrame(rola); }, { passive: true }); addEventListener('resize', rola); rola();
 }
