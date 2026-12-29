@@ -61,7 +61,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomeRoute />} />
             <Route path="/agendar" element={
-                <PublicLayout>
+                <PublicLayout wide>
                   <SeoHead meta={SEO_ROUTES.agendar} />
                   <BookingPage />
                 </PublicLayout>
