@@ -16,6 +16,16 @@ const FILES = [
   ['iphone-repaired.webp.b64', 'brand/iphone-repaired.webp'],
   ['iphone-repaired-640.webp.b64', 'brand/iphone-repaired-640.webp'],
   ['favicon.ico.b64', 'favicon.ico'],
+  // Guia de telas (2026-12-28): comparação Premium × Pro × Original
+  // Remanufaturada, no local de assets do próprio guia.
+  [
+    'telas-iphone-comparacao-celular.webp.b64',
+    'orientacoes/tela-premium-pro-remanufaturada/telas-iphone-comparacao-celular.webp',
+  ],
+  [
+    'telas-iphone-comparacao-computador.webp.b64',
+    'orientacoes/tela-premium-pro-remanufaturada/telas-iphone-comparacao-computador.webp',
+  ],
 ];
 
 export function generateBrandAssets(dist) {

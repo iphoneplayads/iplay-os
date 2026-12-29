@@ -176,7 +176,7 @@ export function breadcrumbSchema(items: Array<{ name: string; url?: string }>): 
  * só por mudança de schema/rodapé.
  */
 export const ARTICLE_DATES: Record<string, { published: string; modified: string }> = {
-  '/orientacoes/tela-premium-pro-remanufaturada/': { published: '2026-12-08', modified: '2026-12-08' },
+  '/orientacoes/tela-premium-pro-remanufaturada/': { published: '2026-12-08', modified: '2026-12-28' },
   '/orientacoes/bateria-descarregando-rapido/': { published: '2026-12-08', modified: '2026-12-28' },
   '/orientacoes/assistencia-delivery-rj/': { published: '2026-12-08', modified: '2026-12-28' },
   '/orientacoes/assistencia-tecnica-iphone-rj-guia/': { published: '2026-12-08', modified: '2026-12-28' },

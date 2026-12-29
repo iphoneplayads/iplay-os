@@ -68,7 +68,7 @@ describe('SEO fundação', () => {
     assert.deepEqual(article['author'], { '@id': LOCAL_BUSINESS_ID });
     assert.deepEqual(article['publisher'], { '@id': LOCAL_BUSINESS_ID });
     assert.equal(article['datePublished'], '2026-12-08');
-    assert.equal(article['dateModified'], '2026-12-08');
+    assert.equal(article['dateModified'], '2026-12-28');
     const direct = articleSchema({
       headline: 'h', url: 'https://iplayrio.com.br/orientacoes/x/', description: 'd',
       path: '/orientacoes/sem-data-conhecida/',
