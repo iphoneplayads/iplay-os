@@ -19,8 +19,9 @@ import { OrientacaoMesmoDiaPage, FAQ as mesmoDiaFaq } from '@/pages/seo/Orientac
 import { OrientacaoVidroTraseiroPage, FAQ as vidroTraseiroFaq } from '@/pages/seo/OrientacaoVidroTraseiroPage';
 import { OrientacaoVidroTraseiroTrincadoPage } from '@/pages/seo/OrientacaoVidroTraseiroTrincadoPage';
 import { FAQ_BATERIA_13, FAQ_TELA_BARRA, FAQ_VIDRO14_ZONA_SUL, TrocaBateria13RioPage, TrocaTelaBarraPage, VidroTraseiro14ZonaSulPage } from '@/pages/seo/OrientacoesLongtailPages';
+import { PrivacidadePage, SobrePage } from '@/pages/seo/SobrePrivacidadePages';
 import { SEO_ROUTES, type SeoRouteMeta } from '@/seo/routes';
-import { bateriaSchemas, consertoSchemas, homeSchemas, orientacaoSchemas, orientacoesHubSchemas, servicePageSchemas, trocaTelaSchemas, vidroSchemas, vidroTraseiroSchemas } from '@/seo/schemas';
+import { bateriaSchemas, consertoSchemas, homeSchemas, orientacaoSchemas, orientacoesHubSchemas, servicePageSchemas, simplePageSchemas, trocaTelaSchemas, vidroSchemas, vidroTraseiroSchemas } from '@/seo/schemas';
 
 /**
  * Entry do prerender (Node, sem DOM, sem rede, sem Supabase).
@@ -33,7 +34,7 @@ import { bateriaSchemas, consertoSchemas, homeSchemas, orientacaoSchemas, orient
  */
 
 export interface PrerenderTarget {
-  routeId: 'home' | 'conserto' | 'trocaTela' | 'trocaBateria' | 'trocaVidro' | 'vidroTraseiro' | 'outrosDefeitos' | 'orientacoes' | 'orientacaoTela' | 'orientacaoBateria' | 'orientacaoDelivery' | 'orientacaoGuia' | 'orientacaoMesmoDia' | 'orientacaoVidroTraseiro' | 'orientacaoVidroTraseiroTrincado' | 'longtailTelaBarra' | 'longtailBateria13' | 'longtailVidro14ZonaSul';
+  routeId: 'home' | 'conserto' | 'trocaTela' | 'trocaBateria' | 'trocaVidro' | 'vidroTraseiro' | 'outrosDefeitos' | 'orientacoes' | 'orientacaoTela' | 'orientacaoBateria' | 'orientacaoDelivery' | 'orientacaoGuia' | 'orientacaoMesmoDia' | 'orientacaoVidroTraseiro' | 'orientacaoVidroTraseiroTrincado' | 'longtailTelaBarra' | 'longtailBateria13' | 'longtailVidro14ZonaSul' | 'sobre' | 'privacidade';
   meta: SeoRouteMeta;
   outFile: string;
 }
@@ -57,6 +58,8 @@ export const PRERENDER_TARGETS: PrerenderTarget[] = [
   { routeId: 'longtailTelaBarra', meta: SEO_ROUTES.longtailTelaBarra, outFile: 'orientacoes/troca-tela-iphone-barra-da-tijuca/index.html' },
   { routeId: 'longtailBateria13', meta: SEO_ROUTES.longtailBateria13, outFile: 'orientacoes/troca-bateria-iphone-13-rio/index.html' },
   { routeId: 'longtailVidro14ZonaSul', meta: SEO_ROUTES.longtailVidro14ZonaSul, outFile: 'orientacoes/vidro-traseiro-iphone-14-zona-sul/index.html' },
+  { routeId: 'sobre', meta: SEO_ROUTES.sobre, outFile: 'sobre/index.html' },
+  { routeId: 'privacidade', meta: SEO_ROUTES.privacidade, outFile: 'politica-de-privacidade/index.html' },
 ];
 
 const PAGE_BY_ROUTE = {
@@ -78,6 +81,8 @@ const PAGE_BY_ROUTE = {
   longtailTelaBarra: TrocaTelaBarraPage,
   longtailBateria13: TrocaBateria13RioPage,
   longtailVidro14ZonaSul: VidroTraseiro14ZonaSulPage,
+  sobre: SobrePage,
+  privacidade: PrivacidadePage,
 } as const;
 
 /** Meta do /agendar para o shell estático gerado no prerender (noindex). */
@@ -132,5 +137,8 @@ export function targetSchemas(routeId: PrerenderTarget['routeId'], siteUrl?: str
     return orientacaoSchemas('/orientacoes/troca-bateria-iphone-13-rio/', 'Bateria do iPhone 13 no Rio', meta, siteUrl, FAQ_BATERIA_13);
   if (routeId === 'longtailVidro14ZonaSul')
     return orientacaoSchemas('/orientacoes/vidro-traseiro-iphone-14-zona-sul/', 'Vidro traseiro iPhone 14 na Zona Sul', meta, siteUrl, FAQ_VIDRO14_ZONA_SUL);
+  if (routeId === 'sobre') return simplePageSchemas('/sobre/', 'Sobre a iPlay', meta, siteUrl);
+  if (routeId === 'privacidade')
+    return simplePageSchemas('/politica-de-privacidade/', 'Política de privacidade', meta, siteUrl);
   return vidroTraseiroSchemas(meta, siteUrl, vidroTraseiroPageFaq);
 }
