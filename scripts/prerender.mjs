@@ -9,7 +9,7 @@
  * Hospedagem: servir /conserto-iphone/ pelo arquivo da pasta e manter
  * fallback SPA (todas as demais rotas → index.html da raiz).
  */
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -145,6 +145,16 @@ for (const target of PRERENDER_TARGETS) {
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, html);
   console.log('prerender: admin/index.html (shell próprio, noindex)');
+}
+
+// Home nova de produção (autorizada 29/12/2026, prévia aprovada): arquivo
+// estático exato do pacote unificado em home-nova/index.html, copiado byte a
+// byte para dist/index.html DEPOIS dos shells de /agendar e /admin (gerados
+// do base React acima, intocados). Assim nenhum build futuro troca a home
+// nova pela antiga. A trava scripts/check-home.mjs confere a igualdade.
+{
+  copyFileSync(join(root, 'home-nova', 'index.html'), join(dist, 'index.html'));
+  console.log('prerender: home nova estatica -> index.html (home-nova/index.html)');
 }
 
 // Páginas estáticas que reusam o CSS do app (watch/iPad/tabela de preços)
