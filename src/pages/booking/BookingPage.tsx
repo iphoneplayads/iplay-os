@@ -273,8 +273,10 @@ export function BookingPage() {
 
   const selErrors = validateBookingSelection({ modelId: flow.modelId, serviceId: flow.serviceId });
 
+  // Desktop: orçamento bem mais largo (330/350px) e modelos mais estreitos,
+  // para os valores do card caberem em uma linha só. Mobile igual.
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_220px] xl:grid-cols-[minmax(0,1fr)_240px]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_330px] xl:grid-cols-[minmax(0,1fr)_350px]">
       <div className="min-w-0">
       <ProgressIndicator current={flow.step} />
 
