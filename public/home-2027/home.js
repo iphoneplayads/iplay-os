@@ -57,9 +57,11 @@
   $('.ant').addEventListener('click', () => passo(-1)); $('.pro').addEventListener('click', () => passo(1));
   const inicio = itens.find(i => i.dataset.n === '13'); giro.style.position = 'relative'; leva(inicio, false); escolhe(inicio); addEventListener('resize', () => leva(sel, false));
 
-  /* Contador do celular: sobe quando os números entram na tela */
-  if (innerWidth < 900 && !calmo) $$('.prova dd').forEach(d => { const m = d.textContent.match(/^(\+?)([\d.]+)( anos)?$/); if (!m) return; const fim = +m[2].replace('.', ''), poe = v => d.textContent = m[1] + v.toLocaleString('pt-BR') + (m[3] || ''); poe(0);
-    const o = new IntersectionObserver(l => { if (!l[0].isIntersecting) return; o.disconnect(); const t0 = performance.now(), ms = 1900, sobe = t => { const k = prende((t - t0) / ms); poe(Math.round(fim * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(sobe); }; requestAnimationFrame(sobe); }, { threshold: .7 }); o.observe(d); });
+  /* Números da prova: o texto real (+6.800, 10 anos) fica sempre na página;
+     a animação é só visual e nunca troca o texto por zero. */
+  if (innerWidth < 900 && !calmo) $$('.prova dd').forEach(d => {
+    const o = new IntersectionObserver(l => { if (!l[0].isIntersecting) return; o.disconnect();
+      d.animate([{ transform: 'translateY(10px)', opacity: .35 }, { transform: 'none', opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' }); }, { threshold: .7 }); o.observe(d); });
 
   /* Rio: a moto vai até onde você está */
   let motoX = -190;
