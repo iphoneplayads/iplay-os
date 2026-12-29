@@ -6,8 +6,8 @@
 //   visita depois de remover o nome do bairro.
 // - Preposição dos links (/bairros/ e "bairros próximos") tem de bater
 //   com a lista única.
-import { readFileSync } from 'node:fs';
-import { BAIRROS, REESCRITOS, REGIOES } from './bairros-dados.mjs';
+import { readFileSync, existsSync } from 'node:fs';
+import { BAIRROS, REESCRITOS, REGIOES, REDIRECIONADOS } from './bairros-dados.mjs';
 
 const erros = [];
 const paragrafos = new Map();
@@ -64,8 +64,33 @@ for (const arquivo of ['public/bairros/index.html', ...REESCRITOS.map((s) => `pu
   }
 }
 
+// Item 6.3: nenhum link interno nem sitemap pode apontar p/ bairro
+// redirecionado; arquivos removidos; 3 regras 301 no .htaccess.
+const redirecionados = Object.values(REDIRECIONADOS).flat();
+if (redirecionados.length !== 39) erros.push(`redirecionados: esperado 39, lista tem ${redirecionados.length}`);
+for (const slug of redirecionados) {
+  if (existsSync(`public/bairros/conserto-iphone-${slug}.html`)) erros.push(`${slug}: arquivo deveria ter sido removido (redirect 6.3)`);
+}
+for (const arquivo of ['public/bairros/index.html', ...REESCRITOS.map((s) => `public/bairros/conserto-iphone-${s}.html`), ...Object.keys(REGIOES).map((s) => `public/bairros/${s}/index.html`)]) {
+  const html = readFileSync(arquivo, 'utf8');
+  for (const slug of redirecionados) {
+    if (html.includes(`conserto-iphone-${slug}.html`)) erros.push(`${arquivo}: link p/ bairro redirecionado ${slug}`);
+  }
+}
+const sitemap = readFileSync('public/bairros/sitemap-bairros.xml', 'utf8');
+for (const slug of redirecionados) {
+  if (sitemap.includes(`conserto-iphone-${slug}.html`)) erros.push(`sitemap-bairros: contem redirecionado ${slug}`);
+}
+const totalSitemap = (sitemap.match(/<loc>/g) || []).length;
+if (totalSitemap !== 35) erros.push(`sitemap-bairros: esperado 35 URLs, tem ${totalSitemap}`);
+const htaccess = readFileSync('public/.htaccess', 'utf8');
+for (const [regiao, slugs] of Object.entries(REDIRECIONADOS)) {
+  const regra = `RewriteRule ^bairros/conserto-iphone-(${slugs.join('|')})\\.html$ https://iplayrio.com.br/bairros/${regiao}/ [R=301,L]`;
+  if (!htaccess.includes(regra)) erros.push(`.htaccess: regra 301 ausente/divergente p/ ${regiao}`);
+}
+
 if (erros.length) {
   console.error('check-bairros FALHOU:\n- ' + erros.join('\n- '));
   process.exit(1);
 }
-console.log(`check-bairros OK: ${REESCRITOS.length} reescritos + ${Object.keys(REGIOES).length} regiões com visita própria, preposições da lista única.`);
+console.log(`check-bairros OK: ${REESCRITOS.length} reescritos + ${Object.keys(REGIOES).length} regiões com visita própria, preposições da lista única, 39 redirects 6.3.`);

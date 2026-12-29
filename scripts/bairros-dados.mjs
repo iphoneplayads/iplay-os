@@ -80,3 +80,6 @@ export const REGIOES = {
   "grande-tijuca": { nome: "Grande Tijuca", visita: "Atendemos a Tijuca e os bairros vizinhos, do Maracanã ao Grajaú. Em prédio, o reparo é feito no apartamento ou combinado na portaria; em escritório, no horário de trabalho." },
   "centro": { nome: "Centro", visita: "Atendemos o entorno das avenidas Rio Branco e Presidente Vargas, da Cinelândia, do Castelo e da Praça Mauá. O reparo pode ser feito no seu escritório, no horário de trabalho, sem você precisar sair para procurar uma loja." },
 };
+
+// Item 6.3: 39 bairros redirecionados (301) para a pagina de regiao.
+export const REDIRECIONADOS = {"barra-e-jacarepagua": ["anil", "pechincha", "tanque", "curicica", "cidade-de-deus", "vargem-pequena", "vargem-grande", "camorim", "grumari", "itanhanga"], "grande-meier": ["cachambi", "engenho-de-dentro", "todos-os-santos", "pilares", "abolicao", "jacare", "sampaio", "engenho-novo", "lins-de-vasconcelos", "riachuelo", "rocha", "sao-francisco-xavier", "encantado", "agua-santa", "piedade", "quintino-bocaiuva", "higienopolis", "maria-da-graca", "del-castilho", "inhauma", "bonsucesso"], "grande-tijuca": ["tijuca", "alto-da-boa-vista", "maracana", "praca-da-bandeira", "vila-isabel", "andarai", "grajau", "estacio"]};

@@ -12,6 +12,11 @@
   RewriteEngine On
   RewriteBase /
 
+  # Etapa 6 item 6.3 (28/12/2026): 39 bairros -> pagina de regiao (301, 1 salto).
+  RewriteRule ^bairros/conserto-iphone-(anil|pechincha|tanque|curicica|cidade-de-deus|vargem-pequena|vargem-grande|camorim|grumari|itanhanga)\.html$ https://iplayrio.com.br/bairros/barra-e-jacarepagua/ [R=301,L]
+  RewriteRule ^bairros/conserto-iphone-(cachambi|engenho-de-dentro|todos-os-santos|pilares|abolicao|jacare|sampaio|engenho-novo|lins-de-vasconcelos|riachuelo|rocha|sao-francisco-xavier|encantado|agua-santa|piedade|quintino-bocaiuva|higienopolis|maria-da-graca|del-castilho|inhauma|bonsucesso)\.html$ https://iplayrio.com.br/bairros/grande-meier/ [R=301,L]
+  RewriteRule ^bairros/conserto-iphone-(tijuca|alto-da-boa-vista|maracana|praca-da-bandeira|vila-isabel|andarai|grajau|estacio)\.html$ https://iplayrio.com.br/bairros/grande-tijuca/ [R=301,L]
+
   # Host canônico único: www -> sem www (301, preserva path e query).
   RewriteCond %{HTTP_HOST} ^www\.iplayrio\.com\.br$ [NC]
   RewriteRule ^(.*)$ https://iplayrio.com.br/$1 [R=301,L,QSA]
